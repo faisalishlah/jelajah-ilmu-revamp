@@ -233,6 +233,15 @@
     });
   }
 
+  function initHeroLogoMotion() {
+    var orbit = document.querySelector('.ecosystem-orbit');
+    if (!orbit || !('IntersectionObserver' in window)) return;
+
+    new IntersectionObserver(function (entries) {
+      orbit.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+    }).observe(orbit);
+  }
+
   function initImpactSequence() {
     var map = document.querySelector('[data-impact-map]');
     if (!map || !('IntersectionObserver' in window)) return;
@@ -1545,6 +1554,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initNavigation();
+    initHeroLogoMotion();
     initTabGroups();
     initImpactSequence();
     initTestimonials();

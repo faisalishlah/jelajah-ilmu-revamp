@@ -1894,17 +1894,18 @@ summary { list-style: none; }
   min-height: 0;
   object-fit: contain;
 }
-.ecosystem-orbit-tile.ecosystem-jeli { left: 2%; top: 12%; --orbit-delay: 0ms; }
-.ecosystem-orbit-tile.ecosystem-pid { left: -1%; top: 56%; --orbit-delay: 360ms; }
-.ecosystem-orbit-tile.ecosystem-soal { right: 2%; top: 8%; --orbit-delay: 120ms; }
-.ecosystem-orbit-tile.ecosystem-baca { right: -1%; top: 43%; --orbit-delay: 240ms; }
-.ecosystem-orbit-tile.ecosystem-tka { right: 4%; top: 74%; --orbit-delay: 480ms; }
+.ecosystem-orbit-tile.ecosystem-jeli { left: 2%; top: 12%; --orbit-delay: -.6s; }
+.ecosystem-orbit-tile.ecosystem-pid { left: -1%; top: 56%; --orbit-delay: -3s; }
+.ecosystem-orbit-tile.ecosystem-soal { right: 2%; top: 8%; --orbit-delay: -1.8s; }
+.ecosystem-orbit-tile.ecosystem-baca { right: -1%; top: 43%; --orbit-delay: -4.2s; }
+.ecosystem-orbit-tile.ecosystem-tka { right: 4%; top: 74%; --orbit-delay: -5.4s; }
 
 @media (prefers-reduced-motion: no-preference) {
   .ecosystem-orbit-tile {
-    --orbit-lift: clamp(4px, .65vw, 9px);
-    animation: ecosystem-logo-float 4.4s ease-in-out var(--orbit-delay);
+    --orbit-lift: clamp(7px, 1vw, 14px);
+    animation: ecosystem-logo-float 6s ease-in-out var(--orbit-delay) infinite;
   }
+  .ecosystem-orbit.is-offscreen .ecosystem-orbit-tile { animation-play-state: paused; }
 }
 @keyframes ecosystem-logo-float {
   0%, 100% { transform: translateY(0); }
