@@ -1923,3 +1923,92 @@ summary { list-style: none; }
   font-size: .8125rem;
   font-weight: 600;
 }
+
+/* Jelajah Ilmu */
+.lms-hero .reference-product-grid h1 { color: var(--color-forest); text-wrap: balance; }
+.lms-hero-copy .actions { margin-top: 1.6rem; }
+.lms-hero-copy .action { padding-inline: clamp(1rem, 2.6vw, 1.85rem); }
+
+.lms-flow > .wrap { background: var(--color-jeli-teal-tint); }
+.lms-flow .reference-benefit-grid li { min-width: 0; }
+.lms-flow .reference-benefit-grid h3 { margin-bottom: .35rem; }
+.lms-features { background: var(--color-jeli-green-tint); }
+.lms-features .tab-layout { grid-template-columns: minmax(0, 1fr); gap: clamp(.9rem, 2.5vw, 1.65rem); }
+.lms-features .tab-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.lms-features .tab-choice {
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-forest) 24%, var(--color-paper));
+  border-radius: 100vw;
+  background: var(--color-paper);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 650;
+}
+.lms-features .tab-choice:hover { border-color: var(--color-forest); }
+.lms-features .tab-choice.active { border-color: var(--color-forest); background: var(--color-forest); color: var(--color-paper); }
+.lms-features .tab-choices:not(:has([aria-controls])) { display: none; }
+.lms-features .tab-sheet {
+  padding: clamp(1rem, 3.5vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, var(--color-forest) 15%, var(--color-paper));
+}
+.lms-features .tab-sheet:not([role="tabpanel"]) { display: block; }
+.lms-features .tab-sheet:not([role="tabpanel"]) + .tab-sheet:not([role="tabpanel"]) { margin-top: 1rem; }
+.lms-features .tab-sheet.active[role="tabpanel"] { animation: lms-feature-in 220ms ease-out; }
+@keyframes lms-feature-in {
+  from { opacity: .45; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+.lms-feature-pair { display: grid; align-items: center; gap: clamp(1rem, 4vw, 3rem); }
+.lms-feature-copy h3 { max-width: 22ch; font-size: clamp(1.42rem, 1.15rem + 1.25vw, 2.4rem); text-wrap: balance; }
+.lms-feature-copy .action { margin-top: 1.2rem; }
+.lms-feature-art {
+  display: grid;
+  place-items: center;
+  min-height: clamp(10.2rem, 21vw, 17rem);
+  padding: clamp(.9rem, 2.4vw, 1.55rem);
+  border-radius: var(--radius-media);
+  background: color-mix(in srgb, var(--tint) 68%, var(--color-paper));
+}
+.lms-feature-art img { width: min(100%, 18rem); height: auto; max-height: clamp(8.25rem, 17vw, 13.5rem); object-fit: contain; }
+
+.lms-role-grid, .lms-support-grid { display: grid; gap: clamp(.8rem, 2.6vw, 1.9rem); }
+.lms-role {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  border-radius: var(--radius-panel);
+  background: var(--color-jeli-green-tint);
+}
+.lms-role:nth-child(2) { background: var(--color-lemon); }
+.lms-role:nth-child(3) { background: var(--color-jeli-teal-tint); }
+.lms-role:nth-child(4) { background: color-mix(in srgb, var(--color-jeli-pink) 13%, var(--color-paper)); }
+.lms-role h3, .lms-academy h2 { color: var(--color-forest); }
+.lms-role p, .lms-academy p { max-width: 52ch; }
+.lms-support-grid { align-items: center; }
+.lms-academy h2 { max-width: 23ch; text-wrap: balance; }
+.lms-academy p { margin-top: .85rem; }
+.lms-academy .action { margin-top: 1.1rem; }
+.lms-school-quote {
+  padding: clamp(1.2rem, 3.8vw, 2.5rem);
+  border-radius: var(--radius-panel);
+  background: var(--color-paper);
+}
+.lms-school-quote blockquote { margin: 0; color: var(--color-ink); font-size: clamp(1.15rem, 1rem + .8vw, 1.6rem); line-height: 1.4; }
+.lms-school-quote blockquote p::before { content: open-quote; }
+.lms-school-quote blockquote p::after { content: close-quote; }
+.lms-school-quote figcaption { display: flex; align-items: center; gap: .8rem; margin-top: 1.3rem; }
+.lms-school-quote figcaption img { width: 3.2rem; height: 3.2rem; flex: none; border-radius: .7rem; object-fit: cover; }
+.lms-school-quote figcaption strong, .lms-school-quote figcaption span { display: block; }
+.lms-school-quote figcaption span { color: var(--color-muted); font-size: .875rem; }
+
+@media (min-width: 680px) {
+  .lms-flow .reference-benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lms-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 820px) {
+  .lms-feature-pair, .lms-support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lms-support-grid { gap: clamp(1.5rem, 5vw, 5rem); }
+}
