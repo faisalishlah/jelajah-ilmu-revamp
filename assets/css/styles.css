@@ -223,9 +223,25 @@ summary { list-style: none; }
 .navigation a { text-decoration: none; }
 .navigation > a, .navigation summary { padding: 12px; border-radius: 300px; }
 .navigation > a:hover, .navigation > a[aria-current], .navigation summary:hover { background: var(--color-forest-hover); }
-.product-menu summary { display: flex; align-items: center; gap: .65rem; }
-.product-menu summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
-.product-menu[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.product-menu summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  transition: background-color 200ms ease;
+}
+.product-menu summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 260ms cubic-bezier(.2, .75, .3, 1), color 180ms ease;
+}
+.product-menu[open] summary::after {
+  color: var(--color-sun);
+  transform: translateY(2px) rotate(225deg);
+}
 .product-menu[open] summary { background: var(--color-forest-hover); }
 .product-menu-panel {
   margin-top: .3rem;
@@ -258,8 +274,12 @@ summary { list-style: none; }
   padding: .55rem;
   border: 1px solid transparent;
   border-radius: .85rem;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
-.product-menu-grid a:is(:hover, :focus-visible) { background: var(--color-jeli-green-tint); }
+.product-menu-grid a:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--color-forest) 14%, var(--color-paper));
+  background: var(--color-jeli-green-tint);
+}
 .product-menu-grid a[aria-current] {
   border-color: color-mix(in srgb, var(--color-forest) 24%, var(--color-paper));
   background: var(--color-jeli-green-tint);
@@ -268,6 +288,7 @@ summary { list-style: none; }
 .product-menu-copy strong { display: block; font-size: 1rem; font-weight: 700; }
 .product-menu-copy small {
   display: block;
+  max-width: 36ch;
   margin-top: .25rem;
   color: var(--color-muted);
   font: 400 .875rem/1.4 var(--font-body);
@@ -285,6 +306,28 @@ summary { list-style: none; }
   font-weight: 700;
 }
 .product-menu-all:hover span:first-child { text-decoration: underline; }
+.product-menu-all span[aria-hidden] { transition: transform 210ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .product-menu-all:is(:hover, :focus-visible) span[aria-hidden] { transform: translateX(4px); }
+  .product-menu[open] .product-menu-panel {
+    animation: product-menu-reveal 260ms cubic-bezier(.2, .75, .3, 1) both;
+  }
+  .product-menu[open] .product-menu-grid li {
+    animation: product-menu-item-reveal 240ms cubic-bezier(.2, .75, .3, 1) var(--product-menu-delay, 45ms) both;
+  }
+  .product-menu-grid li:nth-child(2) { --product-menu-delay: 75ms; }
+  .product-menu-grid li:nth-child(3) { --product-menu-delay: 105ms; }
+  .product-menu-grid li:nth-child(4) { --product-menu-delay: 135ms; }
+  .product-menu-grid li:nth-child(5) { --product-menu-delay: 165ms; }
+}
+@keyframes product-menu-reveal {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes product-menu-item-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
 
 @media (min-width: 640px) {
   .product-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -589,7 +632,6 @@ summary { list-style: none; }
     padding: clamp(1.25rem, 2.4vw, 2.25rem) clamp(1.5rem, 3.2vw, 3rem);
     border-radius: var(--radius-panel);
     box-shadow: 0 16px 42px color-mix(in srgb, var(--color-jeli-black) 14%, transparent);
-    animation: product-menu-reveal 160ms ease-out;
   }
   .product-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem 1.15rem; }
   .product-menu-grid a { min-height: 76px; padding: .75rem; }
@@ -601,11 +643,6 @@ summary { list-style: none; }
   .footer-products { grid-area: products; }
   .footer-access { grid-area: access; }
   .footer-contact { grid-area: contact; }
-}
-
-@keyframes product-menu-reveal {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: none; }
 }
 
 @media (max-width: 999px) {
