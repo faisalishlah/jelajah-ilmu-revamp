@@ -448,8 +448,6 @@ summary { list-style: none; }
 .pen-choice[data-wb-color="blue"] { background: var(--color-jeli-blue); }
 .pen-choice[data-wb-color="red"] { background: var(--color-jeli-red); }
 .pen-choice[data-wb-color="black"] { background: var(--color-jeli-black); }
-.book-cover { background: var(--tint); border-radius: var(--radius-panel); padding: 1.25rem; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; }
-.book-cover > span { font-size: .875rem; font-weight: 600; }
 .portal-card { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.5rem; border-radius: var(--radius-panel); color: var(--color-paper); background: var(--color-forest); }
 #portal-crest-el { display: grid; place-items: center; width: 64px; aspect-ratio: 1; border-radius: 50%; color: var(--color-ink); background: var(--color-sun); font-weight: 700; }
 .portal-card small { opacity: .85; overflow-wrap: anywhere; }
@@ -699,7 +697,6 @@ summary { list-style: none; }
 .product-evidence figcaption { color: var(--color-muted); font-size: .8125rem; margin-top: .55rem; }
 .shelf-books { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; align-items: end; justify-items: center; }
 .shelf-books img { width: 100%; max-width: 150px; aspect-ratio: 526 / 810; object-fit: cover; border-radius: 8px; }
-.licence-copy { max-width: 69ch; }
 .steps-list { display: grid; list-style: none; padding: 0; margin: 0; gap: var(--site-gap); }
 .steps-list li { border: 1px solid var(--color-line); border-radius: var(--radius-media); padding: 1rem; background: var(--color-paper); }
 .steps-list h3 { color: var(--color-forest); font-size: 1.14rem; }
@@ -1693,27 +1690,154 @@ summary { list-style: none; }
   margin-top: 1rem;
 }
 
-/* Jelajah Baca Book Covers */
-.book-cover-media {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 14px;
-  margin-bottom: .75rem;
+/* Jelajah Baca */
+.baca-brand {
+  width: clamp(8.75rem, 13vw, 11.5rem);
+  height: auto;
+  margin-bottom: 1rem;
 }
-.book-cover-placeholder {
+.baca-hero .reference-product-grid h1 { max-width: 18ch; color: var(--color-forest); }
+.baca-hero-copy .actions { margin-top: 1.65rem; }
+.baca-hero-copy .action { padding-inline: clamp(1rem, 2.3vw, 1.8rem); }
+.baca-shelf {
+  padding: clamp(1.6rem, 6vw, 4.7rem) clamp(.8rem, 3.2vw, 2.4rem) clamp(1.25rem, 3vw, 2rem);
+  border-radius: clamp(1.5rem, 5vw, 4rem);
+  background: radial-gradient(ellipse at 50% 23%, var(--color-paper), transparent 64%), var(--color-lemon);
+}
+.baca-shelf .shelf-books { gap: clamp(.35rem, 1.6vw, 1.1rem); align-items: center; }
+.baca-shelf .shelf-books img {
+  max-width: 165px;
+  height: auto;
+  box-shadow: 0 .55rem 1.1rem color-mix(in srgb, var(--color-jeli-black) 18%, transparent);
+}
+.baca-shelf .shelf-books img:first-child { transform: rotate(-8deg); }
+.baca-shelf .shelf-books img:nth-child(2) { position: relative; z-index: 1; translate: 0 -.55rem; }
+.baca-shelf .shelf-books img:last-child { transform: rotate(8deg); }
+.baca-shelf figcaption {
+  margin-top: clamp(1.4rem, 3vw, 2.1rem);
+  color: var(--color-muted);
+  font-size: .875rem;
+  text-align: center;
+}
+
+.baca-section-intro h2, .baca-branding-copy h2, .baca-flow h2 { color: var(--color-forest); }
+.baca-collection { background: var(--color-mint); }
+.baca-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 2.2vw, 1.6rem);
+}
+.baca-book {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-forest) 15%, var(--color-paper));
+  border-radius: clamp(1rem, 2.5vw, var(--radius-panel));
+  background: var(--color-paper);
+}
+.baca-book-cover {
+  position: relative;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--tint) 38%, var(--color-paper));
+}
+.baca-book-cover img,
+.baca-work-cover {
+  position: absolute;
+  inset: 9% 16%;
+  width: 68%;
+  height: 82%;
+}
+.baca-book-cover img { object-fit: contain; filter: drop-shadow(0 .3rem .55rem color-mix(in srgb, var(--color-jeli-black) 15%, transparent)); }
+.baca-book-copy { min-width: 0; padding: clamp(.65rem, 1.7vw, 1.25rem); }
+.baca-book-copy p { margin-bottom: .32rem; color: var(--color-forest); font-size: .78rem; font-weight: 700; }
+.baca-book h3 { font-size: clamp(.98rem, .9rem + .55vw, 1.35rem); }
+.baca-work-cover {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .75rem;
+  max-width: 10rem;
+  margin-inline: auto;
+  padding: .5rem;
+  border-radius: .45rem;
+  background: var(--color-lemon);
+  box-shadow: var(--shadow-preview);
+  color: var(--color-forest);
+  font-size: clamp(.84rem, .75rem + .55vw, 1.15rem);
+  font-weight: 750;
+  line-height: 1.18;
+  text-align: center;
+}
+.baca-work-cover .study-emblem { width: clamp(2rem, 4.5vw, 3.5rem); }
+
+.baca-flow > .wrap { background: var(--color-lemon); }
+.baca-flow .section-intro h2 { width: min(100%, 26ch); text-wrap: balance; }
+.baca-flow .steps-list { counter-reset: borrow-step; }
+.baca-flow .steps-list li { counter-increment: borrow-step; }
+.baca-flow .steps-list li::before {
+  content: counter(borrow-step) / "";
   display: grid;
   place-items: center;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  padding: 1rem;
-  border-radius: 14px;
-  margin-bottom: .75rem;
-  background: var(--color-paper);
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: .8rem;
+  border-radius: 50%;
+  background: var(--color-jeli-teal-tint);
   color: var(--color-forest);
-  font-family: var(--font-display);
   font-weight: 700;
-  text-align: center;
+}
+
+.baca-pair { display: grid; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.baca-licence { background: var(--color-forest-hover); }
+.baca-licence-copy p, .baca-branding-copy p { max-width: 54ch; margin-top: .85rem; }
+.baca-licence-copy .action { margin-top: 1.2rem; }
+.baca-seat-example,
+.baca-portal-preview {
+  padding: clamp(1.2rem, 3.8vw, 2.7rem);
+  border-radius: var(--radius-panel);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.baca-seat-example > p, .baca-portal-preview figcaption { color: var(--color-forest); font-size: .875rem; font-weight: 700; }
+.baca-seat-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem; margin-block: .35rem .85rem; }
+.baca-seat-total strong { color: var(--color-forest); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -.06em; }
+.baca-seat-total span { font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 700; }
+.baca-seat-tiles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(.22rem, .55vw, .55rem); margin-bottom: 1rem; }
+.baca-seat-tiles span { height: clamp(.65rem, 2vw, 1rem); border-radius: .25rem; background: var(--color-jeli-green-light); }
+.baca-seat-example figcaption { color: var(--color-muted); }
+
+.baca-role-grid { display: grid; gap: clamp(.7rem, 2vw, 1.35rem); margin: 0; }
+.baca-role { padding: clamp(1.2rem, 2.8vw, 2.2rem); border-radius: var(--radius-panel); background: var(--color-jeli-green-tint); }
+.baca-role:nth-child(2) { background: var(--color-lemon); }
+.baca-role:nth-child(3) { background: var(--color-jeli-teal-tint); }
+.baca-role dt { color: var(--color-forest); font-size: 1.25rem; font-weight: 750; }
+.baca-role dd { margin: .4rem 0 0; }
+.baca-portal-preview .filter-list { margin: .65rem 0 1rem; }
+.baca-portal-preview .portal-card { margin-top: .8rem; }
+.baca-portal-preview .portal-card > div { min-width: 0; }
+.baca-portal-preview #portal-crest-el { width: clamp(2.65rem, 5vw, 4rem); flex: none; }
+
+.baca-faq > .wrap {
+  max-width: 1000px;
+  padding: clamp(1.1rem, 4vw, 3rem);
+  border-radius: var(--radius-panel);
+  background: var(--color-jeli-green-tint);
+}
+.baca-faq .questions { max-width: none; }
+.baca-faq .question { border-color: var(--color-line); }
+.baca-faq .question summary { color: var(--color-forest); font-weight: 650; }
+.baca-faq .question p { max-width: 68ch; }
+
+@media (min-width: 700px) {
+  .baca-role-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 820px) {
+  .baca-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .baca-flow .steps-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .baca-catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* TKA Racing Interactive CBT & Report Bars */

@@ -1155,15 +1155,16 @@
         btn.addEventListener('click', function () {
           var cat = btn.getAttribute('data-filter-cat');
           filterWrap.querySelectorAll('[data-filter-cat]').forEach(function (b) {
-            b.classList.toggle('active', b === btn);
-          b.setAttribute('aria-pressed', String(b.classList.contains('active')));
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
           });
           books.forEach(function (book) {
-            var show = cat === 'all' || book.getAttribute('data-book-cat') === cat;
-            book.hidden = !show;
+            book.hidden = cat !== 'all' && book.getAttribute('data-book-cat') !== cat;
           });
         });
       });
+      filterWrap.hidden = false;
     }
 
     var brandRoot = document.getElementById('jbaca-branding-preview');
@@ -1173,58 +1174,50 @@
           crest: 'S1',
           name: 'SMA Negeri 1 Merdeka',
           url: 'sman1merdeka.jelajahbaca.com',
-          bg: 'var(--color-forest)',
-          idSub: 'Perpustakaan Digital Resmi · Akreditasi A',
-          enSub: 'Official Digital Library · Accredited School'
+          bg: 'var(--color-forest)'
         },
         sdit: {
           crest: 'SD',
           name: 'SDIT Harapan Bangsa',
           url: 'sditharapan.jelajahbaca.com',
-          bg: 'color-mix(in srgb, var(--color-jeli-cadet-blue) 42%, var(--color-jeli-silver-900))',
-          idSub: 'Portal Literasi Siswa & Karya Guru',
-          enSub: 'Student Literacy & Teacher Works Portal'
+          bg: 'color-mix(in srgb, var(--color-jeli-cadet-blue) 42%, var(--color-jeli-silver-900))'
         },
         smk: {
           crest: 'TN',
           name: 'SMK Teknologi Nusantara',
           url: 'smknusantara.jelajahbaca.com',
-          bg: 'color-mix(in srgb, var(--color-jeli-orange) 23%, var(--color-jeli-black))',
-          idSub: 'Pusat Referensi Vokasi & Modul Industri',
-          enSub: 'Vocational Reference & Industry Modules'
+          bg: 'color-mix(in srgb, var(--color-jeli-orange) 23%, var(--color-jeli-black))'
         }
       };
 
       var activeSchool = 'sman1';
       function renderSchool() {
-        var lang = safeGetLang();
-        var s = presets[activeSchool];
+        var school = presets[activeSchool];
         var banner = document.getElementById('portal-banner-el');
         var crest = document.getElementById('portal-crest-el');
         var title = document.getElementById('portal-school-name');
-        var sub = document.getElementById('portal-school-sub');
         var url = document.getElementById('portal-school-url');
 
-        if (banner) banner.style.background = s.bg;
-        if (crest) crest.textContent = s.crest;
-        if (title) title.textContent = s.name;
-        if (sub) sub.textContent = lang === 'en' ? s.enSub : s.idSub;
-        if (url) url.textContent = s.url;
+        if (banner) banner.style.background = school.bg;
+        if (crest) crest.textContent = school.crest;
+        if (title) title.textContent = school.name;
+        if (url) url.textContent = school.url;
       }
 
       brandRoot.querySelectorAll('[data-school-preset]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           activeSchool = btn.getAttribute('data-school-preset');
           brandRoot.querySelectorAll('[data-school-preset]').forEach(function (b) {
-            b.classList.toggle('active', b === btn);
-          b.setAttribute('aria-pressed', String(b.classList.contains('active')));
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
           });
           renderSchool();
         });
       });
 
-      onLangHooks.push(renderSchool);
       renderSchool();
+      brandRoot.querySelector('[data-school-options]').hidden = false;
     }
   }
 
