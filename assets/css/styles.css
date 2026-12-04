@@ -702,7 +702,6 @@ summary { list-style: none; }
 .steps-list h3 { color: var(--color-forest); font-size: 1.14rem; }
 .steps-list p { margin-top: .45rem; }
 .video-text-link { color: var(--color-forest); }
-#pendaftaran-tka .wrap > p { max-width: 64ch; }
 .timeline-band .history li { padding-block: 1.05rem; }
 .timeline-band .history .actions { margin-top: .75rem; }
 
@@ -2096,7 +2095,12 @@ summary { list-style: none; }
 .tka-faq { padding-top: var(--band-padding); }
 .tka-faq .question a { display: inline-block; margin-top: .7rem; color: var(--color-forest); }
 
-.tka-access h2 { margin-bottom: clamp(1rem, 2.4vw, 2rem); text-align: center; }
+.tka-access { padding-top: 0; }
+.tka-access-panel {
+  padding: clamp(1.3rem, 4.5vw, 4.5rem);
+  border-radius: var(--radius-panel);
+}
+.tka-access-panel h2 { margin-bottom: clamp(1rem, 2.4vw, 2rem); text-align: center; }
 .tka-access-grid {
   display: grid;
   gap: .8rem;

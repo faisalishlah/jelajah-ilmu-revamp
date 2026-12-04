@@ -1260,12 +1260,24 @@
     var form = document.getElementById('demo-modal-form');
     var productSelect = document.getElementById('demo-product');
     var roleSelect = document.getElementById('demo-role');
+    var title = document.getElementById('demo-modal-title');
+    var intro = document.getElementById('demo-modal-intro');
+    var productField = productSelect.closest('div');
+    var isTkaRegistration = false;
 
     var focus = dialogFocus(modal, '[data-close-demo]');
 
-    function openModal(presetProduct, trigger) {
-      productSelect.value = presetProduct || 'ecosystem';
+    function openModal(trigger) {
+      isTkaRegistration = trigger.hasAttribute('data-tka-registration');
+      productSelect.value = trigger.dataset.openDemo || 'ecosystem';
       if (productSelect.selectedIndex < 0) productSelect.value = 'ecosystem';
+      productField.hidden = isTkaRegistration;
+
+      var translations = (window.JELI_I18N && window.JELI_I18N[safeGetLang()]) || {};
+      title.dataset.i18n = isTkaRegistration ? 'ux.tka.consult' : 'modal.title';
+      intro.dataset.i18n = isTkaRegistration ? 'ux.tka.consultIntro' : 'modal.subtitle';
+      title.textContent = translations[title.dataset.i18n] || title.textContent;
+      intro.textContent = translations[intro.dataset.i18n] || intro.textContent;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
       focus.enter(trigger);
@@ -1280,7 +1292,7 @@
     document.querySelectorAll('[data-open-demo]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        openModal(btn.getAttribute('data-open-demo'), btn);
+        openModal(btn);
       });
     });
 
@@ -1312,7 +1324,7 @@
         var school = document.getElementById('demo-school').value.trim();
         var product = productSelect.selectedOptions[0].text;
         var msg = [
-          translations[form.dataset.messageIntro] || defaultIntro,
+          (isTkaRegistration && translations['ux.tka.consultMessage']) || defaultIntro,
           '',
           (english ? 'Name: ' : 'Nama: ') + name,
           (english ? 'School: ' : 'Sekolah: ') + school,
