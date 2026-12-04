@@ -1904,10 +1904,10 @@ summary { list-style: none; }
 .lms-flow > .wrap { background: var(--color-jeli-teal-tint); }
 .lms-flow .reference-benefit-grid li { min-width: 0; }
 .lms-flow .reference-benefit-grid h3 { margin-bottom: .35rem; }
-:is(.lms-features, .interaktiva-activities) { background: var(--color-jeli-green-tint); }
-:is(.lms-features, .interaktiva-activities) .tab-layout { grid-template-columns: minmax(0, 1fr); gap: clamp(.9rem, 2.5vw, 1.65rem); }
-:is(.lms-features, .interaktiva-activities) .tab-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
-:is(.lms-features, .interaktiva-activities) .tab-choice {
+:is(.lms-features, .interaktiva-activities, .tka-lab) { background: var(--color-jeli-green-tint); }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-layout { grid-template-columns: minmax(0, 1fr); gap: clamp(.9rem, 2.5vw, 1.65rem); }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-choice {
   min-height: 44px;
   padding: .55rem 1rem;
   border: 1px solid color-mix(in srgb, var(--color-forest) 24%, var(--color-paper));
@@ -1918,16 +1918,16 @@ summary { list-style: none; }
   font-size: .9rem;
   font-weight: 650;
 }
-:is(.lms-features, .interaktiva-activities) .tab-choice:hover { border-color: var(--color-forest); }
-:is(.lms-features, .interaktiva-activities) .tab-choice.active { border-color: var(--color-forest); background: var(--color-forest); color: var(--color-paper); }
-:is(.lms-features, .interaktiva-activities) .tab-choices:not(:has([aria-controls])) { display: none; }
-:is(.lms-features, .interaktiva-activities) .tab-sheet {
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-choice:hover { border-color: var(--color-forest); }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-choice.active { border-color: var(--color-forest); background: var(--color-forest); color: var(--color-paper); }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-choices:not(:has([aria-controls])) { display: none; }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-sheet {
   padding: clamp(1rem, 3.5vw, 2.5rem);
   border: 1px solid color-mix(in srgb, var(--color-forest) 15%, var(--color-paper));
 }
-:is(.lms-features, .interaktiva-activities) .tab-sheet:not([role="tabpanel"]) { display: block; }
-:is(.lms-features, .interaktiva-activities) .tab-sheet:not([role="tabpanel"]) + .tab-sheet:not([role="tabpanel"]) { margin-top: 1rem; }
-:is(.lms-features, .interaktiva-activities) .tab-sheet.active[role="tabpanel"] { animation: lms-feature-in 220ms ease-out; }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-sheet:not([role="tabpanel"]) { display: block; }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-sheet:not([role="tabpanel"]) + .tab-sheet:not([role="tabpanel"]) { margin-top: 1rem; }
+:is(.lms-features, .interaktiva-activities, .tka-lab) .tab-sheet.active[role="tabpanel"] { animation: lms-feature-in 220ms ease-out; }
 @keyframes lms-feature-in {
   from { opacity: .45; transform: translateY(5px); }
   to { opacity: 1; transform: none; }
@@ -1977,7 +1977,7 @@ summary { list-style: none; }
 .lms-school-quote figcaption span { color: var(--color-muted); font-size: .875rem; }
 
 @media (min-width: 680px) {
-  :is(.lms-flow, .interaktiva-flow) .reference-benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :is(.lms-flow, .interaktiva-flow, .tka-flow) .reference-benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lms-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 820px) {
@@ -2013,7 +2013,7 @@ summary { list-style: none; }
   font-weight: 700;
 }
 @media (max-width: 679px) {
-  .interaktiva-flow .reference-benefit-grid { grid-template-columns: minmax(0, 1fr); }
+  :is(.interaktiva-flow, .tka-flow) .reference-benefit-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .interaktiva-activities .section-intro h2 { color: var(--color-forest); }
@@ -2029,20 +2029,92 @@ summary { list-style: none; }
 .interaktiva-board-layout .filter-list { margin-top: 0; }
 .interaktiva-board-layout canvas { background: var(--color-paper); }
 
-.interaktiva-faq { padding-top: 0; }
-.interaktiva-faq-inner {
+:is(.interaktiva-faq, .tka-faq) { padding-top: 0; }
+:is(.interaktiva-faq-inner, .tka-faq-inner) {
   display: grid;
   gap: clamp(1.1rem, 3vw, 2.25rem);
   padding: clamp(1.15rem, 3.5vw, 2.75rem);
   border-radius: var(--radius-panel);
   background: var(--color-jeli-green-tint);
 }
-.interaktiva-faq h2, .interaktiva-faq summary { color: var(--color-forest); }
-.interaktiva-faq .questions { max-width: none; }
-.interaktiva-faq .question { border-color: var(--color-line); }
-.interaktiva-faq .action { margin-top: .85rem; }
+:is(.interaktiva-faq, .tka-faq) h2, :is(.interaktiva-faq, .tka-faq) summary { color: var(--color-forest); }
+:is(.interaktiva-faq, .tka-faq) .questions { max-width: none; }
+:is(.interaktiva-faq, .tka-faq) .question { border-color: var(--color-line); }
+:is(.interaktiva-faq, .tka-faq) .action { margin-top: .85rem; }
 
 @media (min-width: 820px) {
   .interaktiva-activity-pair { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
-  .interaktiva-board-layout, .interaktiva-faq-inner { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+  .interaktiva-board-layout, :is(.interaktiva-faq-inner, .tka-faq-inner) { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+}
+
+/* TKA Racing */
+.tka-brand {
+  margin-bottom: .85rem;
+  color: var(--color-forest);
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+.tka-hero .reference-product-grid h1 {
+  max-width: 17ch;
+  color: var(--color-forest);
+  text-wrap: balance;
+}
+.tka-hero-copy .actions { margin-top: 1.6rem; }
+.tka-hero-art {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: clamp(1.2rem, 4vw, 3.35rem);
+  border-radius: var(--radius-panel);
+  background: var(--color-lemon) radial-gradient(circle at 65% 45%, var(--color-gold) 0 41%, transparent 41.25%);
+}
+.tka-hero-art img { display: block; width: min(100%, 33rem); height: auto; }
+
+.tka-flow > .wrap { background: var(--color-jeli-green-tint); }
+.tka-flow .section-intro p { max-width: 62ch; }
+.tka-flow .reference-benefit-grid li { background: var(--color-paper); }
+.tka-step-number {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  margin-bottom: .75rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-weight: 750;
+}
+
+.tka-lab .section-intro h2 { color: var(--color-forest); }
+.tka-lab .tab-choices { justify-content: flex-start; }
+.tka-lab .tab-sheet h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2.2rem); }
+.tka-quiz-layout { display: grid; gap: clamp(1rem, 4vw, 3rem); }
+.tka-quiz-layout .sample-answers { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.tka-lab .tab-sheet:not([role="tabpanel"]) [data-tka-goto] { display: none; }
+.tka-explanation { display: grid; gap: .65rem; max-width: 65ch; margin: 1.1rem 0 0; padding-left: 1.4rem; }
+.tka-lab .tka-bars { max-width: 36rem; }
+.tka-faq { padding-top: var(--band-padding); }
+.tka-faq .question a { display: inline-block; margin-top: .7rem; color: var(--color-forest); }
+
+.tka-access h2 { margin-bottom: clamp(1rem, 2.4vw, 2rem); text-align: center; }
+.tka-access-grid {
+  display: grid;
+  gap: .8rem;
+  width: min(100%, 61rem);
+  margin-inline: auto;
+}
+.tka-access-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  gap: .75rem;
+  padding: clamp(1.2rem, 2.45vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 34%, transparent);
+  border-radius: var(--radius-media);
+  background: color-mix(in srgb, var(--color-paper) 7%, transparent);
+}
+.tka-access-card p { max-width: 44ch; }
+
+@media (min-width: 720px) {
+  .tka-quiz-layout, .tka-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

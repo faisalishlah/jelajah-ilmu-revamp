@@ -1185,35 +1185,32 @@
     var selectedOpt = null;
 
     function renderFeedback() {
-      if (!feedbackEl) return;
-      var lang = safeGetLang();
-      var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
-      if (!selectedOpt) {
-        feedbackEl.textContent = dict['tka.cbtHint'] || 'Pilih salah satu opsi A–D di atas untuk mengecek jawaban Anda.';
-        return;
-      }
-      feedbackEl.textContent = selectedOpt === 'B'
-        ? (dict['tka.cbtCorrect'] || 'Benar! Keliling taman 60 m dibagi jarak lampu 6 m menghasilkan 10 buah lampu.')
-        : (dict['tka.cbtWrong'] || 'Belum tepat. Hitung dulu keliling taman 2 × (18 + 12), lalu bagi jarak antar lampu.');
+      var dict = (window.JELI_I18N && window.JELI_I18N[safeGetLang()]) || {};
+      var key = 'ux.tka.hint';
+      if (selectedOpt) key = selectedOpt === 'B' ? 'ux.tka.correct' : 'ux.tka.incorrect';
+      feedbackEl.textContent = dict[key] || feedbackEl.textContent;
     }
 
-    optBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        selectedOpt = btn.getAttribute('data-tka-opt');
-        optBtns.forEach(function (b) {
-          var val = b.getAttribute('data-tka-opt');
-          b.classList.toggle('is-correct', val === 'B' && selectedOpt === 'B');
-          b.classList.toggle('is-wrong', val === selectedOpt && val !== 'B');
+    optBtns.forEach(function (button) {
+      button.disabled = false;
+      button.addEventListener('click', function () {
+        selectedOpt = button.dataset.tkaOpt;
+        optBtns.forEach(function (option) {
+          var selected = option === button;
+          option.setAttribute('aria-pressed', String(selected));
+          option.classList.toggle('is-correct', selected && selectedOpt === 'B');
+          option.classList.toggle('is-wrong', selected && selectedOpt !== 'B');
         });
         renderFeedback();
       });
     });
 
-    root.querySelectorAll('[data-tka-goto]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var target = btn.getAttribute('data-tka-goto');
-        var tab = root.querySelector('[data-tab-target="' + target + '"]');
-        if (tab) tab.click();
+    root.querySelectorAll('[data-tka-goto]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var tab = root.querySelector('[data-tab-target="' + button.dataset.tkaGoto + '"]');
+        if (!tab) return;
+        tab.click();
+        tab.focus();
       });
     });
 
@@ -1305,14 +1302,17 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var english = safeGetLang() === 'en';
+        var lang = safeGetLang();
+        var english = lang === 'en';
+        var translations = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
+        var defaultIntro = english
+          ? 'Hello Jelajah Ilmu team, I’d like to arrange a school demo.'
+          : 'Halo Tim Jelajah Ilmu, saya ingin menjadwalkan demo sekolah.';
         var name = document.getElementById('demo-name').value.trim();
         var school = document.getElementById('demo-school').value.trim();
         var product = productSelect.selectedOptions[0].text;
         var msg = [
-          english
-            ? 'Hello Jelajah Ilmu team, I’d like to arrange a school demo.'
-            : 'Halo Tim Jelajah Ilmu, saya ingin menjadwalkan demo sekolah.',
+          translations[form.dataset.messageIntro] || defaultIntro,
           '',
           (english ? 'Name: ' : 'Nama: ') + name,
           (english ? 'School: ' : 'Sekolah: ') + school,
