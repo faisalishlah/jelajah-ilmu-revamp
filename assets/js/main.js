@@ -97,6 +97,8 @@
     var products = navigation.querySelector('.product-menu');
     var productSummary = products.querySelector('summary');
     var desktop = window.matchMedia('(min-width: 1000px)');
+    var desktopHover = window.matchMedia('(min-width: 1000px) and (any-hover: hover)');
+    var closeProductsTimer;
     var lastScrollY = window.scrollY;
 
     function updateHeaderSurface() {
@@ -120,10 +122,36 @@
       lastScrollY = scrollY;
     }, { passive: true });
 
+    function closeProducts() {
+      window.clearTimeout(closeProductsTimer);
+      products.open = false;
+    }
+
+    products.addEventListener('pointerenter', function (event) {
+      if (!desktopHover.matches || event.pointerType === 'touch') return;
+      window.clearTimeout(closeProductsTimer);
+      products.open = true;
+    });
+    products.addEventListener('pointerleave', function (event) {
+      if (!desktopHover.matches || event.pointerType === 'touch') return;
+      closeProductsTimer = window.setTimeout(function () {
+        if (!products.querySelector(':focus-visible')) closeProducts();
+      }, 150);
+    });
+    productSummary.addEventListener('click', function (event) {
+      if (!desktopHover.matches || event.detail === 0 || event.pointerType === 'touch') return;
+      event.preventDefault();
+      window.clearTimeout(closeProductsTimer);
+      products.open = true;
+    });
+    products.addEventListener('focusout', function (event) {
+      if (desktop.matches && !products.contains(event.relatedTarget) && !products.matches(':hover')) closeProducts();
+    });
+
     function setMenu(open) {
       navigation.classList.toggle('is-open', open);
       trigger.setAttribute('aria-expanded', String(open));
-      if (!open) products.open = false;
+      if (!open) closeProducts();
     }
 
     trigger.addEventListener('click', function () {
@@ -135,12 +163,12 @@
     desktop.addEventListener('change', function () { setMenu(false); });
     document.addEventListener('click', function (e) {
       if (!header.contains(e.target)) setMenu(false);
-      else if (!products.contains(e.target)) products.open = false;
+      else if (!products.contains(e.target)) closeProducts();
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || document.querySelector('.overlay.open')) return;
       if (products.open) {
-        products.open = false;
+        closeProducts();
         productSummary.focus();
       } else if (navigation.classList.contains('is-open')) {
         setMenu(false);
