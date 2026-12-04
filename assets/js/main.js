@@ -622,9 +622,8 @@
     }
 
     function drawAll() {
-      var rect = canvas.getBoundingClientRect();
-      var w = rect.width || canvas.parentElement.getBoundingClientRect().width;
-      var h = 185;
+      var w = canvas.clientWidth;
+      var h = canvas.clientHeight;
       ctx.clearRect(0, 0, w, h);
       if (showHint && !strokes.length) drawInitialHint();
       strokes.forEach(function (stroke) {
@@ -641,13 +640,12 @@
     }
 
     function resizeCanvas() {
-      var rect = canvas.parentElement.getBoundingClientRect();
-      var width = Math.max(Math.round(rect.width), 300);
+      var width = Math.max(canvas.clientWidth, 1);
       if (width === lastWidth) return;
       lastWidth = width;
       var ratio = window.devicePixelRatio || 1;
       canvas.width = width * ratio;
-      canvas.height = 185 * ratio;
+      canvas.height = canvas.clientHeight * ratio;
       configureContext(ratio);
       drawAll();
     }
@@ -672,13 +670,13 @@
     function getPos(e) {
       var rect = canvas.getBoundingClientRect();
       var point = e.touches && e.touches[0] ? e.touches[0] : e;
-      var x = point.clientX - rect.left;
-      var y = point.clientY - rect.top;
+      var x = point.clientX - rect.left - canvas.clientLeft;
+      var y = point.clientY - rect.top - canvas.clientTop;
       return {
         x: x,
         y: y,
-        nx: rect.width ? x / rect.width : 0,
-        ny: rect.height ? y / rect.height : 0
+        nx: x / canvas.clientWidth,
+        ny: y / canvas.clientHeight
       };
     }
 
@@ -750,49 +748,6 @@
       var lang = safeGetLang();
       var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
       return dict[key] || fallback;
-    }
-
-    /* m1: Video preview play/pause */
-    var videoBtn = document.getElementById('pid-video-toggle');
-    var progressBar = document.getElementById('pid-video-progress-bar');
-    var videoTime = document.getElementById('pid-video-time');
-    var videoPlaying = false;
-    var videoPct = 32;
-    var videoTimer = null;
-
-    function renderVideoState() {
-      if (!videoBtn) return;
-      videoBtn.setAttribute('aria-pressed', String(videoPlaying));
-      var span = videoBtn.querySelector('span');
-      if (span) {
-        span.textContent = videoPlaying
-          ? t('interaktiva.videoPause', 'Jeda pratinjau')
-          : t('interaktiva.videoPlay', 'Putar pratinjau');
-      }
-      if (progressBar) progressBar.style.width = videoPct + '%';
-      if (videoTime) {
-        var totalSec = 225;
-        var cur = Math.round((videoPct / 100) * totalSec);
-        var mins = String(Math.floor(cur / 60)).padStart(2, '0');
-        var secs = String(cur % 60).padStart(2, '0');
-        videoTime.textContent = mins + ':' + secs + ' / 03:45';
-      }
-    }
-
-    if (videoBtn) {
-      videoBtn.addEventListener('click', function () {
-        videoPlaying = !videoPlaying;
-        if (videoPlaying) {
-          videoTimer = window.setInterval(function () {
-            videoPct = videoPct >= 100 ? 0 : videoPct + 4;
-            renderVideoState();
-          }, 500);
-        } else if (videoTimer) {
-          window.clearInterval(videoTimer);
-          videoTimer = null;
-        }
-        renderVideoState();
-      });
     }
 
     /* m2: Interactive infographic hotspots */
@@ -877,7 +832,6 @@
     }
 
     onLangHooks.push(function () {
-      renderVideoState();
       renderHotspot();
       renderWheel();
     });
