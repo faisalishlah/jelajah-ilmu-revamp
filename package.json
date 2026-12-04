@@ -1,0 +1,11 @@
+{
+  "name": "jelajah-ilmu-website",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i assets/css/design-system.css -o assets/css/theme.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
