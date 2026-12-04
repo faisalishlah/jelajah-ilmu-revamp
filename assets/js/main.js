@@ -233,166 +233,6 @@
     });
   }
 
-  function initHeroVideo() {
-    var video = document.querySelector('[data-hero-video]');
-    if (!video || !video.canPlayType('video/webm')) return;
-
-    var hero = video.closest('.landing-hero');
-    var playbackAllowed = window.matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)');
-    var heroVisible = !('IntersectionObserver' in window);
-
-    function syncPlayback() {
-      if (!playbackAllowed.matches) {
-        video.pause();
-        hero.classList.remove('is-video-ready');
-        if (video.hasAttribute('src')) {
-          video.removeAttribute('src');
-          video.load();
-        }
-        return;
-      }
-
-      if (!heroVisible || document.hidden) {
-        video.pause();
-        return;
-      }
-
-      if (!video.hasAttribute('src')) video.src = video.dataset.heroVideo;
-      if (video.paused) {
-        video.play().catch(function () { /* Keep the poster if autoplay is unavailable. */ });
-      }
-    }
-
-    video.addEventListener('playing', function () {
-      if (!playbackAllowed.matches) return;
-      hero.classList.add('is-video-ready');
-    });
-    video.addEventListener('error', function () {
-      hero.classList.remove('is-video-ready');
-    });
-    playbackAllowed.addEventListener('change', syncPlayback);
-    document.addEventListener('visibilitychange', syncPlayback);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        heroVisible = entries[0].intersectionRatio > .1;
-        syncPlayback();
-      }, { threshold: .1 }).observe(hero);
-    }
-    syncPlayback();
-  }
-
-  function initProductTiles() {
-    document.querySelectorAll('.product-tile-link').forEach(function (tile) {
-      tile.addEventListener('pointerenter', function (event) {
-        if (event.pointerType === 'touch') return;
-        var bounds = tile.getBoundingClientRect();
-        var distances = [
-          ['left', event.clientX - bounds.left],
-          ['right', bounds.right - event.clientX],
-          ['top', event.clientY - bounds.top],
-          ['bottom', bounds.bottom - event.clientY]
-        ];
-        var edge = distances.reduce(function (nearest, side) {
-          return side[1] < nearest[1] ? side : nearest;
-        });
-        tile.dataset.waveFrom = edge[0];
-        tile.classList.add('is-wave-hovered');
-      });
-
-      tile.addEventListener('pointerleave', function () {
-        tile.classList.remove('is-wave-hovered');
-      });
-    });
-  }
-
-  function initProductShowcase() {
-    var layout = document.querySelector('[data-showcase]');
-    if (!layout) return;
-
-    var steps = Array.from(layout.querySelectorAll('[data-showcase-step]'));
-    var links = Array.from(layout.closest('.school-needs').querySelectorAll('.showcase-link'));
-    var pin = layout.querySelector('.showcase-pin');
-    var track = pin.querySelector('.showcase-track');
-    var desktop = window.matchMedia('(min-width: 960px) and (min-height: 600px)');
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var scheduledFrame = 0;
-    var currentIndex = -1;
-    var renderedPosition = null;
-    var lastFrameTime = 0;
-
-    function update(frameTime) {
-      scheduledFrame = 0;
-      if (!desktop.matches) return;
-
-      var readingLine = parseFloat(getComputedStyle(pin).top) + pin.offsetHeight / 2;
-      var centers = steps.map(function (step) {
-        var box = step.getBoundingClientRect();
-        return box.top + box.height / 2;
-      });
-      var after = centers.findIndex(function (center) { return center > readingLine; });
-      var position = after === -1 ? steps.length - 1 : 0;
-      if (after > 0) {
-        var fraction = (readingLine - centers[after - 1]) / (centers[after] - centers[after - 1]);
-        var blend = Math.max(0, Math.min(1, (fraction - .15) / .70));
-        position = after - 1 + blend * blend * (3 - 2 * blend);
-      }
-
-      var elapsed = Math.min(frameTime - lastFrameTime, 24);
-      lastFrameTime = frameTime;
-      if (reducedMotion.matches) {
-        renderedPosition = Math.round(position);
-      } else if (renderedPosition === null || Math.abs(position - renderedPosition) < .001) {
-        renderedPosition = position;
-      } else {
-        // Smooth uneven scroll events without introducing a fixed transition lag.
-        renderedPosition += (position - renderedPosition) * (1 - Math.exp(-elapsed / 44));
-        requestUpdate();
-      }
-
-      var index = Math.round(renderedPosition);
-      track.style.setProperty('--showcase-shift', (-100 * renderedPosition).toFixed(2) + '%');
-      pin.style.setProperty('--showcase-drift', reducedMotion.matches ? '0px' : (-9 * renderedPosition).toFixed(2) + 'px');
-      if (index !== currentIndex) {
-        links.forEach(function (link, i) {
-          if (i === index) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        });
-        currentIndex = index;
-      }
-    }
-
-    function requestUpdate() {
-      if (desktop.matches && !scheduledFrame) scheduledFrame = window.requestAnimationFrame(update);
-    }
-
-    function syncMode() {
-      if (desktop.matches && !track.children.length) {
-        steps.forEach(function (step) {
-          var slide = document.createElement('div');
-          slide.className = 'showcase-slide';
-          var graphic = step.querySelector('.needs-stage').cloneNode(true);
-          graphic.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
-          slide.appendChild(graphic);
-          track.appendChild(slide);
-        });
-      }
-      layout.classList.toggle('is-sticky', desktop.matches);
-      if (!desktop.matches) {
-        links.forEach(function (link) { link.removeAttribute('aria-current'); });
-        currentIndex = -1;
-        renderedPosition = null;
-      }
-      requestUpdate();
-    }
-
-    desktop.addEventListener('change', syncMode);
-    reducedMotion.addEventListener('change', requestUpdate);
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    onLangHooks.push(requestUpdate);
-    syncMode();
-  }
-
   function initImpactSequence() {
     var map = document.querySelector('[data-impact-map]');
     if (!map || !('IntersectionObserver' in window)) return;
@@ -400,7 +240,8 @@
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reducedMotion.matches) return;
 
-    var values = map.parentElement.querySelectorAll('.impact-value');
+    var metrics = map.parentElement.querySelector('.impact-metrics');
+    var values = metrics.querySelectorAll('.impact-value');
     var formatter = new Intl.NumberFormat(safeGetLang());
     var pinAnimations = [];
     onLangHooks.push(function (lang) { formatter = new Intl.NumberFormat(lang); });
@@ -485,7 +326,7 @@
     });
     map.classList.add('is-waiting-for-pins');
     mapObserver.observe(map);
-    mapObserver.observe(map.nextElementSibling);
+    mapObserver.observe(metrics);
   }
 
   function initTestimonials() {
@@ -1363,16 +1204,21 @@
       .replace(/"/g, '&quot;');
   }
 
-  /* Homepage: Latest 3 Ecosystem News Cards */
+  /* Homepage: School stories and ecosystem news cards */
   function initHomeNewsStrip() {
     var wrap = document.getElementById('home-latest-news');
     if (!wrap || !Array.isArray(window.JELI_BERITA)) return;
 
     var archiveLink = document.getElementById('home-news-archive');
 
+    var orderedIds = (wrap.dataset.featuredArticles || '').trim().split(/\s+/);
+    var featuredArticles = orderedIds.map(function (id) {
+      return window.JELI_BERITA.find(function (article) { return article.id === id; });
+    }).filter(Boolean);
+    if (!featuredArticles.length) featuredArticles = window.JELI_BERITA.slice(0, 3);
+
     function renderHomeNews() {
       var lang = safeGetLang();
-      var featuredArticles = window.JELI_BERITA.slice(0, 3);
       var articleCount = window.JELI_BERITA.length;
       if (archiveLink) archiveLink.textContent = lang === 'en' ? 'Browse all ' + articleCount + ' articles' : 'Lihat seluruh ' + articleCount + ' berita';
       var readLbl = lang === 'en' ? 'Read article' : 'Baca selengkapnya';
@@ -1699,10 +1545,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initNavigation();
-    initHeroVideo();
-    initProductTiles();
     initTabGroups();
-    initProductShowcase();
     initImpactSequence();
     initTestimonials();
     initWhiteboard();
