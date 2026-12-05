@@ -1790,6 +1790,7 @@ summary { list-style: none; }
 .reference-home .masthead :focus-visible { outline-color: var(--color-forest); }
 .reference-home .masthead .menu-button { border-color: var(--color-forest); }
 .reference-home .masthead-actions > .nav-signin { border-color: color-mix(in srgb, var(--color-forest) 28%, var(--color-paper)); }
+.reference-home .navigation { column-gap: clamp(.65rem, 1.2vw, 1.4rem); }
 .reference-home .navigation > a:hover,
 .reference-home .navigation summary:hover,
 .reference-home .product-menu[open] summary { color: var(--color-forest); background: var(--color-paper); }
