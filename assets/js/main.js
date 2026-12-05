@@ -251,20 +251,10 @@
     if (!marquee) return;
 
     var logos = marquee.querySelector('.partner-logos');
-    var toggle = marquee.querySelector('.partner-marquee-toggle');
     var copy = logos.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     logos.after(copy);
     marquee.classList.add('is-enhanced');
-    toggle.hidden = false;
-
-    toggle.addEventListener('click', function () {
-      var paused = marquee.classList.toggle('is-paused');
-      var key = paused ? 'partnership.logoPlay' : 'partnership.logoPause';
-      var dictionary = (window.JELI_I18N && window.JELI_I18N[safeGetLang()]) || {};
-      toggle.dataset.i18n = key;
-      toggle.textContent = dictionary[key] || (paused ? 'Jalankan slider' : 'Jeda slider');
-    });
   }
 
   function initImpactSequence() {
