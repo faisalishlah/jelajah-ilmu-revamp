@@ -233,13 +233,38 @@
     });
   }
 
-  function initHeroLogoMotion() {
-    var orbit = document.querySelector('.ecosystem-orbit');
-    if (!orbit || !('IntersectionObserver' in window)) return;
+  function initViewportMotion() {
+    if (!('IntersectionObserver' in window)) return;
 
-    new IntersectionObserver(function (entries) {
-      orbit.classList.toggle('is-offscreen', !entries[0].isIntersecting);
-    }).observe(orbit);
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
+    });
+    document.querySelectorAll('.ecosystem-orbit, [data-partner-marquee]').forEach(function (item) {
+      observer.observe(item);
+    });
+  }
+
+  function initPartnerMarquee() {
+    var marquee = document.querySelector('[data-partner-marquee]');
+    if (!marquee) return;
+
+    var logos = marquee.querySelector('.partner-logos');
+    var toggle = marquee.querySelector('.partner-marquee-toggle');
+    var copy = logos.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    logos.after(copy);
+    marquee.classList.add('is-enhanced');
+    toggle.hidden = false;
+
+    toggle.addEventListener('click', function () {
+      var paused = marquee.classList.toggle('is-paused');
+      var key = paused ? 'partnership.logoPlay' : 'partnership.logoPause';
+      var dictionary = (window.JELI_I18N && window.JELI_I18N[safeGetLang()]) || {};
+      toggle.dataset.i18n = key;
+      toggle.textContent = dictionary[key] || (paused ? 'Jalankan slider' : 'Jeda slider');
+    });
   }
 
   function initImpactSequence() {
@@ -1213,53 +1238,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  /* Homepage: School stories and ecosystem news cards */
-  function initHomeNewsStrip() {
-    var wrap = document.getElementById('home-latest-news');
-    if (!wrap || !Array.isArray(window.JELI_BERITA)) return;
-
-    var archiveLink = document.getElementById('home-news-archive');
-
-    var orderedIds = (wrap.dataset.featuredArticles || '').trim().split(/\s+/);
-    var featuredArticles = orderedIds.map(function (id) {
-      return window.JELI_BERITA.find(function (article) { return article.id === id; });
-    }).filter(Boolean);
-    if (!featuredArticles.length) featuredArticles = window.JELI_BERITA.slice(0, 3);
-
-    function renderHomeNews() {
-      var lang = safeGetLang();
-      var articleCount = window.JELI_BERITA.length;
-      if (archiveLink) archiveLink.textContent = lang === 'en' ? 'Browse all ' + articleCount + ' articles' : 'Lihat seluruh ' + articleCount + ' berita';
-      var readLbl = lang === 'en' ? 'Read article' : 'Baca selengkapnya';
-
-      wrap.innerHTML = featuredArticles
-        .map(function (art) {
-          var title = lang === 'en' ? (art.homeTitleEn || art.titleEn) : (art.homeTitleId || art.titleId);
-          var category = lang === 'id' && art.category === 'News' ? 'Berita' : art.category;
-          var articleHref = 'berita.html#' + encodeURIComponent(art.id);
-          var date = lang === 'en' ? art.dateEn : art.dateId;
-          var excerpt = lang === 'en' ? art.excerptEn : art.excerptId;
-          var badgeClass = art.category === 'News' ? 'green' : 'amber';
-          return (
-            '<article class="news-card">' +
-            '<a href="' + articleHref + '" class="news-card-media">' +
-            '<img src="' + escapeHtml(art.homeCover || art.image) + '" alt="' + escapeHtml(title) + '" loading="lazy" onerror="jeliImgFallback(this,\'' + escapeHtml(art.imageFallback) + '\')" />' +
-            '</a>' +
-            '<div class="news-card-body">' +
-            '<div class="news-meta-row"><span class="status-pill ' + badgeClass + '">' + escapeHtml(category) + '</span><span>' + escapeHtml(date) + '</span></div>' +
-            '<h3><a href="' + articleHref + '">' + escapeHtml(title) + '</a></h3>' +
-            '<p>' + escapeHtml(excerpt) + '</p>' +
-            '<div class="news-card-footer"><a href="' + articleHref + '" aria-label="' + escapeHtml(readLbl + ' — ' + title) + '">' + readLbl + '</a></div>' +
-            '</div></article>'
-          );
-        })
-        .join('');
-    }
-
-    onLangHooks.push(renderHomeNews);
-    renderHomeNews();
-  }
-
   /* Berita Page: Featured Spotlight, Filter, Search & Full Article Modal */
   function initBeritaPage() {
     var grid = document.getElementById('news-grid');
@@ -1554,7 +1532,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initNavigation();
-    initHeroLogoMotion();
+    initPartnerMarquee();
+    initViewportMotion();
     initTabGroups();
     initImpactSequence();
     initTestimonials();
@@ -1565,7 +1544,6 @@
     initJelajahBacaWidgets();
     initTkaInteractive();
     initDemoModal();
-    initHomeNewsStrip();
     initBeritaPage();
     initLanguageSwitcher();
   });

@@ -972,42 +972,8 @@ summary { list-style: none; }
 .needs-stage-books img:first-child { transform: rotate(-7deg); }
 .needs-stage-books img:last-child { transform: rotate(7deg); }
 .needs-stage-exam { width: 100%; aspect-ratio: auto; min-height: 10.75rem; padding: clamp(.65rem, 2vw, 1.5rem); background: var(--color-lemon); }
-.home-news, .home-footer { background: var(--color-jeli-green-tint); }
-.home-news-archive { display: flex; justify-content: center; margin-top: clamp(1.4rem, 3vw, 2.4rem); }
-.home-news-grid { display: grid; gap: clamp(.85rem, 2.4vw, 1.7rem); }
-.home-news .news-card {
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--color-forest) 18%, transparent);
-  background: var(--color-paper);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-forest) 5%, transparent);
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-}
-.home-news .news-card:is(:hover, :focus-within) {
-  border-color: color-mix(in srgb, var(--color-forest) 42%, transparent);
-  box-shadow: 0 8px 22px color-mix(in srgb, var(--color-forest) 12%, transparent);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-news .news-card:is(:hover, :focus-within) { transform: translateY(-4px); }
-}
-.home-news .news-card-media {
-  flex: none;
-  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
-  aspect-ratio: 16 / 9;
-}
-.home-news .news-card-media img { height: 100%; aspect-ratio: auto; object-fit: contain; background: var(--color-sand); }
-.home-news .news-card-media:focus-visible { outline-offset: -4px; }
-.home-news .news-card-body { height: auto; flex: 1; gap: .8rem; padding: clamp(1rem, 2vw, 1.5rem); }
-.home-news .news-meta-row { justify-content: space-between; color: var(--color-muted); column-gap: .65rem; }
-.home-news .news-card h3 { font-size: clamp(1.18rem, .98rem + .6vw, 1.5rem); line-height: 1.19; }
-.home-news .news-card-body > p { font-size: .9375rem; }
-.home-news .news-card-footer { padding-top: .15rem; color: var(--color-forest); }
-.home-news .news-card-footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
-@media (min-width: 660px) {
-  .home-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1000px) {
-  .home-news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.home-footer { background: var(--color-jeli-green-tint); }
+
 .reference-home .navigation > a[aria-current="page"]:not(:hover) { background: transparent; }
 
 .testimonial-section { padding-top: 0; }
@@ -1793,7 +1759,7 @@ summary { list-style: none; }
 .reference-home .navigation.is-open { color: var(--color-forest); background: var(--color-jeli-green-tint); }
 
 .ecosystem-hero > .wrap, .ecosystem-overview .wrap, .ecosystem-solutions .wrap,
-.ecosystem-roles .wrap, .impact-panel, .ecosystem-stories > .wrap, .ecosystem-video .wrap {
+.ecosystem-roles .wrap, .impact-panel, .ecosystem-partnership .wrap, .partner-proof .wrap, .ecosystem-voices .wrap, .ecosystem-video .wrap {
   width: min(1230px, calc(100% - 2 * var(--gutter)));
 }
 .ecosystem-hero {
@@ -1991,8 +1957,8 @@ summary { list-style: none; }
 
 .ecosystem-solutions, .ecosystem-video { background: var(--color-jeli-green-tint); }
 .ecosystem-solutions .section-intro h2, .ecosystem-roles .section-intro h2,
-.ecosystem-stories .section-intro h2 { color: var(--color-forest-hover); font-weight: 750; text-wrap: balance; }
-.ecosystem-solutions .section-intro p, .ecosystem-stories .section-intro p { max-width: 63ch; }
+.ecosystem-partnership h2, .partner-proof h2, .ecosystem-voices h2 { color: var(--color-forest-hover); font-weight: 750; text-wrap: balance; }
+.ecosystem-solutions .section-intro p { max-width: 63ch; }
 .ecosystem-products { display: grid; gap: clamp(.85rem, 2vw, 1.4rem); }
 .ecosystem-product {
   display: grid;
@@ -2058,24 +2024,96 @@ summary { list-style: none; }
 .ecosystem-role p { margin-top: .5rem; max-width: 45ch; }
 
 .ecosystem-map-caption { margin: .55rem auto 1.4rem; color: var(--color-paper); text-align: center; font-size: .84rem; }
-.ecosystem-partnership {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
+.ecosystem-partnership { background: var(--color-jeli-green-tint); }
+.ecosystem-partnership-layout {
+  display: grid;
   align-items: center;
-  justify-content: space-between;
-  gap: .9rem 1.4rem;
-  margin-top: clamp(1.1rem, 3vw, 2rem);
-  padding: clamp(.9rem, 2.5vw, 1.45rem);
-  border-radius: var(--radius-media);
-  background: color-mix(in srgb, var(--color-paper) 12%, transparent);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
 }
-.ecosystem-partnership #partner-jelajah-ilmu { position: absolute; top: 0; }
-.ecosystem-partnership h3 { font-size: clamp(1rem, .9rem + .34vw, 1.24rem); }
-.ecosystem-partnership p { margin-top: .35rem; max-width: 67ch; font-size: .9rem; }
-.ecosystem-voices { margin-top: clamp(2.3rem, 6vw, 5rem); }
+.ecosystem-partnership-copy p { margin-top: .9rem; max-width: 52ch; }
+.ecosystem-partnership-copy .actions { margin-top: 1.3rem; }
+.ecosystem-partnership-image {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius-media);
+  background: var(--color-paper);
+}
+
+.partner-proof { background: var(--color-paper); text-align: center; }
+.partner-proof h2 { margin-bottom: clamp(1.25rem, 3vw, 2.5rem); }
+.partner-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.partner-logos[aria-hidden="true"] { display: none; }
+.partner-logos li {
+  display: grid;
+  place-items: center;
+  min-height: clamp(6rem, 11vw, 8rem);
+  padding: .85rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-media);
+  background: var(--color-paper);
+}
+.partner-logos img {
+  display: block;
+  width: 100%;
+  max-width: 9rem;
+  height: 3.6rem;
+  object-fit: contain;
+}
+.partner-marquee-toggle {
+  min-height: 44px;
+  margin-top: .55rem;
+  padding: .25rem .85rem;
+  border: 0;
+  border-radius: 99rem;
+  color: var(--color-forest);
+  background: transparent;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.partner-marquee-toggle:hover { background: var(--color-jeli-green-tint); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .partner-marquee.is-enhanced .partner-marquee-window {
+    container-type: inline-size;
+    overflow: hidden;
+  }
+  .partner-marquee.is-enhanced .partner-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: partner-logo-scroll 38s linear infinite;
+  }
+  .partner-marquee.is-enhanced .partner-logos {
+    display: flex;
+    flex: none;
+    min-width: 100cqw;
+    padding-inline-end: .75rem;
+  }
+  .partner-marquee.is-enhanced .partner-logos li { flex: 1 0 clamp(8.5rem, 28cqw, 12rem); }
+  .partner-marquee:is(.is-paused, .is-offscreen) .partner-marquee-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .partner-marquee-window:hover .partner-marquee-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee-toggle { display: none; }
+}
+@keyframes partner-logo-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.ecosystem-voices { padding-block: var(--band-padding); background: var(--color-jeli-green-tint); }
 .ecosystem-voices .section-intro { margin-bottom: clamp(.85rem, 3vw, 2rem); }
-.ecosystem-voices .section-intro h3 { font-size: clamp(1.4rem, 1rem + 1.3vw, 2.15rem); }
 .ecosystem-voices .testimonial-slide blockquote { font-size: clamp(1.1rem, .95rem + 1vw, 1.8rem); }
 .ecosystem-video { padding-top: 0; }
 .ecosystem-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-media); background: var(--color-forest-hover); }
@@ -2092,6 +2130,7 @@ summary { list-style: none; }
 @media (min-width: 840px) {
   .ecosystem-hero-layout { grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); }
   .ecosystem-overview-layout, .ecosystem-video-layout { grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); }
+  .ecosystem-partnership-layout { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
   .ecosystem-product { grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); }
 }
 @media (max-width: 839px) {
