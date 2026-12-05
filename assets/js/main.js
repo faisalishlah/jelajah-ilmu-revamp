@@ -1238,6 +1238,48 @@
       .replace(/"/g, '&quot;');
   }
 
+  /* Homepage: Latest 3 Ecosystem News Cards */
+  function initHomeNewsStrip() {
+    var wrap = document.getElementById('home-latest-news');
+    if (!wrap || !Array.isArray(window.JELI_BERITA)) return;
+
+    var archiveLink = document.getElementById('home-news-archive');
+
+    function renderHomeNews() {
+      var lang = safeGetLang();
+      var featuredArticles = window.JELI_BERITA.slice(0, 3);
+      var articleCount = window.JELI_BERITA.length;
+      if (archiveLink) archiveLink.textContent = lang === 'en' ? 'Browse all ' + articleCount + ' articles' : 'Lihat seluruh ' + articleCount + ' berita';
+      var readLbl = lang === 'en' ? 'Read article' : 'Baca selengkapnya';
+
+      wrap.innerHTML = featuredArticles
+        .map(function (art) {
+          var title = lang === 'en' ? (art.homeTitleEn || art.titleEn) : (art.homeTitleId || art.titleId);
+          var category = lang === 'id' && art.category === 'News' ? 'Berita' : art.category;
+          var articleHref = 'berita.html#' + encodeURIComponent(art.id);
+          var date = lang === 'en' ? art.dateEn : art.dateId;
+          var excerpt = lang === 'en' ? art.excerptEn : art.excerptId;
+          var badgeClass = art.category === 'News' ? 'green' : 'amber';
+          return (
+            '<article class="news-card">' +
+            '<a href="' + articleHref + '" class="news-card-media">' +
+            '<img src="' + escapeHtml(art.homeCover || art.image) + '" alt="' + escapeHtml(title) + '" loading="lazy" onerror="jeliImgFallback(this,\'' + escapeHtml(art.imageFallback) + '\')" />' +
+            '</a>' +
+            '<div class="news-card-body">' +
+            '<div class="news-meta-row"><span class="status-pill ' + badgeClass + '">' + escapeHtml(category) + '</span><span>' + escapeHtml(date) + '</span></div>' +
+            '<h3><a href="' + articleHref + '">' + escapeHtml(title) + '</a></h3>' +
+            '<p>' + escapeHtml(excerpt) + '</p>' +
+            '<div class="news-card-footer"><a href="' + articleHref + '" aria-label="' + escapeHtml(readLbl + ' — ' + title) + '">' + readLbl + '</a></div>' +
+            '</div></article>'
+          );
+        })
+        .join('');
+    }
+
+    onLangHooks.push(renderHomeNews);
+    renderHomeNews();
+  }
+
   /* Berita Page: Featured Spotlight, Filter, Search & Full Article Modal */
   function initBeritaPage() {
     var grid = document.getElementById('news-grid');
@@ -1544,6 +1586,7 @@
     initJelajahBacaWidgets();
     initTkaInteractive();
     initDemoModal();
+    initHomeNewsStrip();
     initBeritaPage();
     initLanguageSwitcher();
   });

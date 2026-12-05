@@ -973,7 +973,47 @@ summary { list-style: none; }
 .needs-stage-books img:last-child { transform: rotate(7deg); }
 .needs-stage-exam { width: 100%; aspect-ratio: auto; min-height: 10.75rem; padding: clamp(.65rem, 2vw, 1.5rem); background: var(--color-lemon); }
 .home-footer { background: var(--color-jeli-green-tint); }
-
+.home-news { background: var(--color-paper); }
+.home-news-heading {
+  margin-bottom: clamp(1.4rem, 4vw, 2.8rem);
+  color: var(--color-forest);
+  letter-spacing: -.035em;
+}
+.home-news-archive { display: flex; justify-content: center; margin-top: clamp(1.4rem, 3vw, 2.4rem); }
+.home-news-grid { display: grid; gap: clamp(.85rem, 2.4vw, 1.7rem); }
+.home-news .news-card {
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-forest) 18%, transparent);
+  background: var(--color-paper);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-forest) 5%, transparent);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.home-news .news-card:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--color-forest) 42%, transparent);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--color-forest) 12%, transparent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-news .news-card:is(:hover, :focus-within) { transform: translateY(-4px); }
+}
+.home-news .news-card-media {
+  flex: none;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  aspect-ratio: 16 / 9;
+}
+.home-news .news-card-media img { height: 100%; aspect-ratio: auto; object-fit: contain; background: var(--color-sand); }
+.home-news .news-card-media:focus-visible { outline-offset: -4px; }
+.home-news .news-card-body { height: auto; flex: 1; gap: .8rem; padding: clamp(1rem, 2vw, 1.5rem); }
+.home-news .news-meta-row { justify-content: space-between; color: var(--color-muted); column-gap: .65rem; }
+.home-news .news-card h3 { font-size: clamp(1.18rem, .98rem + .6vw, 1.5rem); line-height: 1.19; }
+.home-news .news-card-body > p { font-size: .9375rem; }
+.home-news .news-card-footer { padding-top: .15rem; color: var(--color-forest); }
+.home-news .news-card-footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+@media (min-width: 660px) {
+  .home-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .home-news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .reference-home .navigation > a[aria-current="page"]:not(:hover) { background: transparent; }
 
 .testimonial-section { padding-top: 0; }
@@ -1759,7 +1799,7 @@ summary { list-style: none; }
 .reference-home .navigation.is-open { color: var(--color-forest); background: var(--color-jeli-green-tint); }
 
 .ecosystem-hero > .wrap, .ecosystem-overview .wrap, .ecosystem-solutions .wrap,
-.ecosystem-roles .wrap, .impact-panel, .ecosystem-partnership .wrap, .partner-proof .wrap, .ecosystem-voices .wrap, .ecosystem-video .wrap {
+.ecosystem-roles .wrap, .impact-panel, .ecosystem-partnership .wrap, .partner-proof .wrap, .ecosystem-voices .wrap, .home-news .wrap, .ecosystem-video .wrap {
   width: min(1230px, calc(100% - 2 * var(--gutter)));
 }
 .ecosystem-hero {
@@ -1774,25 +1814,8 @@ summary { list-style: none; }
   align-items: center;
   gap: clamp(1.5rem, 4vw, 4rem);
 }
-.ecosystem-context {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  min-height: 36px;
-  padding: .3rem .7rem;
-  border-radius: 100vw;
-  border: 1px solid color-mix(in srgb, var(--color-forest) 20%, var(--color-paper));
-  background: var(--color-paper);
-  color: var(--color-forest);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: .81rem;
-}
-.ecosystem-context::before { content: ""; width: .5em; height: .5em; flex: none; border-radius: 50%; background: var(--color-forest); }
-.ecosystem-context:hover { text-decoration: underline; }
 .ecosystem-hero h1 {
   max-width: 100%;
-  margin-top: clamp(.9rem, 2vw, 1.5rem);
   font-size: clamp(2.25rem, 1.7rem + 3vw, 4.1rem);
   font-weight: 750;
   letter-spacing: -.05em;
@@ -2045,7 +2068,7 @@ summary { list-style: none; }
 .partner-proof h2 { margin-bottom: clamp(1.25rem, 3vw, 2.5rem); }
 .partner-logos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .75rem;
   list-style: none;
   margin: 0;
@@ -2068,6 +2091,17 @@ summary { list-style: none; }
   height: 3.6rem;
   object-fit: contain;
 }
+.partner-logo-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  color: var(--color-ink);
+  font-weight: 750;
+  line-height: 1.08;
+  text-align: left;
+}
+.partner-logo-wordmark img { width: 2.4rem; height: auto; }
 .partner-marquee-toggle {
   min-height: 44px;
   margin-top: .55rem;
@@ -2083,6 +2117,9 @@ summary { list-style: none; }
 }
 .partner-marquee-toggle:hover { background: var(--color-jeli-green-tint); }
 
+@media (min-width: 720px) {
+  .partner-logos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .partner-marquee.is-enhanced .partner-marquee-window {
     container-type: inline-size;
@@ -2091,7 +2128,7 @@ summary { list-style: none; }
   .partner-marquee.is-enhanced .partner-marquee-track {
     display: flex;
     width: max-content;
-    animation: partner-logo-scroll 38s linear infinite;
+    animation: partner-logo-scroll 62s linear infinite;
   }
   .partner-marquee.is-enhanced .partner-logos {
     display: flex;
@@ -2115,7 +2152,6 @@ summary { list-style: none; }
 .ecosystem-voices { padding-block: var(--band-padding); background: var(--color-jeli-green-tint); }
 .ecosystem-voices .section-intro { margin-bottom: clamp(.85rem, 3vw, 2rem); }
 .ecosystem-voices .testimonial-slide blockquote { font-size: clamp(1.1rem, .95rem + 1vw, 1.8rem); }
-.ecosystem-video { padding-top: 0; }
 .ecosystem-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-media); background: var(--color-forest-hover); }
 .ecosystem-video-layout { padding: clamp(.9rem, 2.6vw, 2rem); border-radius: var(--radius-panel); background: var(--color-paper); }
 
