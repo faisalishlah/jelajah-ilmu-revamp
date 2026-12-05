@@ -264,11 +264,11 @@ summary { list-style: none; }
 }
 .product-menu-grid a {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: .75rem;
+  grid-template-rows: 3rem 1fr;
+  justify-items: start;
+  align-items: start;
+  gap: .65rem;
   height: 100%;
-  min-height: 56px;
   padding: .55rem;
   border: 1px solid transparent;
   border-radius: .85rem;
@@ -282,14 +282,16 @@ summary { list-style: none; }
   border-color: color-mix(in srgb, var(--color-forest) 24%, var(--color-paper));
   background: var(--color-jeli-green-tint);
 }
-.product-menu-grid .study-emblem { width: clamp(2.2rem, 3.3vw, 3.2rem); }
-.product-menu-copy strong { display: block; font-size: 1rem; font-weight: 700; }
-.product-menu-copy small {
-  display: block;
-  max-width: 36ch;
-  margin-top: .25rem;
+.product-menu-logo {
+  width: min(100%, 10.5rem);
+  height: 3rem;
+  object-fit: contain;
+  object-position: left center;
+}
+.product-menu-description {
+  max-width: 42ch;
   color: var(--color-muted);
-  font: 400 .875rem/1.4 var(--font-body);
+  font: 400 .875rem/1.45 var(--font-body);
 }
 .masthead .product-menu-panel a:focus-visible { outline-color: var(--color-forest); outline-offset: 2px; }
 .product-menu-all {
@@ -604,7 +606,7 @@ summary { list-style: none; }
     box-shadow: 0 16px 42px color-mix(in srgb, var(--color-jeli-black) 14%, transparent);
   }
   .product-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem 1.15rem; }
-  .product-menu-grid a { min-height: 76px; padding: .75rem; }
+  .product-menu-grid a { padding: .75rem; }
   .product-menu-all { margin-top: 1rem; }
   .directory { grid-template-columns: repeat(5,minmax(0,1fr)); }
   .directory-compact, .grid-four { grid-template-columns: repeat(4,minmax(0,1fr)); }
