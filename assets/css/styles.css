@@ -1014,8 +1014,6 @@ summary { list-style: none; }
 @media (min-width: 1000px) {
   .home-news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.reference-home .navigation > a[aria-current="page"]:not(:hover) { background: transparent; }
-
 .testimonial-section { padding-top: 0; }
 .testimonial-section .section-intro :is(h2, h3) { color: var(--color-forest); }
 .testimonial-slider {
@@ -1795,6 +1793,12 @@ summary { list-style: none; }
 .reference-home .navigation > a:hover,
 .reference-home .navigation summary:hover,
 .reference-home .product-menu[open] summary { color: var(--color-forest); background: var(--color-paper); }
+.reference-home .navigation > a[aria-current="page"] {
+  color: var(--color-paper);
+  background: var(--color-forest);
+  font-weight: 700;
+}
+.reference-home .navigation > a[aria-current="page"]:hover { background: var(--color-forest-hover); }
 .reference-home .product-menu[open] summary::after { color: var(--color-forest); }
 .reference-home .navigation.is-open { color: var(--color-forest); background: var(--color-jeli-green-tint); }
 
