@@ -1965,47 +1965,38 @@ summary { list-style: none; }
 .ecosystem-shortcut-arrow { color: var(--color-forest); font-weight: 750; }
 
 .ecosystem-overview { background: var(--color-paper); }
-.ecosystem-route {
-  padding: clamp(1.15rem, 3.5vw, 2.6rem);
+.ecosystem-overview-photo { margin: 0; }
+.ecosystem-overview-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: var(--radius-panel);
-  background: var(--color-jeli-green-tint);
 }
-.ecosystem-route-title { color: var(--color-forest); font-size: clamp(1.25rem, .95rem + 1.2vw, 1.75rem); font-weight: 750; }
-.ecosystem-route ul, .ecosystem-benefits { list-style: none; margin: 1rem 0 0; padding: 0; }
-.ecosystem-route ul { display: grid; gap: .65rem; }
-.ecosystem-route li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .3rem .65rem;
-  min-width: 0;
-  padding: .55rem .7rem;
-  border-radius: .95rem;
-  background: var(--color-paper);
-}
-.ecosystem-route li strong { flex: 1 0 calc(100% - 3rem); min-width: 0; }
-.ecosystem-route .study-emblem { width: 2rem; }
-.ecosystem-route a { display: inline-flex; align-items: center; min-height: 36px; margin-inline-start: .1rem; color: var(--color-forest); font-size: .88rem; }
-.ecosystem-route a:first-of-type { margin-inline-start: 2.65rem; }
 .ecosystem-overview h2, .ecosystem-video h2 { color: var(--color-forest-hover); font-weight: 750; text-wrap: balance; }
 .ecosystem-overview-copy h2 + p, .ecosystem-video h2 + p { margin-top: .85rem; max-width: 59ch; }
-.ecosystem-benefits { display: grid; gap: .9rem; }
+.ecosystem-benefits {
+  display: grid;
+  gap: .9rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
 .ecosystem-benefits li { position: relative; padding-inline-start: 1.8rem; }
 .ecosystem-benefits li::before {
-  content: "✓";
+  content: "";
   position: absolute;
-  top: .1em;
+  inset-block-start: .5lh;
   inset-inline-start: 0;
-  display: grid;
-  place-items: center;
+  translate: 0 -50%;
   width: 1.2rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--color-forest);
-  color: var(--color-paper);
-  font-size: .78rem;
+  background: var(--color-forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.3 6.3 4.7 8.7 9.7 3.4' fill='none' stroke='white' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 65% no-repeat;
 }
-.ecosystem-benefits strong { color: var(--color-forest); white-space: pre-line; }
+.ecosystem-benefits strong {
+  color: var(--color-forest);
+  font-size: clamp(.875rem, 4.45vw, 1rem);
+}
 .ecosystem-benefits p { margin-top: .15rem; color: var(--color-muted); }
 
 .ecosystem-school-panels {
