@@ -1876,7 +1876,12 @@ summary { list-style: none; }
 .ecosystem-orbit-tile.ecosystem-pid { left: -1%; top: 56%; --orbit-delay: -3s; }
 .ecosystem-orbit-tile.ecosystem-soal { right: 2%; top: 8%; --orbit-delay: -1.8s; }
 .ecosystem-orbit-tile.ecosystem-baca { right: -1%; top: 43%; --orbit-delay: -4.2s; }
-.ecosystem-orbit-tile.ecosystem-tka { right: 4%; top: 74%; --orbit-delay: -5.4s; }
+.ecosystem-orbit-tile.ecosystem-tka {
+  left: 54%;
+  top: 106.5%;
+  translate: -50% -50%;
+  --orbit-delay: -5.4s;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .ecosystem-orbit-tile {
