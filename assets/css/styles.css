@@ -1872,31 +1872,23 @@ summary { list-style: none; }
   min-height: 0;
   object-fit: contain;
 }
-.ecosystem-orbit-tile.ecosystem-jeli { left: 2%; top: 12%; --orbit-start: 63%; }
-.ecosystem-orbit-tile.ecosystem-pid { left: -1%; top: 56%; --orbit-start: 43%; }
-.ecosystem-orbit-tile.ecosystem-soal { right: 2%; top: 8%; --orbit-start: 83%; }
-.ecosystem-orbit-tile.ecosystem-baca { right: -1%; top: 43%; --orbit-start: 3%; }
-.ecosystem-orbit-tile.ecosystem-tka { right: 4%; top: 74%; --orbit-start: 23%; }
+.ecosystem-orbit-tile.ecosystem-jeli { left: 2%; top: 12%; --orbit-delay: -.6s; }
+.ecosystem-orbit-tile.ecosystem-pid { left: -1%; top: 56%; --orbit-delay: -3s; }
+.ecosystem-orbit-tile.ecosystem-soal { right: 2%; top: 8%; --orbit-delay: -1.8s; }
+.ecosystem-orbit-tile.ecosystem-baca { right: -1%; top: 43%; --orbit-delay: -4.2s; }
+.ecosystem-orbit-tile.ecosystem-tka { right: 4%; top: 74%; --orbit-delay: -5.4s; }
 
-@supports (offset-path: ellipse(50% 50% at center)) {
-  .ecosystem-visual > img { height: 90%; }
-  .ecosystem-orbit { inset: clamp(.85rem, 3.8%, 1.3rem) 8.5% 4.8%; }
-  .ecosystem-orbit .ecosystem-orbit-tile {
-    inset: 0 auto auto 0;
-    width: clamp(2.85rem, 20%, 6.5rem);
-    height: clamp(1.4rem, 8%, 2.6rem);
-    offset-path: ellipse(50% 50% at center);
-    offset-anchor: center;
-    offset-distance: var(--orbit-start);
-    offset-rotate: 0deg;
+@media (prefers-reduced-motion: no-preference) {
+  .ecosystem-orbit-tile {
+    --orbit-lift: clamp(7px, 1vw, 14px);
+    animation: ecosystem-logo-float 6s ease-in-out var(--orbit-delay) infinite;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .ecosystem-orbit-tile { animation: ecosystem-logo-orbit 30s linear infinite; }
-    .ecosystem-orbit.is-offscreen .ecosystem-orbit-tile { animation-play-state: paused; }
-  }
+  .ecosystem-orbit.is-offscreen .ecosystem-orbit-tile { animation-play-state: paused; }
 }
-@keyframes ecosystem-logo-orbit {
-  to { offset-distance: calc(var(--orbit-start) + 100%); }
+@keyframes ecosystem-logo-float {
+  0%, 100% { transform: translateY(0); }
+  28% { transform: translateY(calc(-1 * var(--orbit-lift))); }
+  72% { transform: translateY(calc(.55 * var(--orbit-lift))); }
 }
 
 .ecosystem-shortcuts { display: grid; gap: .65rem; margin-top: clamp(1.25rem, 3.3vw, 3rem); }
