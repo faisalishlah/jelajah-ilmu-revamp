@@ -1821,9 +1821,10 @@ summary { list-style: none; }
   align-items: center;
   gap: clamp(1.5rem, 4vw, 4rem);
 }
+.ecosystem-hero-copy { container-type: inline-size; }
 .ecosystem-hero h1 {
-  max-width: 100%;
-  font-size: clamp(2.25rem, 1.7rem + 3vw, 4.1rem);
+  font-size: clamp(1.75rem, min(10.4cqi, 1.7rem + 3vw), 4.1rem);
+  white-space: pre-line;
   font-weight: 750;
   letter-spacing: -.05em;
   line-height: 1.05;
@@ -2212,12 +2213,8 @@ summary { list-style: none; }
   .ecosystem-product { grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); }
 }
 @media (max-width: 839px) {
-  .ecosystem-hero h1 { max-width: 17ch; }
   .ecosystem-hero-copy, .ecosystem-overview-copy, .ecosystem-video-layout > div { grid-row: 1; }
   .ecosystem-visual { max-width: 34rem; width: 100%; margin-inline: auto; }
-}
-@media (max-width: 519px) {
-  .ecosystem-hero h1 { max-width: none; font-size: clamp(2rem, 9.6vw, 2.6rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ecosystem-shortcut:hover { transform: translateY(-3px); }
