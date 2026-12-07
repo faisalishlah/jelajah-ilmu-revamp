@@ -249,12 +249,6 @@ summary { list-style: none; }
   color: var(--color-ink);
   background: var(--color-paper);
 }
-.product-menu-heading {
-  margin: .2rem .55rem .65rem;
-  color: var(--color-forest);
-  font-size: .85rem;
-  font-weight: 700;
-}
 .product-menu-grid {
   display: grid;
   gap: .35rem;
@@ -294,21 +288,7 @@ summary { list-style: none; }
   font: 400 .875rem/1.45 var(--font-body);
 }
 .masthead .product-menu-panel a:focus-visible { outline-color: var(--color-forest); outline-offset: 2px; }
-.product-menu-all {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  min-height: 44px;
-  margin-top: .65rem;
-  padding: .55rem;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-forest);
-  font-weight: 700;
-}
-.product-menu-all:hover span:first-child { text-decoration: underline; }
-.product-menu-all span[aria-hidden] { transition: transform 210ms ease; }
 @media (prefers-reduced-motion: no-preference) {
-  .product-menu-all:is(:hover, :focus-visible) span[aria-hidden] { transform: translateX(4px); }
   .product-menu[open] .product-menu-panel {
     animation: product-menu-reveal 260ms cubic-bezier(.2, .75, .3, 1) both;
   }
@@ -607,7 +587,6 @@ summary { list-style: none; }
   }
   .product-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem 1.15rem; }
   .product-menu-grid a { padding: .75rem; }
-  .product-menu-all { margin-top: 1rem; }
   .directory { grid-template-columns: repeat(5,minmax(0,1fr)); }
   .directory-compact, .grid-four { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .footer-directory { grid-template-columns: 1.2fr 1fr 1fr 1fr; grid-template-areas: "identity products access contact"; }
@@ -1984,7 +1963,7 @@ summary { list-style: none; }
   color: var(--color-paper);
   font-size: .78rem;
 }
-.ecosystem-benefits strong { color: var(--color-forest); }
+.ecosystem-benefits strong { color: var(--color-forest); white-space: pre-line; }
 .ecosystem-benefits p { margin-top: .15rem; color: var(--color-muted); }
 
 .ecosystem-school-panels {
