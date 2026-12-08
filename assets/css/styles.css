@@ -2070,18 +2070,17 @@ summary { list-style: none; }
   background: var(--color-jeli-green-tint);
 }
 .ecosystem-role-portrait {
-  --portrait-height: 104%;
+  --portrait-height: 109%;
   position: relative;
-  aspect-ratio: 4 / 3;
-  max-block-size: 18rem;
+  width: min(68%, 16.25rem);
+  aspect-ratio: 1;
+  margin: clamp(.45rem, 1.25vw, 1rem) auto 0;
   overflow: hidden;
-  border-radius: 1rem;
-  background:
-    radial-gradient(circle closest-side at 50% 60%, color-mix(in srgb, var(--color-jeli-teal-tint) 75%, var(--color-paper)) 98%, transparent),
-    color-mix(in srgb, var(--color-jeli-teal-tint) 24%, var(--color-paper));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-jeli-teal-tint) 75%, var(--color-paper));
 }
-.ecosystem-role-portrait-teacher { --portrait-height: 117%; }
-.ecosystem-role-portrait-student { --portrait-height: 122%; }
+.ecosystem-role-portrait-teacher { --portrait-height: 123%; }
+.ecosystem-role-portrait-student { --portrait-height: 129%; }
 .ecosystem-role-portrait img {
   position: absolute;
   left: 50%;
@@ -2091,7 +2090,7 @@ summary { list-style: none; }
   height: var(--portrait-height);
   translate: -52.5% 0;
 }
-.ecosystem-role h3 { margin-top: .8rem; color: var(--color-forest-hover); }
+.ecosystem-role h3 { margin-top: clamp(.9rem, 2.05vw, 1.5rem); color: var(--color-forest-hover); }
 .ecosystem-role p { margin-top: .5rem; max-width: 45ch; }
 
 .ecosystem-partnership { background: var(--color-jeli-green-tint); }
