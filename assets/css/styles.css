@@ -258,7 +258,7 @@ summary { list-style: none; }
 }
 .product-menu-grid a {
   display: grid;
-  grid-template-rows: 3rem 1fr;
+  grid-template-rows: 3.5rem 1fr;
   justify-items: start;
   align-items: start;
   gap: .65rem;
@@ -277,10 +277,19 @@ summary { list-style: none; }
   background: var(--color-jeli-green-tint);
 }
 .product-menu-logo {
-  width: min(100%, 10.5rem);
-  height: 3rem;
-  object-fit: contain;
-  object-position: left center;
+  width: min(100%, var(--product-menu-logo-width, 8rem));
+  height: auto;
+  align-self: center;
+}
+/* Account for transparent padding in the library and TKA artwork. */
+.product-menu-grid a[href="jelajah-baca.html"] .product-menu-logo {
+  --product-menu-logo-width: 8.75rem;
+  margin-inline-start: -.4rem;
+}
+.product-menu-grid a[href="tka-racing.html"] .product-menu-logo {
+  --product-menu-logo-width: 8.55rem;
+  margin-inline-start: -.27rem;
+  translate: 0 -.14rem;
 }
 .product-menu-description {
   max-width: 42ch;
