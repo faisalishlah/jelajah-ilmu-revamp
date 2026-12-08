@@ -1233,13 +1233,9 @@
     var wrap = document.getElementById('home-latest-news');
     if (!wrap || !Array.isArray(window.JELI_BERITA)) return;
 
-    var archiveLink = document.getElementById('home-news-archive');
-
     function renderHomeNews() {
       var lang = safeGetLang();
       var featuredArticles = window.JELI_BERITA.slice(0, 3);
-      var articleCount = window.JELI_BERITA.length;
-      if (archiveLink) archiveLink.textContent = lang === 'en' ? 'Browse all ' + articleCount + ' articles' : 'Lihat seluruh ' + articleCount + ' berita';
       var readLbl = lang === 'en' ? 'Read article' : 'Baca selengkapnya';
 
       wrap.innerHTML = featuredArticles
