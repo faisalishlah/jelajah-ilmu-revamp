@@ -2161,8 +2161,27 @@ summary { list-style: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .partner-marquee.is-enhanced .partner-marquee-window {
+    --marquee-edge-width: clamp(1rem, 5vw, 4.25rem);
+    position: relative;
     container-type: inline-size;
     overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 var(--marquee-edge-width), #000 calc(100% - var(--marquee-edge-width)), transparent);
+  }
+  .partner-marquee.is-enhanced .partner-marquee-window::before,
+  .partner-marquee.is-enhanced .partner-marquee-window::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: var(--marquee-edge-width);
+    z-index: 1;
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+    mask-image: linear-gradient(var(--marquee-edge-direction, to right), #000, transparent);
+  }
+  .partner-marquee.is-enhanced .partner-marquee-window::before { inset-inline-start: 0; }
+  .partner-marquee.is-enhanced .partner-marquee-window::after {
+    --marquee-edge-direction: to left;
+    inset-inline-end: 0;
   }
   .partner-marquee.is-enhanced .partner-marquee-track {
     display: flex;
