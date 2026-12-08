@@ -154,8 +154,10 @@
       if (!open) closeProducts();
     }
 
-    trigger.addEventListener('click', function () {
-      setMenu(!navigation.classList.contains('is-open'));
+    trigger.addEventListener('click', function (event) {
+      var open = !navigation.classList.contains('is-open');
+      setMenu(open);
+      if (open && event.detail === 0) navigation.querySelector('a').focus({ preventScroll: true });
     });
     navigation.querySelectorAll('a').forEach(function (control) {
       control.addEventListener('click', function () { setMenu(false); });
