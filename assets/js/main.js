@@ -1409,10 +1409,11 @@
 
     function reveal(panel) {
       var heading = panel.querySelector('h1, h2');
+      var container = panel === hero ? hero : reading;
       heading.focus({ preventScroll: true });
-      var box = heading.getBoundingClientRect();
-      var margin = parseFloat(window.getComputedStyle(panel).scrollMarginTop);
-      if (box.top < margin || box.bottom > window.innerHeight) panel.scrollIntoView({ block: 'start' });
+      var top = container.getBoundingClientRect().top;
+      var margin = parseFloat(window.getComputedStyle(container).scrollMarginTop);
+      if (top < margin || heading.getBoundingClientRect().bottom > window.innerHeight) container.scrollIntoView({ block: 'start' });
     }
 
     function restoreLocation(focus) {
