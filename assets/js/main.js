@@ -1230,6 +1230,63 @@
       .replace(/"/g, '&quot;');
   }
 
+  function initHelpPage() {
+    var form = document.querySelector('[data-help-search]');
+    if (!form || !window.JELI_I18N) return;
+
+    var input = form.querySelector('input');
+    var results = document.getElementById('help-results');
+    var topics = results.querySelector('[data-help-topics]');
+    var faq = results.querySelector('[data-help-faq]');
+    var toolbar = results.querySelector('[data-help-toolbar]');
+    var status = toolbar.querySelector('[data-help-status]');
+    var empty = results.querySelector('[data-help-empty]');
+    var entries = Array.from(results.querySelectorAll('[data-help-entry]'));
+    var groups = Array.from(topics.querySelectorAll('[data-help-group]'));
+
+    function normalize(text) {
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function filterHelp() {
+      var terms = normalize(input.value).split(' ').filter(Boolean);
+      var searching = terms.length > 0;
+      var matches = 0;
+      entries.forEach(function (entry) {
+        var text = normalize(entry.textContent + ' ' + entry.dataset.helpKeywords);
+        entry.hidden = !terms.every(function (term) { return text.includes(term); });
+        if (!entry.hidden) matches += 1;
+      });
+
+      groups.forEach(function (group) { group.hidden = !group.querySelector('[data-help-entry]:not([hidden])'); });
+      topics.hidden = !topics.querySelector('[data-help-entry]:not([hidden])');
+      faq.hidden = !faq.querySelector('[data-help-entry]:not([hidden])');
+      empty.hidden = !searching || matches > 0;
+      toolbar.hidden = !searching;
+      var language = safeGetLang();
+      var template = window.JELI_I18N[language]['help.resultCount'];
+      status.textContent = searching ? template.replace('{count}', new Intl.NumberFormat(language).format(matches)) : '';
+    }
+
+    form.hidden = false;
+    input.addEventListener('input', filterHelp);
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      filterHelp();
+      results.focus({ preventScroll: true });
+      results.scrollIntoView({ block: 'start' });
+    });
+    results.querySelectorAll('[data-help-clear]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        input.value = '';
+        filterHelp();
+        input.focus();
+      });
+    });
+    onLangHooks.push(filterHelp);
+    filterHelp();
+  }
+
   /* Homepage: Latest 3 Ecosystem News Cards */
   function initHomeNewsStrip() {
     var wrap = document.getElementById('home-latest-news');
@@ -1574,6 +1631,7 @@
     initJelajahBacaWidgets();
     initTkaInteractive();
     initDemoModal();
+    initHelpPage();
     initHomeNewsStrip();
     initBeritaPage();
     initLanguageSwitcher();

@@ -1836,6 +1836,105 @@ summary { list-style: none; }
 }
 :is(.reference-home, .reference-lms) .navigation.is-open > .mobile-nav-signin:hover { background: var(--color-forest-hover); }
 
+/* Help centre */
+.help-hero {
+  padding-block: clamp(3.25rem, 7vw, 6.5rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 10% 90%, color-mix(in srgb, var(--color-sun) 13%, transparent), transparent 54%),
+    radial-gradient(ellipse at 95% 10%, var(--color-jeli-teal-tint), transparent 55%),
+    var(--color-jeli-green-tint);
+}
+.help-hero h1 {
+  color: var(--color-forest-hover);
+  font-size: clamp(2.25rem, 5.6vw, 4.4rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.help-hero p { max-width: 52ch; margin: 1rem auto 0; color: var(--color-muted); }
+.help-search {
+  display: flex;
+  gap: .5rem;
+  width: min(100%, 38rem);
+  margin: clamp(1.25rem, 3vw, 2rem) auto 0;
+  padding: .4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 100vw;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-preview);
+}
+.help-search:focus-within { border-color: var(--color-forest); }
+.help-search input {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: .35rem .85rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: .95rem;
+}
+.help-search input:focus-visible { outline-offset: -2px; }
+.help-search .action { flex: none; }
+.help-content { width: min(1100px, calc(100% - 2 * var(--gutter))); padding-block: var(--band-padding); }
+.help-content h2 { margin-bottom: clamp(1rem, 2.5vw, 1.6rem); color: var(--color-forest-hover); font-weight: 700; }
+.help-topic-grid { display: grid; gap: clamp(.8rem, 2vw, 1.25rem); }
+.help-topic {
+  min-width: 0;
+  padding: clamp(.85rem, 1.8vw, 1.4rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-media);
+  background: var(--color-paper);
+}
+.help-topic-heading { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; color: var(--color-forest-hover); }
+.help-topic-heading .study-emblem { width: 2.65rem; }
+.help-topic-heading h3 { font-size: clamp(1.15rem, 1rem + .5vw, 1.42rem); font-weight: 700; }
+.help-topic ul { margin: 0; padding: 0; list-style: none; }
+.help-topic li + li { border-top: 1px solid var(--color-line); }
+.help-topic a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  min-height: 44px;
+  padding-block: .4rem;
+  color: var(--color-forest);
+  text-decoration: none;
+}
+.help-topic a:hover { text-decoration: underline; }
+.help-topic a::after {
+  content: "";
+  flex: none;
+  width: .45rem;
+  height: .45rem;
+  margin-inline-end: .2rem;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.help-topics:not([hidden]) + .help-faq { margin-top: var(--compact-padding); }
+.help-faq, .help-empty {
+  padding: clamp(1.1rem, 3.8vw, 3rem);
+  border-radius: var(--radius-panel);
+  background: var(--color-jeli-green-tint);
+}
+.help-faq .questions { max-width: none; }
+.help-faq .question { border-color: var(--color-line); }
+.help-faq .question summary { color: var(--color-forest-hover); font-size: clamp(1rem, .93rem + .3vw, 1.2rem); }
+.help-faq-answer p { max-width: 70ch; color: var(--color-muted); }
+.help-source-link { display: inline-block; margin-top: .6rem; color: var(--color-forest); }
+.help-results-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+.help-results-status { color: var(--color-muted); }
+.help-clear { min-height: 44px; padding: 0 .35rem; border: 0; color: var(--color-forest); background: transparent; text-decoration: underline; }
+.help-empty .action { margin-top: 1rem; }
+@media (min-width: 620px) {
+  .help-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .help-topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* Ecosystem page layout */
 .reference-lms main > section > .wrap,
 .ecosystem-hero > .wrap, .ecosystem-overview .wrap, .ecosystem-solutions .wrap,
