@@ -1248,7 +1248,8 @@
     var empty = searchResults.querySelector('[data-help-empty]');
     var matchList = searchResults.querySelector('[data-help-matches]');
     var toc = results.querySelector('[data-help-toc-toggle]');
-    var topicLinks = Array.from(results.querySelectorAll('[data-help-topics] a'));
+    var topicGroups = results.querySelectorAll('[data-help-category]');
+    var topicLinks = Array.from(results.querySelectorAll('[data-help-category] a'));
     var guideLinks = new Map(topicLinks.map(function (link) { return [link.hash.slice(1), link]; }));
     var entries = Array.from(directory.querySelectorAll('[data-help-entry]'));
     var target = null;
@@ -1402,6 +1403,7 @@
       if (landing) return;
 
       var group = guide ? guideLinks.get(guide.id).closest('[data-help-category]') : target;
+      topicGroups.forEach(function (topicGroup) { topicGroup.hidden = topicGroup !== group; });
       renderCrumbs(group, guide, entry);
       if (entry) renderArticle(entry);
       else renderBrowse(group, guide);
