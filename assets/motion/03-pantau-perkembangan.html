@@ -15,21 +15,8 @@
     user-select: none;
   }
 
-  svg:focus-visible {
-    outline: 2px solid #0c793f;
-    outline-offset: -2px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     svg * { transition: none !important; }
-  }
-
-  .interactive {
-    cursor: pointer;
-  }
-
-  .check-row {
-    cursor: pointer;
   }
 
   .check-row:hover rect.check-box {
@@ -37,7 +24,6 @@
   }
 
   .bar-col {
-    cursor: pointer;
     transition: filter 0.2s ease;
   }
 
@@ -53,7 +39,7 @@
     filter: brightness(1.06) drop-shadow(0 8px 18px rgba(37, 115, 212, 0.4));
   }
 </style>
-<svg id="scene" viewBox="84 9 440 440" xmlns="http://www.w3.org/2000/svg" lang="id" role="group" tabindex="0" aria-label="Evaluasi hasil belajar. Tekan angka 1 sampai 3 untuk memilih ceklis, panah atas untuk mengulang grafik, atau Spasi untuk mengulang.">
+<svg id="scene" viewBox="84 9 440 440" xmlns="http://www.w3.org/2000/svg" lang="id" role="img" aria-label="Animasi evaluasi hasil belajar">
   <defs>
     <!-- Orange clipboard body gradient -->
     <linearGradient id="clipboardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -118,7 +104,7 @@
   <!-- 1. MAIN ORANGE CLIPBOARD ("Evaluasi") -->
   <g id="clipboardGroup" opacity="0">
     <!-- Outer Orange Board -->
-    <rect id="boardHitArea" class="interactive" x="148" y="88" width="218" height="296" rx="24" fill="url(#clipboardGrad)" />
+    <rect id="boardHitArea" x="148" y="88" width="218" height="296" rx="24" fill="url(#clipboardGrad)" />
     <!-- Subtle Top Highlight Rim -->
     <rect x="153" y="93" width="208" height="286" rx="20" fill="none" stroke="#ffc45c" stroke-width="2" opacity="0.55" />
 
@@ -129,7 +115,7 @@
     <rect x="208" y="108" width="98" height="12" rx="5" fill="#d9dfe8" opacity="0.65" />
 
     <!-- Top Orange Clipboard Clasp -->
-    <g id="clipClasp" class="interactive">
+    <g id="clipClasp">
       <!-- Wide rounded clasp bar -->
       <rect x="202" y="75" width="110" height="38" rx="12" fill="url(#topClipGrad)" />
       <!-- Top arch -->
@@ -146,7 +132,7 @@
     </g>
 
     <!-- Checklist Row 1 (Checked by default) -->
-    <g id="checkRow1" class="check-row" data-row="0" opacity="0">
+    <g id="checkRow1" class="check-row" opacity="0">
       <rect class="check-box" x="184" y="168" width="28" height="28" rx="7" fill="#2bb67a" stroke="#2bb67a" stroke-width="2.5" />
       <path class="check-mark" d="M 191.5 182.2 L 196.2 187.0 L 205.2 177.2" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
       <rect x="221" y="173" width="84" height="6.5" rx="3.25" fill="#c4cad2" />
@@ -154,7 +140,7 @@
     </g>
 
     <!-- Checklist Row 2 (Checked by default) -->
-    <g id="checkRow2" class="check-row" data-row="1" opacity="0">
+    <g id="checkRow2" class="check-row" opacity="0">
       <rect class="check-box" x="184" y="212" width="28" height="28" rx="7" fill="#2bb67a" stroke="#2bb67a" stroke-width="2.5" />
       <path class="check-mark" d="M 191.5 226.2 L 196.2 231.0 L 205.2 221.2" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
       <rect x="221" y="217" width="62" height="6.5" rx="3.25" fill="#c4cad2" />
@@ -162,7 +148,7 @@
     </g>
 
     <!-- Checklist Row 3 (Unchecked box by default) -->
-    <g id="checkRow3" class="check-row" data-row="2" opacity="0">
+    <g id="checkRow3" class="check-row" opacity="0">
       <rect class="check-box" x="184" y="256" width="28" height="28" rx="7" fill="#ffffff" stroke="#b6bdc7" stroke-width="2.6" />
       <path class="check-mark" d="M 191.5 270.2 L 196.2 275.0 L 205.2 265.2" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
       <rect x="221" y="261" width="32" height="6.5" rx="3.25" fill="#c4cad2" />
@@ -173,7 +159,7 @@
   <!-- 2. POP-UP CARD ("Progres") WITH UPWARD-MOVING ANIMATED GRAPHIC -->
   <g id="popupGroup" class="progres-card" opacity="0" filter="url(#popupShadow)">
     <!-- Pop-up Card Background -->
-    <rect id="popupCardBg" class="interactive" x="242" y="196" width="184" height="198" rx="16" fill="url(#popupCardGrad)" />
+    <rect id="popupCardBg" x="242" y="196" width="184" height="198" rx="16" fill="url(#popupCardGrad)" />
     <rect x="243" y="197" width="182" height="196" rx="15" fill="none" stroke="#e4e7ed" stroke-width="1.5" />
 
     <!-- "Progres" Header -->
@@ -182,11 +168,11 @@
     <!-- UPWARD-MOVING ANIMATED BAR CHART (Baseline y = 332) -->
     <g id="chartBarsGroup">
       <!-- Bar 1 (Left, Short) -->
-      <rect id="bar1" class="bar-col" data-bar="0" x="262" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
+      <rect id="bar1" class="bar-col" x="262" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
       <!-- Bar 2 (Middle, Medium) -->
-      <rect id="bar2" class="bar-col" data-bar="1" x="291" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
+      <rect id="bar2" class="bar-col" x="291" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
       <!-- Bar 3 (Right, Tall) -->
-      <rect id="bar3" class="bar-col" data-bar="2" x="320" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
+      <rect id="bar3" class="bar-col" x="320" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
     </g>
 
     <!-- UPWARD-MOVING GREEN TREND ARROW -->
@@ -220,7 +206,7 @@
     </g>
 
     <!-- MAGNIFYING GLASS OVERLAY -->
-    <g id="magnifierGroup" class="interactive magnifier-el" opacity="0" filter="url(#lensShadow)">
+    <g id="magnifierGroup" class="magnifier-el" opacity="0" filter="url(#lensShadow)">
       <!-- Diagonal Blue Handle -->
       <line x1="414" y1="322" x2="447" y2="355" stroke="#2266c4" stroke-width="14" stroke-linecap="round" />
       <line x1="414" y1="322" x2="445" y2="353" stroke="#3182e8" stroke-width="7" stroke-linecap="round" opacity="0.45" />
@@ -246,20 +232,9 @@
   let elapsed = 0;
   let lastTs = null;
 
-  // State: default matches original image (2 checked boxes = 75%)
-  let checkedState = [true, true, false];
-  let targetPercent = 75;
+  // Two checked boxes show 75% progress.
+  const TARGET_PERCENT = 75;
   let displayedPercent = 0;
-  let userInteracted = false;
-
-  // Interactive impulses
-  const impulses = {
-    clipboard: 0,
-    popup: 0,
-    bars: [0, 0, 0],
-    magnifier: 0,
-    chartReplayBoost: 0
-  };
 
   // DOM References
   const clipboardGroup = document.getElementById("clipboardGroup");
@@ -304,7 +279,7 @@
   }
 
   // Pop-up transform around pivot (cx, cy)
-  function popTransform(t, start, end, cx, cy, extraScale = 0, extraY = 0) {
+  function popTransform(t, start, end, cx, cy, extraY = 0) {
     if (t < start) {
       return {
         opacity: 0,
@@ -312,7 +287,7 @@
       };
     }
     const p = clamp01((t - start) / (end - start));
-    const scale = Math.max(0.01, easeOutBack(p) + extraScale);
+    const scale = Math.max(0.01, easeOutBack(p));
     const opacity = easeOutCubic(clamp01(p * 2.8));
     const dy = (1 - easeOutCubic(p)) * 16 + extraY;
     return {
@@ -321,48 +296,9 @@
     };
   }
 
-  function syncChecklistVisuals() {
-    checkRows.forEach((row, idx) => {
-      const box = row.querySelector(".check-box");
-      const mark = row.querySelector(".check-mark");
-      if (checkedState[idx]) {
-        box.setAttribute("fill", "#2bb67a");
-        box.setAttribute("stroke", "#2bb67a");
-        mark.setAttribute("opacity", "1");
-      } else {
-        box.setAttribute("fill", "#ffffff");
-        box.setAttribute("stroke", "#b6bdc7");
-        mark.setAttribute("opacity", "0");
-      }
-    });
-  }
-
-  function updateTargetFromChecklist() {
-    const count = checkedState.filter(Boolean).length;
-    // Default 2 checked -> 75% (matching image); 0 -> 25%, 1 -> 50%, 3 -> 100%
-    const map = [25, 50, 75, 100];
-    targetPercent = map[count];
-  }
-
-  function pulseImpulse(setter, ms = 380) {
-    if (motionPreference.matches) {
-      render(4.25, 0.016);
-      return;
-    }
-    let start = null;
-    function step(now) {
-      if (!start) start = now;
-      const p = clamp01((now - start) / ms);
-      setter(Math.sin(p * Math.PI));
-      if (p < 1) requestAnimationFrame(step);
-      else setter(0);
-    }
-    requestAnimationFrame(step);
-  }
-
   function render(t, dt) {
     // 1. Main Clipboard pops up (0.05s -> 0.65s)
-    const clip = popTransform(t, 0.05, 0.65, 257, 236, impulses.clipboard * 0.05);
+    const clip = popTransform(t, 0.05, 0.65, 257, 236);
     clipboardGroup.setAttribute("opacity", clip.opacity.toFixed(3));
     clipboardGroup.setAttribute("transform", clip.transform);
 
@@ -379,21 +315,19 @@
     }
 
     // 3. "Progres" Pop-up Card appears (1.05s -> 1.70s)
-    const popCard = popTransform(t, 1.05, 1.70, 334, 295, impulses.popup * 0.06);
+    const popCard = popTransform(t, 1.05, 1.70, 334, 295);
     popupGroup.setAttribute("opacity", popCard.opacity.toFixed(3));
     popupGroup.setAttribute("transform", popCard.transform);
 
     // 4. Upward-Moving Bar Chart Columns grow upward from baseline y = 332 (1.55s -> 2.85s)
-    const scaleRatio = targetPercent / 75;
-    const baseHeights = [28, 42, 56].map((h) => h * scaleRatio);
+    const baseHeights = [28, 42, 56];
     const barStarts = [1.55, 1.78, 2.01];
     const baselineY = 332;
 
     for (let i = 0; i < 3; i++) {
       const p = clamp01((t - barStarts[i]) / 0.68);
       const growth = p <= 0 ? 0 : easeOutBack(p);
-      const extra = impulses.bars[i] * 12 + impulses.chartReplayBoost * 5;
-      const h = Math.max(0, baseHeights[i] * growth + extra);
+      const h = Math.max(0, baseHeights[i] * growth);
       barEls[i].setAttribute("height", h.toFixed(2));
       barEls[i].setAttribute("y", (baselineY - h).toFixed(2));
     }
@@ -418,12 +352,12 @@
       trendHead.setAttribute("opacity", "0");
     }
 
-    // 6. Bottom Progress Fill & Counter animate upward to targetPercent (2.00s -> 3.45s)
+    // 6. Bottom Progress Fill & Counter animate upward to TARGET_PERCENT (2.00s -> 3.45s)
     const progP = clamp01((t - 2.00) / 1.40);
     const progEase = easeOutCubic(progP);
-    const currentPct = Math.round(targetPercent * progEase);
+    const currentPct = Math.round(TARGET_PERCENT * progEase);
     displayedPercent += (currentPct - displayedPercent) * Math.min(1, dt * 18);
-    const shownPct = progP >= 0.99 ? targetPercent : Math.round(displayedPercent);
+    const shownPct = progP >= 0.99 ? TARGET_PERCENT : Math.round(displayedPercent);
 
     const maxTrackW = 102;
     const fillW = maxTrackW * (shownPct / 100);
@@ -432,82 +366,18 @@
 
     // 7. Magnifying Glass pops in (2.25s -> 2.85s) & gently floats upward to inspect chart (2.85s -> 4.10s)
     const scanPhase = clamp01((t - 2.85) / 1.25);
-    const upwardFloatY = -6.5 * Math.sin(scanPhase * Math.PI) - impulses.magnifier * 8;
+    const upwardFloatY = -6.5 * Math.sin(scanPhase * Math.PI);
     const mag = popTransform(
       t,
       2.25,
       2.85,
       395,
       305,
-      impulses.magnifier * 0.1,
       upwardFloatY
     );
     magnifierGroup.setAttribute("opacity", mag.opacity.toFixed(3));
     magnifierGroup.setAttribute("transform", mag.transform);
   }
-
-  // Interactive Checklist Toggles (updates progress percentage & animates upward bars)
-  checkRows.forEach((row, idx) => {
-    row.addEventListener("click", (e) => {
-      e.stopPropagation();
-      userInteracted = true;
-      checkedState[idx] = !checkedState[idx];
-      syncChecklistVisuals();
-      updateTargetFromChecklist();
-
-      if (elapsed < 3.5) elapsed = 3.55;
-      pulseImpulse((v) => { impulses.popup = v * 0.75; }, 340);
-      for (let i = 0; i < 3; i++) {
-        setTimeout(() => {
-          pulseImpulse((v) => { impulses.bars[i] = v * 0.85; }, 380);
-        }, i * 55);
-      }
-    });
-  });
-
-  // Interactive Individual Bar Surge on Click
-  barEls.forEach((bar, idx) => {
-    bar.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (elapsed < 2.8) elapsed = 2.85;
-      pulseImpulse((v) => { impulses.bars[idx] = v * 1.25; }, 420);
-    });
-  });
-
-  // Interactive Magnifying Glass Inspect Pulse
-  magnifierGroup.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (elapsed < 2.9) elapsed = 2.95;
-    pulseImpulse((v) => { impulses.magnifier = v; }, 460);
-  });
-
-  // Clicking the Progres Pop-up Card replays the upward chart & arrow animation
-  document.getElementById("popupCardBg").addEventListener("click", (e) => {
-    e.stopPropagation();
-    elapsed = 1.05;
-    pulseImpulse((v) => { impulses.popup = v; }, 360);
-  });
-
-  // Clicking the Clipboard replays the full 5-second pop-up animation
-  function replayFullSequence() {
-    elapsed = 0;
-    pulseImpulse((v) => { impulses.clipboard = v; }, 380);
-  }
-  document.getElementById("boardHitArea").addEventListener("click", replayFullSequence);
-  document.getElementById("clipClasp").addEventListener("click", replayFullSequence);
-
-  // Keyboard controls: 1-3 toggle checklist items, UpArrow replays upward chart, R/Space replays all
-  window.addEventListener("keydown", (e) => {
-    if (e.key >= "1" && e.key <= "3") {
-      checkRows[parseInt(e.key, 10) - 1].dispatchEvent(new Event("click"));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      elapsed = 1.05;
-    } else if (e.key.toLowerCase() === "r" || e.code === "Space") {
-      e.preventDefault();
-      replayFullSequence();
-    }
-  });
 
   // Main 5.0-second seamless loop
   function tick(ts) {
@@ -515,21 +385,11 @@
     const dt = (ts - lastTs) / 1000;
     lastTs = ts;
 
-    elapsed += dt;
-    if (elapsed >= DURATION) {
-      elapsed = elapsed % DURATION;
-      if (!userInteracted) {
-        checkedState = [true, true, false];
-        targetPercent = 75;
-        syncChecklistVisuals();
-      }
-    }
-
+    elapsed = (elapsed + dt) % DURATION;
     render(elapsed, dt);
     animationFrame = requestAnimationFrame(tick);
   }
 
-  syncChecklistVisuals();
   function syncPlayback() {
     cancelAnimationFrame(animationFrame);
     if (motionPreference.matches) {

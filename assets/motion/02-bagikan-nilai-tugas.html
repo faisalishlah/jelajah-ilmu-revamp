@@ -15,21 +15,11 @@
     user-select: none;
   }
 
-  svg:focus-visible {
-    outline: 2px solid #0c793f;
-    outline-offset: -2px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     svg * { transition: none !important; }
   }
 
-  .interactive {
-    cursor: pointer;
-  }
-
   .star-node {
-    cursor: pointer;
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -50,7 +40,7 @@
     filter: drop-shadow(0 10px 24px rgba(255, 255, 255, 0.18));
   }
 </style>
-<svg id="scene" viewBox="85 -13 420 420" xmlns="http://www.w3.org/2000/svg" lang="id" role="group" tabindex="0" aria-label="Bagikan dan nilai tugas. Tekan angka 1 sampai 5 untuk memberi bintang atau Spasi untuk mengulang.">
+<svg id="scene" viewBox="85 -13 420 420" xmlns="http://www.w3.org/2000/svg" lang="id" role="img" aria-label="Animasi bagikan dan nilai tugas">
   <defs>
     <!-- Clipboard gradient -->
     <linearGradient id="clipboardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -88,7 +78,7 @@
   </defs>
 
   <!-- 1. CLIPBOARD & TUGAS DOCUMENT -->
-  <g id="clipboardGroup" class="interactive clipboard-body" opacity="0">
+  <g id="clipboardGroup" class="clipboard-body" opacity="0">
     <!-- Orange Clipboard Backing -->
     <rect x="178" y="88" width="204" height="276" rx="22" fill="url(#clipboardGrad)" />
     <!-- Inner subtle bevel -->
@@ -135,10 +125,7 @@
   </g>
 
   <!-- 2. SHARE ICON CARD (Bottom-Left) -->
-  <g id="shareGroup" class="interactive share-card" opacity="0" filter="url(#cardShadow)">
-    <!-- Ripple ring on click -->
-    <rect id="shareRipple" x="142" y="230" width="114" height="114" rx="26" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0" />
-
+  <g id="shareGroup" class="share-card" opacity="0" filter="url(#cardShadow)">
     <!-- Rounded Blue Square -->
     <rect x="142" y="230" width="114" height="114" rx="26" fill="url(#shareBlueGrad)" />
     <!-- Top-left glossy highlight -->
@@ -155,7 +142,7 @@
   </g>
 
   <!-- 3. POINTER CURSOR -->
-  <g id="cursorGroup" class="interactive" opacity="0" filter="url(#softFloatShadow)">
+  <g id="cursorGroup" opacity="0" filter="url(#softFloatShadow)">
     <path
       d="M 232 315
          L 232 361
@@ -195,7 +182,7 @@
     <!-- 5 Stars Container (x = 290, 322, 354, 386, 418; y = 290) -->
     <g id="starsContainer">
       <!-- Star 1 -->
-      <g id="star1" class="star-node" data-star="1" opacity="0">
+      <g id="star1" class="star-node" opacity="0">
         <polygon
           points="290,275 294.4,284.0 304.3,285.4 297.1,292.4 298.8,302.2 290,297.6 281.2,302.2 282.9,292.4 275.7,285.4 285.6,284.0"
           fill="#fbbc03"
@@ -206,7 +193,7 @@
       </g>
 
       <!-- Star 2 -->
-      <g id="star2" class="star-node" data-star="2" opacity="0">
+      <g id="star2" class="star-node" opacity="0">
         <polygon
           points="322,275 326.4,284.0 336.3,285.4 329.1,292.4 330.8,302.2 322,297.6 313.2,302.2 314.9,292.4 307.7,285.4 317.6,284.0"
           fill="#fbbc03"
@@ -217,7 +204,7 @@
       </g>
 
       <!-- Star 3 -->
-      <g id="star3" class="star-node" data-star="3" opacity="0">
+      <g id="star3" class="star-node" opacity="0">
         <polygon
           points="354,275 358.4,284.0 368.3,285.4 361.1,292.4 362.8,302.2 354,297.6 345.2,302.2 346.9,292.4 339.7,285.4 349.6,284.0"
           fill="#fbbc03"
@@ -228,7 +215,7 @@
       </g>
 
       <!-- Star 4 -->
-      <g id="star4" class="star-node" data-star="4" opacity="0">
+      <g id="star4" class="star-node" opacity="0">
         <polygon
           points="386,275 390.4,284.0 400.3,285.4 393.1,292.4 394.8,302.2 386,297.6 377.2,302.2 378.9,292.4 371.7,285.4 381.6,284.0"
           fill="#fbbc03"
@@ -239,7 +226,7 @@
       </g>
 
       <!-- Star 5 -->
-      <g id="star5" class="star-node" data-star="5" opacity="0">
+      <g id="star5" class="star-node" opacity="0">
         <polygon
           points="418,275 422.4,284.0 432.3,285.4 425.1,292.4 426.8,302.2 418,297.6 409.2,302.2 410.9,292.4 403.7,285.4 413.6,284.0"
           fill="#c9cad3"
@@ -260,22 +247,9 @@
   let animationFrame;
 
   const DURATION = 5.0; // 5-second seamless loop
-  const GOLD = "#fbbc03";
-  const GREY = "#c9cad3";
 
   let elapsed = 0;
   let lastTs = null;
-  let activeStars = 4; // Matches original 4 gold stars + 1 grey star by default
-  let userOverrodeStars = false;
-
-  // Interactive spring impulses
-  const impulses = {
-    clipboard: 0,
-    share: 0,
-    cursor: 0,
-    bubble: 0,
-    stars: [0, 0, 0, 0, 0]
-  };
 
   // Element references
   const clipboardGroup = document.getElementById("clipboardGroup");
@@ -283,7 +257,6 @@
   const tugasBadgeGroup = document.getElementById("tugasBadgeGroup");
   const docLinesGroup = document.getElementById("docLinesGroup");
   const shareGroup = document.getElementById("shareGroup");
-  const shareRipple = document.getElementById("shareRipple");
   const cursorGroup = document.getElementById("cursorGroup");
   const bubbleGroup = document.getElementById("bubbleGroup");
 
@@ -294,7 +267,6 @@
     document.getElementById("star4"),
     document.getElementById("star5")
   ];
-  const starPolygons = starGroups.map((g) => g.querySelector("polygon"));
   const starCenters = [
     { x: 290, y: 290 },
     { x: 322, y: 290 },
@@ -318,7 +290,7 @@
   }
 
   // Pop-up helper around a pivot point (cx, cy)
-  function popTransform(t, start, end, cx, cy, extraScale = 0, extraY = 0) {
+  function popTransform(t, start, end, cx, cy, extraScale = 0) {
     if (t < start) {
       return {
         opacity: 0,
@@ -328,24 +300,16 @@
     const p = clamp01((t - start) / (end - start));
     const s = Math.max(0.01, easeOutBack(p) + extraScale);
     const op = easeOutCubic(clamp01(p * 2.6));
-    const dy = (1 - easeOutCubic(p)) * 14 + extraY;
+    const dy = (1 - easeOutCubic(p)) * 14;
     return {
       opacity: op,
       transform: `translate(${cx}, ${cy + dy}) scale(${s.toFixed(4)}) translate(${-cx}, ${-cy})`
     };
   }
 
-  function applyStarColors() {
-    for (let i = 0; i < 5; i++) {
-      const color = i < activeStars ? GOLD : GREY;
-      starPolygons[i].setAttribute("fill", color);
-      starPolygons[i].setAttribute("stroke", color);
-    }
-  }
-
   function render(t) {
     // 1. Clipboard pops up first (0.05s -> 0.65s)
-    const clip = popTransform(t, 0.05, 0.65, 280, 225, impulses.clipboard * 0.06);
+    const clip = popTransform(t, 0.05, 0.65, 280, 225);
     clipboardGroup.setAttribute("opacity", clip.opacity.toFixed(3));
     clipboardGroup.setAttribute("transform", clip.transform);
 
@@ -363,21 +327,9 @@
     docLinesGroup.setAttribute("transform", lines.transform);
 
     // 3. Share card pops up (1.00s -> 1.50s)
-    const share = popTransform(t, 1.00, 1.50, 199, 287, impulses.share * 0.09);
+    const share = popTransform(t, 1.00, 1.50, 199, 287);
     shareGroup.setAttribute("opacity", share.opacity.toFixed(3));
     shareGroup.setAttribute("transform", share.transform);
-
-    // Share ripple ring when clicked
-    if (impulses.share > 0.01) {
-      const rScale = 1 + (1 - impulses.share) * 0.24;
-      shareRipple.setAttribute("opacity", (impulses.share * 0.85).toFixed(3));
-      shareRipple.setAttribute(
-        "transform",
-        `translate(199, 287) scale(${rScale.toFixed(3)}) translate(-199, -287)`
-      );
-    } else {
-      shareRipple.setAttribute("opacity", "0");
-    }
 
     // 4. Cursor pops in and taps the share button (1.35s -> 1.85s)
     let cursorTapScale = 0;
@@ -385,12 +337,12 @@
       const tapP = (t - 1.65) / 0.30;
       cursorTapScale = -0.14 * Math.sin(tapP * Math.PI);
     }
-    const cursor = popTransform(t, 1.35, 1.75, 245, 340, cursorTapScale - impulses.cursor * 0.14);
+    const cursor = popTransform(t, 1.35, 1.75, 245, 340, cursorTapScale);
     cursorGroup.setAttribute("opacity", cursor.opacity.toFixed(3));
     cursorGroup.setAttribute("transform", cursor.transform);
 
     // 5. Rating Speech Bubble pops up (1.70s -> 2.15s)
-    const bubble = popTransform(t, 1.70, 2.15, 354, 290, impulses.bubble * 0.06);
+    const bubble = popTransform(t, 1.70, 2.15, 354, 290);
     bubbleGroup.setAttribute("opacity", bubble.opacity.toFixed(3));
     bubbleGroup.setAttribute("transform", bubble.transform);
 
@@ -403,92 +355,12 @@
         st,
         st + 0.42,
         starCenters[i].x,
-        starCenters[i].y,
-        impulses.stars[i] * 0.28
+        starCenters[i].y
       );
       starGroups[i].setAttribute("opacity", star.opacity.toFixed(3));
       starGroups[i].setAttribute("transform", star.transform);
     }
   }
-
-  // Trigger smooth spring impulse on any interactive element
-  function pulseImpulse(setter, durationMs = 380) {
-    if (motionPreference.matches) {
-      render(4.25);
-      return;
-    }
-    let start = null;
-    function step(now) {
-      if (!start) start = now;
-      const p = clamp01((now - start) / durationMs);
-      setter(Math.sin(p * Math.PI));
-      if (p < 1) {
-        requestAnimationFrame(step);
-      } else {
-        setter(0);
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-  // Interactive Star Rating: click any star to set rating & cascade pop stars up to that index
-  starGroups.forEach((starEl, idx) => {
-    starEl.addEventListener("click", (e) => {
-      e.stopPropagation();
-      userOverrodeStars = true;
-      activeStars = idx + 1;
-      applyStarColors();
-
-      // Jump to completed state if still early in sequence so stars are immediately visible
-      if (elapsed < 3.9) {
-        elapsed = 3.95;
-      }
-
-      pulseImpulse((v) => { impulses.bubble = v * 0.5; }, 320);
-      for (let j = 0; j <= idx; j++) {
-        setTimeout(() => {
-          pulseImpulse((v) => { impulses.stars[j] = v; }, 360);
-        }, j * 55);
-      }
-    });
-  });
-
-  // Interactive Share Button & Cursor click
-  function triggerShareAction(e) {
-    e.stopPropagation();
-    if (elapsed < 1.8) elapsed = 1.85;
-    pulseImpulse((v) => { impulses.share = v; }, 450);
-    pulseImpulse((v) => { impulses.cursor = v; }, 320);
-  }
-  shareGroup.addEventListener("click", triggerShareAction);
-  cursorGroup.addEventListener("click", triggerShareAction);
-
-  // Clicking the clipboard restarts the 5-second sequential pop-up animation
-  clipboardGroup.addEventListener("click", () => {
-    elapsed = 0;
-    pulseImpulse((v) => { impulses.clipboard = v; }, 380);
-  });
-
-  // Clicking the speech bubble cascades all stars sequentially
-  bubbleGroup.addEventListener("click", () => {
-    if (elapsed < 3.9) elapsed = 3.95;
-    pulseImpulse((v) => { impulses.bubble = v; }, 340);
-    for (let i = 0; i < 5; i++) {
-      setTimeout(() => {
-        pulseImpulse((v) => { impulses.stars[i] = v; }, 360);
-      }, i * 65);
-    }
-  });
-
-  // Keyboard shortcuts (1-5 to rate stars, R/Space to replay)
-  window.addEventListener("keydown", (e) => {
-    if (e.key >= "1" && e.key <= "5") {
-      starGroups[parseInt(e.key, 10) - 1].dispatchEvent(new Event("click"));
-    } else if (e.key.toLowerCase() === "r" || e.code === "Space") {
-      e.preventDefault();
-      elapsed = 0;
-    }
-  });
 
   // Main 5.0-second animation loop
   function tick(ts) {
@@ -496,20 +368,11 @@
     const dt = (ts - lastTs) / 1000;
     lastTs = ts;
 
-    elapsed += dt;
-    if (elapsed >= DURATION) {
-      elapsed = elapsed % DURATION;
-      if (!userOverrodeStars) {
-        activeStars = 4;
-        applyStarColors();
-      }
-    }
-
+    elapsed = (elapsed + dt) % DURATION;
     render(elapsed);
     animationFrame = requestAnimationFrame(tick);
   }
 
-  applyStarColors();
   function syncPlayback() {
     cancelAnimationFrame(animationFrame);
     if (motionPreference.matches) {

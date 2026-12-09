@@ -15,21 +15,11 @@
     user-select: none;
   }
 
-  svg:focus-visible {
-    outline: 2px solid #0c793f;
-    outline-offset: -2px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     svg * { transition: none !important; }
   }
 
-  .interactive-el {
-    cursor: pointer;
-  }
-
   .doc-item {
-    cursor: pointer;
     transition: filter 0.2s ease;
   }
 
@@ -41,7 +31,7 @@
     filter: drop-shadow(0 12px 22px rgba(253, 178, 51, 0.28));
   }
 </style>
-<svg id="motionScene" viewBox="65 -16 470 470" xmlns="http://www.w3.org/2000/svg" lang="id" role="group" tabindex="0" aria-label="Siapkan materi. Tekan angka 1 sampai 3 untuk menjatuhkan berkas atau Spasi untuk mengulang.">
+<svg id="motionScene" viewBox="65 -16 470 470" xmlns="http://www.w3.org/2000/svg" lang="id" role="img" aria-label="Animasi siapkan materi">
   <defs>
     <!-- Soft floor shadow -->
     <radialGradient id="floorShadowGrad" cx="50%" cy="50%" r="50%">
@@ -159,7 +149,7 @@
     </g>
 
     <!-- 3. Folder Front Pocket -->
-    <g id="folderFront" class="interactive-el folder-front-el">
+    <g id="folderFront" class="folder-front-el">
       <!-- Top Rim Highlight -->
       <path
         d="M 114 250
@@ -207,11 +197,9 @@
   let elapsed = 0;
   let lastTimestamp = null;
 
-  // Interactive state for hover peek & click re-drop
+  // Keep the file lift when hovered.
   const hoverTarget = { PDF: false, IMG: false, DOC: false };
   const hoverLift = { PDF: 0, IMG: 0, DOC: 0 };
-  const manualDropProgress = { PDF: null, IMG: null, DOC: null };
-  let folderClickBounce = 0;
 
   // DOM elements
   const folderAssembly = document.getElementById("folderAssembly");
@@ -219,7 +207,6 @@
   const pdfIcon = document.getElementById("pdfIcon");
   const imgIcon = document.getElementById("imgIcon");
   const docIcon = document.getElementById("docIcon");
-  const folderFront = document.getElementById("folderFront");
 
   function clamp01(v) {
     return Math.max(0, Math.min(1, v));
@@ -254,10 +241,7 @@
     return { y, opacity, impact };
   }
 
-  function computeIcon(t, startSec, endSec, key) {
-    if (manualDropProgress[key] !== null) {
-      return getDropState(manualDropProgress[key]);
-    }
+  function computeIcon(t, startSec, endSec) {
     if (t < startSec) {
       return { y: -215, opacity: 0, impact: 0 };
     }
@@ -282,9 +266,9 @@
     // 2. Image icon: 1.75s -> 2.85s
     // 3. DOC icon:   2.90s -> 4.00s
     // 4. Hold all 3: 4.00s -> 5.00s
-    const pdf = computeIcon(t, 0.60, 1.70, "PDF");
-    const img = computeIcon(t, 1.75, 2.85, "IMG");
-    const doc = computeIcon(t, 2.90, 4.00, "DOC");
+    const pdf = computeIcon(t, 0.60, 1.70);
+    const img = computeIcon(t, 1.75, 2.85);
+    const doc = computeIcon(t, 2.90, 4.00);
 
     pdfIcon.setAttribute("opacity", pdf.opacity.toFixed(3));
     pdfIcon.setAttribute("transform", `translate(0, ${(pdf.y - hoverLift.PDF).toFixed(2)})`);
@@ -296,7 +280,7 @@
     docIcon.setAttribute("transform", `translate(0, ${(doc.y - hoverLift.DOC).toFixed(2)})`);
 
     // Folder reactive bounce when icons drop in
-    const totalImpact = pdf.impact + img.impact + doc.impact + folderClickBounce;
+    const totalImpact = pdf.impact + img.impact + doc.impact;
     const folderY = folderBaseY + totalImpact * 6.5;
     folderAssembly.setAttribute("opacity", folderAlpha.toFixed(3));
     folderAssembly.setAttribute("transform", `translate(0, ${folderY.toFixed(2)})`);
@@ -305,48 +289,6 @@
     groundShadow.setAttribute("rx", shadowRx.toFixed(1));
   }
 
-  // Replay a single icon's top-down drop on click
-  function triggerSingleDrop(key) {
-    if (motionPreference.matches) return;
-    let start = null;
-    const dropMs = 820;
-    function step(now) {
-      if (!start) start = now;
-      const p = clamp01((now - start) / dropMs);
-      manualDropProgress[key] = p;
-      if (p < 1) {
-        requestAnimationFrame(step);
-      } else {
-        manualDropProgress[key] = null;
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-  // Folder click bounces and restarts the 5-second sequence
-  function triggerFolderReplay() {
-    if (motionPreference.matches) return;
-    elapsed = 0;
-    manualDropProgress.PDF = null;
-    manualDropProgress.IMG = null;
-    manualDropProgress.DOC = null;
-
-    let start = null;
-    const ms = 360;
-    function stepBounce(now) {
-      if (!start) start = now;
-      const p = clamp01((now - start) / ms);
-      folderClickBounce = Math.sin(p * Math.PI) * 1.3;
-      if (p < 1) {
-        requestAnimationFrame(stepBounce);
-      } else {
-        folderClickBounce = 0;
-      }
-    }
-    requestAnimationFrame(stepBounce);
-  }
-
-  // Hover & Click bindings
   const iconMap = [
     { el: pdfIcon, key: "PDF" },
     { el: imgIcon, key: "IMG" },
@@ -356,26 +298,6 @@
   iconMap.forEach(({ el, key }) => {
     el.addEventListener("mouseenter", () => { hoverTarget[key] = true; });
     el.addEventListener("mouseleave", () => { hoverTarget[key] = false; });
-    el.addEventListener("click", (e) => {
-      e.stopPropagation();
-      triggerSingleDrop(key);
-    });
-  });
-
-  folderFront.addEventListener("click", (e) => {
-    e.stopPropagation();
-    triggerFolderReplay();
-  });
-
-  // Keyboard shortcuts: 1 (PDF), 2 (Image), 3 (DOC), R/Space (Replay)
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "1") triggerSingleDrop("PDF");
-    else if (e.key === "2") triggerSingleDrop("IMG");
-    else if (e.key === "3") triggerSingleDrop("DOC");
-    else if (e.key.toLowerCase() === "r" || e.code === "Space") {
-      e.preventDefault();
-      triggerFolderReplay();
-    }
   });
 
   function tick(ts) {
