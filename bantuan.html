@@ -13,9 +13,10 @@
   <meta property="og:description" content="Panduan Jelajah Ilmu untuk akses akun sekolah, kelas daring, tugas, eBook, dan bantuan teknis.">
   <meta property="og:url" content="https://jelajahilmu.com/bantuan.html">
   <link rel="stylesheet" href="assets/css/theme.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=pusat-bantuan-1">
-  <script defer src="assets/js/i18n.js?v=pusat-bantuan-1"></script>
-  <script defer src="assets/js/main.js?v=pusat-bantuan-1"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=pusat-bantuan-2">
+  <script defer src="assets/js/i18n.js?v=pusat-bantuan-2"></script>
+  <script defer src="assets/js/help-guides-i18n.js?v=pusat-bantuan-2"></script>
+  <script defer src="assets/js/main.js?v=pusat-bantuan-2"></script>
   <script defer src="assets/js/vendor/lenis-1.3.30.min.js"></script>
   <script defer src="assets/js/smooth-scroll.js"></script>
 </head>
@@ -89,117 +90,884 @@
     <section class="help-topics" aria-labelledby="help-topics-title" data-help-topics>
       <h2 id="help-topics-title" data-i18n="help.topics">Topik bantuan</h2>
       <div class="help-topic-grid">
-        <section class="help-topic" data-help-group aria-labelledby="help-start">
+        <section class="help-topic" aria-labelledby="help-start">
           <div class="help-topic-heading">
             <span class="study-emblem emblem-classroom" aria-hidden="true"><span></span></span>
             <h3 id="help-start" data-i18n="help.group.start">Mulai menggunakan</h3>
           </div>
           <ul role="list">
-            <li data-help-entry data-help-keywords="fitur fungsi akses akun basics features access"><a href="https://help.jelajahilmu.com/umum" data-i18n="help.topic.general">Dasar penggunaan</a></li>
-            <li data-help-entry data-help-keywords="daftar registrasi langganan gratis biaya signup enrolment subscription pricing"><a href="https://help.jelajahilmu.com/registrasi" data-i18n="help.topic.registration">Pendaftaran sekolah</a></li>
+            <li><a href="#panduan-umum" data-i18n="help.topic.general">Dasar penggunaan</a></li>
+            <li><a href="#panduan-registrasi" data-i18n="help.topic.registration">Pendaftaran sekolah</a></li>
           </ul>
         </section>
-        <section class="help-topic" data-help-group aria-labelledby="help-account">
+        <section class="help-topic" aria-labelledby="help-account">
           <div class="help-topic-heading">
             <span class="study-emblem emblem-exam" aria-hidden="true"><span></span></span>
             <h3 id="help-account" data-i18n="help.group.account">Akun dan akses</h3>
           </div>
           <ul role="list">
-            <li data-help-entry data-help-keywords="lupa reset terkunci gagal login forgot reset locked password"><a href="https://help.jelajahilmu.com/kata-sandi" data-i18n="help.topic.password">Kata sandi</a></li>
-            <li data-help-entry data-help-keywords="ubah email nama akun wali update email account parent"><a href="https://help.jelajahilmu.com/pengaturan-dan-profil" data-i18n="help.topic.profile">Pengaturan profil</a></li>
-            <li data-help-entry data-help-keywords="gagal masuk login error cache browser buku tidak bisa terkunci sign in locked"><a href="https://help.jelajahilmu.com/pemecahan-masalah" data-i18n="help.topic.troubleshooting">Pemecahan masalah</a></li>
+            <li><a href="#panduan-kata-sandi" data-i18n="help.topic.password">Kata sandi</a></li>
+            <li><a href="#panduan-pengaturan-dan-profil" data-i18n="help.topic.profile">Pengaturan profil</a></li>
+            <li><a href="#panduan-pemecahan-masalah" data-i18n="help.topic.troubleshooting">Pemecahan masalah</a></li>
           </ul>
         </section>
-        <section class="help-topic" data-help-group aria-labelledby="help-classes">
+        <section class="help-topic" aria-labelledby="help-classes">
           <div class="help-topic-heading">
             <span class="study-emblem emblem-display" aria-hidden="true"><span></span></span>
             <h3 id="help-classes" data-i18n="help.group.classes">Kelas dan jadwal</h3>
           </div>
           <ul role="list">
-            <li data-help-entry data-help-keywords="sesi live video gabung konferensi zoom meet join lesson"><a href="https://help.jelajahilmu.com/kelas-daring" data-i18n="help.topic.online">Kelas daring</a></li>
-            <li data-help-entry data-help-keywords="offline tatap muka jadwalkan sesi classroom offline"><a href="https://help.jelajahilmu.com/sesi-kelas-offline" data-i18n="help.topic.offline">Sesi kelas luring</a></li>
-            <li data-help-entry data-help-keywords="tabel waktu saya kalender hari tanggal schedule calendar"><a href="https://help.jelajahilmu.com/tabel-waktu-saya" data-i18n="help.topic.timetable">Jadwal kelas</a></li>
+            <li><a href="#panduan-kelas-daring" data-i18n="help.topic.online">Kelas daring</a></li>
+            <li><a href="#panduan-sesi-kelas-offline" data-i18n="help.topic.offline">Sesi kelas luring</a></li>
+            <li><a href="#panduan-tabel-waktu-saya" data-i18n="help.topic.timetable">Jadwal kelas</a></li>
           </ul>
         </section>
-        <section class="help-topic" data-help-group aria-labelledby="help-assessment">
+        <section class="help-topic" aria-labelledby="help-assessment">
           <div class="help-topic-heading">
             <span class="study-emblem emblem-quiz" aria-hidden="true"><span></span></span>
             <h3 id="help-assessment" data-i18n="help.group.assessment">Tugas dan penilaian</h3>
           </div>
           <ul role="list">
-            <li data-help-entry data-help-keywords="buat berikan kirim kumpul unggah nilai tenggat umpan balik submit upload grade homework"><a href="https://help.jelajahilmu.com/tugas" data-i18n="help.topic.assignments">Tugas</a></li>
-            <li data-help-entry data-help-keywords="asesmen soal tes buat kunci jawaban testpaper questions answers exam"><a href="https://help.jelajahilmu.com/lembar-ujian" data-i18n="help.topic.exams">Lembar ujian</a></li>
-            <li data-help-entry data-help-keywords="akses ebook pantau aktivitas baca laporan siswa report progress reading"><a href="https://help.jelajahilmu.com/laporan" data-i18n="help.topic.reports">Laporan</a></li>
+            <li><a href="#panduan-tugas" data-i18n="help.topic.assignments">Tugas</a></li>
+            <li><a href="#panduan-lembar-ujian" data-i18n="help.topic.exams">Lembar ujian</a></li>
+            <li><a href="#panduan-laporan" data-i18n="help.topic.reports">Laporan</a></li>
           </ul>
         </section>
-        <section class="help-topic" data-help-group aria-labelledby="help-resources">
+        <section class="help-topic" aria-labelledby="help-resources">
           <div class="help-topic-heading">
             <span class="study-emblem emblem-books" aria-hidden="true"><span></span></span>
             <h3 id="help-resources" data-i18n="help.group.resources">Bacaan dan komunikasi</h3>
           </div>
           <ul role="list">
-            <li data-help-entry data-help-keywords="buku digital buka baca catatan anotasi penanda bookmark textbook"><a href="https://help.jelajahilmu.com/ebook" data-i18n="help.topic.ebook">eBook</a></li>
-            <li data-help-entry data-help-keywords="chat grup pesan saluran wali siswa channel message"><a href="https://help.jelajahilmu.com/chat-grup" data-i18n="help.topic.chat">Obrolan grup</a></li>
-            <li data-help-entry data-help-keywords="pemberitahuan papan notifikasi post edit notice"><a href="https://help.jelajahilmu.com/pengumuman" data-i18n="help.topic.announcements">Pengumuman</a></li>
+            <li><a href="#panduan-ebook" data-i18n="help.topic.ebook">eBook</a></li>
+            <li><a href="#panduan-chat-grup" data-i18n="help.topic.chat">Obrolan grup</a></li>
+            <li><a href="#panduan-pengumuman" data-i18n="help.topic.announcements">Pengumuman</a></li>
           </ul>
         </section>
-        <section class="help-topic" data-help-group aria-labelledby="help-updates">
+        <section class="help-topic" aria-labelledby="help-updates">
           <div class="help-topic-heading">
             <span class="study-emblem emblem-news" aria-hidden="true"><span></span></span>
             <h3 id="help-updates" data-i18n="help.group.updates">Pembaruan platform</h3>
           </div>
           <ul role="list">
-            <li data-help-entry data-help-keywords="fitur baru versi rilis panduan pdf update release"><a href="https://help.jelajahilmu.com/rilis-fitur" data-i18n="help.topic.releases">Rilis fitur</a></li>
+            <li><a href="#panduan-rilis-fitur" data-i18n="help.topic.releases">Rilis fitur</a></li>
           </ul>
         </section>
       </div>
     </section>
-    <section class="help-faq" aria-labelledby="help-faq-title" data-help-faq>
-      <h2 id="help-faq-title" data-i18n="help.faq">Pertanyaan umum</h2>
-      <div class="questions">
-        <details class="question" data-help-entry data-help-keywords="daftar registrasi gratis biaya akses sign up">
-          <summary><span data-i18n="help.faq.access.question">Bagaimana sekolah mendapatkan akses?</span></summary>
-          <div class="help-faq-answer">
-            <p data-i18n="help.faq.access.answer">Akses Jelajah Ilmu tersedia melalui kerja sama dengan sekolah. Kepala sekolah dapat menghubungi info@jelajahilmu.com untuk menanyakan pendaftaran.</p>
-            <a class="help-source-link" href="https://help.jelajahilmu.com/registrasi" data-i18n="help.faq.access.link">Pendaftaran sekolah</a>
-          </div>
-        </details>
-        <details class="question" data-help-entry data-help-keywords="reset login lupa password terkunci email">
-          <summary><span data-i18n="help.faq.reset.question">Apa yang harus saya lakukan jika lupa kata sandi?</span></summary>
-          <div class="help-faq-answer">
-            <p data-i18n="help.faq.reset.answer">Pilih opsi lupa kata sandi di halaman masuk, lalu masukkan email yang terdaftar. Ikuti tautan yang dikirim ke email Anda. Jika Anda lupa ID masuk yang diberikan sekolah, hubungi pihak sekolah.</p>
-            <a class="help-source-link" href="https://help.jelajahilmu.com/kata-sandi" data-i18n="help.faq.reset.link">Pemulihan kata sandi</a>
-          </div>
-        </details>
-        <details class="question" data-help-entry data-help-keywords="kirim kumpul unggah tugas file homework assignment">
-          <summary><span data-i18n="help.faq.submit.question">Bagaimana siswa mengumpulkan tugas?</span></summary>
-          <div class="help-faq-answer">
-            <p data-i18n="help.faq.submit.answer">Buka bagian Tugas di Ruang Kelas dan pilih mata pelajaran. Pilih tugas yang masih terbuka, isi jawaban, lampirkan file jika diminta, lalu kirim.</p>
-            <a class="help-source-link" href="https://help.jelajahilmu.com/tugas" data-i18n="help.faq.submit.link">Panduan tugas</a>
-          </div>
-        </details>
-        <details class="question" data-help-entry data-help-keywords="buku baca ebook materi siswa read book textbook">
-          <summary><span data-i18n="help.faq.read.question">Di mana siswa bisa membaca eBook?</span></summary>
-          <div class="help-faq-answer">
-            <p data-i18n="help.faq.read.answer">Buka menu baca eBook di dasbor atau masuk melalui Mata Pelajaran. Pilih mata pelajaran, buka buku yang diinginkan, lalu mulai membaca.</p>
-            <a class="help-source-link" href="https://help.jelajahilmu.com/ebook" data-i18n="help.faq.read.link">Panduan eBook</a>
-          </div>
-        </details>
-        <details class="question" data-help-entry data-help-keywords="sesi live gabung kelas daring zoom meet join online">
-          <summary><span data-i18n="help.faq.join.question">Bagaimana cara bergabung ke kelas daring?</span></summary>
-          <div class="help-faq-answer">
-            <p data-i18n="help.faq.join.answer">Periksa daftar sesi hari ini atau besok di dasbor siswa. Pilih sesi yang dijadwalkan guru, lalu gunakan tombol bergabung untuk masuk ke kelas.</p>
-            <a class="help-source-link" href="https://help.jelajahilmu.com/kelas-daring" data-i18n="help.faq.join.link">Panduan kelas daring</a>
-          </div>
-        </details>
-        <details class="question" data-help-entry data-help-keywords="terkunci 10 menit gagal login password akses reset locked">
-          <summary><span data-i18n="help.faq.locked.question">Bagaimana jika akun saya terkunci?</span></summary>
-          <div class="help-faq-answer">
-            <p data-i18n="help.faq.locked.answer">Tunggu 10 menit sebelum mencoba masuk kembali. Jika Anda lupa kata sandi, gunakan opsi pemulihan di halaman masuk. Jika kendala berlanjut, hubungi dukungan melalui fitur chat.</p>
-            <a class="help-source-link" href="https://help.jelajahilmu.com/pemecahan-masalah" data-i18n="help.faq.locked.link">Panduan pemecahan masalah</a>
-          </div>
-        </details>
-      </div>
+    <section class="help-directory" aria-labelledby="help-directory-title" data-help-directory>
+      <h2 id="help-directory-title" data-i18n="help.directory">Panduan lengkap</h2>
+      <details class="help-guide" id="panduan-umum" data-help-guide>
+        <summary><span data-i18n="help.topic.general">Dasar penggunaan</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-umum-fungsi" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.umum.fungsi.title">Apa yang bisa dilakukan di Jelajah Ilmu?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.umum.fungsi.body1">Guru bisa memakai buku teks digital, buku latihan, dan panduan guru, mengadakan kelas teks atau video langsung, serta membuat, memberi, dan menilai tugas. Guru juga dapat menyusun lembar ujian dengan skema jawaban dan memakai asesmen diagnostik.</p>
+              <p data-i18n="help.guide.umum.fungsi.body2">Siswa dapat mengikuti kelas, membaca buku, berlatih lewat asesmen mandiri per bab, mengumpulkan tugas, dan berkomunikasi di ruang kelas.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-umum-mata-pelajaran" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.umum.mata-pelajaran.title">Apa saja mata pelajaran dan jenjang yang tersedia?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.umum.mata-pelajaran.body1">Materi dari Intan Pariwara mencakup kelas 1 sampai 12. Koleksinya meliputi buku teks digital, panduan guru, buku interaktif, dan lembar soal. Cek menu Mata Pelajaran untuk melihat koleksi yang tersedia di akun Anda.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-umum-biaya" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.umum.biaya.title">Apakah ada diskon atau pilihan periode pembayaran?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.umum.biaya.body1">Saat panduan resmi diterbitkan, diskon belum tersedia dan paket jangka panjang ditawarkan dengan biaya per periode lebih rendah. Hubungi info@jelajahilmu.com untuk menanyakan harga, pilihan periode pembayaran, dan promo yang berlaku.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-umum-ubah-paket" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.umum.ubah-paket.title">Bagaimana cara mengganti paket sekolah?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.umum.ubah-paket.body1">Pimpinan sekolah dapat mengirim email ke info@jelajahilmu.com untuk membahas perubahan paket langganan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-umum-akses-gratis" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.umum.akses-gratis.title">Apakah saya bisa menggunakan Jelajah Ilmu secara gratis?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.umum.akses-gratis.body1">Akses belajar diberikan melalui kerja sama dengan sekolah. Tanyakan kepada pihak sekolah apakah akun sudah disediakan atau sampaikan minat Anda kepada sekolah agar mereka dapat membahas akses dengan tim Jelajah Ilmu.</p>
+              <p data-i18n="help.guide.umum.akses-gratis.body2">Pusat bantuan resmi juga mencatat penghargaan Education Technologies Insight pada 2020 dan status finalis EdTech Award pada April 2021.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-registrasi" data-help-guide>
+        <summary><span data-i18n="help.topic.registration">Pendaftaran sekolah</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-registrasi-daftar" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.registrasi.daftar.title">Bagaimana sekolah mendaftar?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.registrasi.daftar.body1">Kepala sekolah atau pengelola program dapat menghubungi info@jelajahilmu.com untuk memulai pembahasan kerja sama dan pembuatan akses bagi warga sekolah.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-registrasi-ubah-email" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.registrasi.ubah-email.title">Bagaimana cara mengganti alamat email akun?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.registrasi.ubah-email.body1">Buka Profil Saya, lalu Informasi Dasar dan pilih Ubah Alamat Email. Masukkan email baru yang bisa Anda akses dan kata sandi akun saat ini.</p>
+              <p data-i18n="help.guide.registrasi.ubah-email.body2">Periksa kotak masuk email baru dan buka tautan verifikasi. Jika diminta membuat kata sandi baru, ikuti petunjuknya, lalu masuk dengan alamat email baru.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-registrasi-gagal-masuk" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.registrasi.gagal-masuk.title">Apa yang harus saya cek saat gagal masuk?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.registrasi.gagal-masuk.body1">Cek apakah ID atau email dan kata sandi sesuai dengan akun yang terdaftar. Jika masih gagal, gunakan opsi pemulihan di layar masuk atau hubungi tim dukungan lewat chat platform.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-kata-sandi" data-help-guide>
+        <summary><span data-i18n="help.topic.password">Kata sandi</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-kata-sandi-ganti" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kata-sandi.ganti.title">Bagaimana cara mengganti kata sandi dari profil?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kata-sandi.ganti.body1">Dari ikon pengguna, buka Profil Saya lalu Kata Sandi. Masukkan kata sandi saat ini dan kata sandi baru, kemudian simpan perubahan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kata-sandi-ditolak" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kata-sandi.ditolak.title">Mengapa kata sandi saya ditolak?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kata-sandi.ditolak.body1">Periksa huruf besar dan kecil, status Caps Lock, serta ejaan dan spasi. Selesaikan pemeriksaan keamanan jika muncul. Gunakan pemulihan di layar masuk bila Anda tidak ingat kata sandi.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kata-sandi-terkunci" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kata-sandi.terkunci.title">Mengapa akun terkunci setelah beberapa percobaan?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kata-sandi.terkunci.body1">Percobaan masuk yang gagal berulang kali dapat mengunci akun untuk sementara. Tunggu 10 menit, lalu coba lagi dengan data yang benar atau gunakan petunjuk pengaturan ulang kata sandi.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kata-sandi-lupa" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kata-sandi.lupa.title">Bagaimana cara memulihkan ID masuk, email, atau kata sandi yang lupa?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kata-sandi.lupa.body1">Pilih Lupa Kata Sandi di layar masuk. Masukkan email yang terdaftar, buka tautan pemulihan yang dikirim, lalu ikuti petunjuk untuk membuat kata sandi baru. Jika Anda tidak ingat ID atau email akun yang dibuat sekolah, hubungi pengelola akun di sekolah.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-pengaturan-dan-profil" data-help-guide>
+        <summary><span data-i18n="help.topic.profile">Pengaturan profil</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-pengaturan-dan-profil-email" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.pengaturan-dan-profil.email.title">Email mana yang digunakan untuk profil sekolah?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.pengaturan-dan-profil.email.body1">Gunakan alamat email yang didaftarkan atau ditetapkan sekolah untuk akun Jelajah Ilmu. Jika alamatnya belum diketahui, tanyakan kepada pengelola akun di sekolah.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-pengaturan-dan-profil-ubah-profil" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.pengaturan-dan-profil.ubah-profil.title">Apa saja yang bisa diubah di profil?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.pengaturan-dan-profil.ubah-profil.body1">Klik ikon pengguna di kanan atas, lalu buka Profil Saya. Gunakan menu samping untuk melihat informasi dasar, akun wali tertaut, kata sandi, kredit, langganan, kupon yang sudah ditukar, dan pengaturan panduan pop-up. Pilihan yang tampil mengikuti jenis akun Anda.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-pemecahan-masalah" data-help-guide>
+        <summary><span data-i18n="help.topic.troubleshooting">Pemecahan masalah</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-pemecahan-masalah-akun-terkunci" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.pemecahan-masalah.akun-terkunci.title">Bagaimana cara masuk kembali saat akun terkunci?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.pemecahan-masalah.akun-terkunci.body1">Tunggu 10 menit sebelum mencoba lagi. Jika lupa kata sandi, gunakan opsi pemulihan akun di layar masuk. Hubungi dukungan lewat chat platform jika akun tetap terkunci.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-pemecahan-masalah-ebook-kembali-login" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.pemecahan-masalah.ebook-kembali-login.title">Mengapa membuka eBook membawa saya kembali ke layar masuk?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.pemecahan-masalah.ebook-kembali-login.body1">Bersihkan cache browser, lalu tutup dan buka kembali browser sebelum masuk dan mencoba eBook lagi. Di Safari, aktifkan menu Develop lewat pengaturan lanjutan, lalu pilih Empty Caches.</p>
+              <p data-i18n="help.guide.pemecahan-masalah.ebook-kembali-login.body2">Di Firefox, buka Settings → Privacy &amp; Security dan gunakan pengaturan Cookies and Site Data untuk menghapus cache. Di Chrome, buka Clear browsing data, pilih rentang waktu yang sesuai, lalu bersihkan data situs dan cache. Penghapusan kuki dapat membuat Anda keluar dari sesi di situs lain.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-kelas-daring" data-help-guide>
+        <summary><span data-i18n="help.topic.online">Kelas daring</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-kelas-daring-jenis-sesi" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kelas-daring.jenis-sesi.title">Apa itu sesi video langsung?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kelas-daring.jenis-sesi.body1">Sesi video langsung memungkinkan guru dan siswa bertemu secara daring. Guru dapat memilih sesi video bawaan MST atau memakai tautan video dari layanan lain. Untuk pertemuan fisik, pilih jenis sesi tatap muka.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kelas-daring-pembuat" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kelas-daring.pembuat.title">Siapa yang dapat membuat kelas video?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kelas-daring.pembuat.body1">Guru dapat menjadwalkan sesi untuk seluruh kelas atau untuk siswa tertentu.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kelas-daring-buat" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kelas-daring.buat.title">Bagaimana cara menjadwalkan kelas video?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kelas-daring.buat.body1">Buka menu mengajar untuk membuat sesi baru. Pilih peserta, lalu isi judul dan mata pelajaran. Pilih jenis sesi video, masukkan tautan eksternal jika digunakan, atau atur PIN untuk sesi MST bila diperlukan.</p>
+              <p data-i18n="help.guide.kelas-daring.buat.body2">Atur tanggal, waktu, durasi, dan pengulangan bila dibutuhkan. Lanjutkan untuk memeriksa dan membuat sesi. Peserta yang dipilih dapat melihat pemberitahuannya.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kelas-daring-akses" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kelas-daring.akses.title">Siapa yang dapat mengakses ruang kelas daring?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kelas-daring.akses.body1">Akses mengikuti kelas dan undangan yang dipilih guru saat membuat sesi. Guru juga dapat memasang PIN empat angka untuk sesi MST agar peserta harus memasukkannya saat bergabung.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kelas-daring-tautan-eksternal" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kelas-daring.tautan-eksternal.title">Bisakah guru menggunakan Zoom atau Google Meet?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kelas-daring.tautan-eksternal.body1">Ya. Buat sesi video eksternal, masukkan tautan rapat, dan periksa izin bergabung pada layanan tersebut sebelum sesi dimulai.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kelas-daring-rekam" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kelas-daring.rekam.title">Bagaimana cara merekam kelas langsung?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kelas-daring.rekam.body1">Di sesi video bawaan, gunakan menu tiga titik dan pilih Mulai Merekam. Untuk sesi eksternal, gunakan fitur rekam yang disediakan platform rapat.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kelas-daring-gabung" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kelas-daring.gabung.title">Bagaimana siswa bergabung ke kelas daring?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kelas-daring.gabung.body1">Di dasbor siswa, periksa daftar sesi hari ini atau besok di dekat papan pengumuman. Pilih sesi yang dibuat guru, lalu klik Bergabung. Masukkan PIN jika sesi memerlukannya.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-kelas-daring-ubah" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.kelas-daring.ubah.title">Bisakah guru mengubah jadwal kelas yang sudah dibuat?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.kelas-daring.ubah.body1">Guru yang membuat sesi dapat membukanya dari Ruang Kelas → Sesi. Gunakan opsi edit untuk mengubah tanggal, judul, kelompok, atau PIN. Gunakan opsi hapus bila sesi dibatalkan.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-sesi-kelas-offline" data-help-guide>
+        <summary><span data-i18n="help.topic.offline">Sesi kelas luring</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-sesi-kelas-offline-fungsi" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.sesi-kelas-offline.fungsi.title">Apa itu sesi kelas luring?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.sesi-kelas-offline.fungsi.body1">Sesi kelas luring mencatat pertemuan tatap muka dan ditandai dengan ikon kamera nonaktif. Data kehadiran dapat muncul dalam laporan sesuai peran pengguna, termasuk pimpinan sekolah, guru, dan wali.</p>
+              <p data-i18n="help.guide.sesi-kelas-offline.fungsi.body2">Kehadiran awal tercatat hadir. Guru dapat menyesuaikan status tiap siswa menjadi hadir, sakit, izin, atau alpa. Sakit dan izin tetap tercatat sebagai ketidakhadiran dalam perhitungan laporan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-sesi-kelas-offline-buat" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.sesi-kelas-offline.buat.title">Bagaimana guru membuat sesi tatap muka?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.sesi-kelas-offline.buat.body1">Di Ruang Kelas → Sesi, pilih sesi baru dan tentukan seluruh kelas atau siswa tertentu. Pilih kelas, isi judul, lalu gunakan jenis sesi tatap muka. Tambahkan deskripsi, berkas, atau tautan bila diperlukan.</p>
+              <p data-i18n="help.guide.sesi-kelas-offline.buat.body2">Pilih tanggal, jam mulai, durasi, dan pengulangan jika ada. Periksa detail dan buat sesi.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-tabel-waktu-saya" data-help-guide>
+        <summary><span data-i18n="help.topic.timetable">Jadwal kelas</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-tabel-waktu-saya-buka" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.tabel-waktu-saya.buka.title">Bagaimana cara melihat jadwal kelas?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.tabel-waktu-saya.buka.body1">Buka Tabel Waktu Saya dari navigasi dasbor. Gunakan tampilan mingguan atau bulanan untuk melihat detail, bergabung, atau membuat sesi sesuai peran akun.</p>
+              <p data-i18n="help.guide.tabel-waktu-saya.buka.body2">Warna biru menandai sesi video MST, merah menandai sesi tatap muka, dan hijau menandai sesi video eksternal.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-tugas" data-help-guide>
+        <summary><span data-i18n="help.topic.assignments">Tugas</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-tugas-fungsi" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.tugas.fungsi.title">Apa yang bisa dilakukan dengan fitur Tugas?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.tugas.fungsi.body1">Guru dapat membuat tugas, memberi petunjuk dan lampiran, memilih siswa yang menerima tugas, memeriksa kiriman, serta menerbitkan nilai dan umpan balik. Siswa mengumpulkan jawaban dan berkas lewat tugas yang diberikan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-tugas-berikan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.tugas.berikan.title">Bagaimana guru memberikan tugas?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.tugas.berikan.body1">Dari dasbor atau Ruang Kelas → Tugas, buat tugas baru. Tentukan jenis tugas dan kelas, lalu isi judul, petunjuk, lampiran, metode penilaian, serta tanggal dan jam tenggat.</p>
+              <p data-i18n="help.guide.tugas.berikan.body2">Tinjau rincian, lalu lanjutkan untuk memberikan tugas. Siswa yang dipilih menerima pemberitahuan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-tugas-nilai" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.tugas.nilai.title">Bagaimana guru menilai tugas?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.tugas.nilai.body1">Buka Ruang Kelas → Tugas, pilih tugas, dan periksa status serta berkas kiriman siswa. Buka Laporan Lengkap, lalu tambahkan nilai atau keterangan pada kiriman yang diperiksa. Terbitkan hasil saat siap.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-tugas-edit" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.tugas.edit.title">Apa saja yang bisa diedit setelah tugas dibuat?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.tugas.edit.body1">Buka tugas yang sudah dibuat dan pilih edit. Guru bisa memperbarui tenggat, petunjuk, berkas, atau tautan yang disertakan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-tugas-kumpulkan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.tugas.kumpulkan.title">Bagaimana siswa mengumpulkan tugas?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.tugas.kumpulkan.body1">Dari daftar tugas, pilih mata pelajaran dan buka penugasan yang ingin dikerjakan. Isi jawaban dan lampirkan berkas jika diminta, lalu kirim. Setelah guru menerbitkan hasil, buka kembali tugas untuk melihat nilai dan komentarnya.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-lembar-ujian" data-help-guide>
+        <summary><span data-i18n="help.topic.exams">Lembar ujian</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-lembar-ujian-fungsi" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.lembar-ujian.fungsi.title">Apa fungsi Lembar Ujian atau Lembar Asesmen?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.lembar-ujian.fungsi.body1">Gunakan pembuat lembar soal untuk memilih mata pelajaran, bab, jenis soal, dan tingkat kesulitan. Lembar soal dapat ditinjau, diedit, diunduh, atau dibagikan sesuai jenisnya. Lembar ujian normal memiliki skema jawaban.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-lembar-ujian-buat" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.lembar-ujian.buat.title">Bagaimana membuat lembar ujian?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.lembar-ujian.buat.body1">Guru dapat membuka Lembar Ujian atau menu Tinjau Kinerja dari dasbor. Siswa dapat mulai dari Uji Diri, lalu pilih buat lembar soal.</p>
+              <p data-i18n="help.guide.lembar-ujian.buat.body2">Pilih jenis lembar, misalnya mandiri dengan penilaian otomatis atau normal. Isi judul dan deskripsi, pilih mata pelajaran, jenis dan jumlah soal, bab, dan tingkat kesulitan. Buat lembar, periksa hasilnya, lalu selesaikan penyuntingan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-lembar-ujian-tersimpan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.lembar-ujian.tersimpan.title">Di mana lembar ujian yang sudah dibuat disimpan?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.lembar-ujian.tersimpan.body1">Buka Lembar Ujian di navigasi untuk menemukan daftar lembar soal yang Anda buat.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-lembar-ujian-edit" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.lembar-ujian.edit.title">Bagaimana cara mengedit atau mengunduh lembar ujian?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.lembar-ujian.edit.body1">Sebelum menyelesaikan penyuntingan, ganti atau hapus soal yang perlu disesuaikan. Untuk lembar normal, gunakan penyimpanan sebagai PDF atau salin ke pengolah kata jika perlu menambahkan logo, nama sekolah, atau teks tambahan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-lembar-ujian-jawaban" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.lembar-ujian.jawaban.title">Di mana skema jawaban lembar ujian?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.lembar-ujian.jawaban.body1">Buka lembar ujian normal yang sudah dibuat dan pilih tab skema penilaian di bagian atas. Skema untuk soal pada lembar tersebut dibuat otomatis.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-laporan" data-help-guide>
+        <summary><span data-i18n="help.topic.reports">Laporan</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-laporan-akses-ebook" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.laporan.akses-ebook.title">Bagaimana guru melihat laporan akses eBook siswa?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.laporan.akses-ebook.body1">Buka Materi Pembelajaran dan pilih eBook yang ingin diperiksa. Klik Tinjau eBook, lalu buka Laporan Akses di sisi kiri pembaca untuk melihat aktivitas baca siswa.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-ebook" data-help-guide>
+        <summary><span data-i18n="help.topic.ebook">eBook</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-ebook-fitur" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.fitur.title">Apa yang tersedia di pembaca eBook?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.fitur.body1">Pembaca eBook mendukung pencarian, penanda halaman, sorotan, catatan, salin teks, perbesaran, dan tata letak satu atau dua halaman termasuk layar penuh. Scribble Note bisa dipakai untuk menulis, menggambar, dan menyertakan berkas atau tautan.</p>
+              <p data-i18n="help.guide.ebook.fitur.body2">Guru dapat melihat laporan akses dan menugaskan halaman tertentu. Siswa dapat memberi anotasi pada halaman yang ditugaskan dan mengirim hasilnya.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-akses-siswa" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.akses-siswa.title">Bagaimana siswa membuka eBook?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.akses-siswa.body1">Masuk dari pintasan eBook di dasbor atau melalui Mata Pelajaran. Pilih mata pelajaran, buka judul yang diinginkan, lalu pilih Mulai Membaca.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-akses-guru" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.akses-guru.title">Bagaimana guru membuka eBook?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.akses-guru.body1">Buka Materi Pembelajaran, pilih mata pelajaran dan buku, lalu klik Tinjau eBook.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-penanda" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.penanda.title">Bagaimana cara menandai halaman?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.penanda.body1">Pada halaman yang ingin disimpan, klik ikon penanda kuning di bagian kiri atas pembaca. Tambahkan catatan jika diperlukan. Untuk membuka halaman itu lagi, pilih entri yang sesuai di daftar penanda.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-pencarian" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.pencarian.title">Bagaimana mencari istilah atau frasa di seluruh buku?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.pencarian.body1">Klik ikon pencarian di kiri atas pembaca. Masukkan kata atau frasa, lalu pilih hasil yang tampil di bawah kotak pencarian untuk menuju halaman terkait.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-sorotan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.sorotan.title">Bagaimana cara menyorot teks dan memberi catatan?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.sorotan.body1">Pilih teks di halaman, klik Catatan, lalu tentukan warna sorotan. Tambahkan komentar bila diperlukan, kemudian simpan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-lihat-catatan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.lihat-catatan.title">Di mana letak penanda dan catatan umpan balik?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.lihat-catatan.body1">Buka panel penanda atau catatan di sisi kiri pembaca. Pilih salah satu entri untuk kembali ke halaman yang dirujuk.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-narasi" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.narasi.title">Bisakah saya mendengarkan narasi eBook?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.narasi.body1">Narasi tersedia pada buku interaktif yang menyertakan audio. Ikuti kode QR yang tersedia atau gunakan ikon pengeras suara pada konten yang mendukungnya.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-tampilan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.tampilan.title">Bagaimana cara mengubah tata letak halaman?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.tampilan.body1">Gunakan kontrol tampilan di kiri bawah pembaca untuk memilih satu halaman, dua halaman, atau tampilan layar penuh sesuai pilihan yang tersedia.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-zoom" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.zoom.title">Bagaimana cara memperbesar halaman eBook?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.zoom.body1">Gunakan gestur cubit pada trackpad atau ketuk dua kali pada Magic Mouse. Panduan juga mencantumkan pintasan ⌘ + = pada Mac dan Ctrl + = pada Windows.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-ebook-teks-bergeser" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.ebook.teks-bergeser.title">Apa yang harus dilakukan jika posisi teks eBook bergeser?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.ebook.teks-bergeser.body1">Atur ulang zoom browser ke 100%, lalu gunakan kontrol perbesaran di pembaca eBook atau gestur perangkat untuk menyesuaikan ukuran halaman.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-chat-grup" data-help-guide>
+        <summary><span data-i18n="help.topic.chat">Obrolan grup</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-chat-grup-izin" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.chat-grup.izin.title">Mengapa saya tidak bisa mengirim pesan ke grup?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.chat-grup.izin.body1">Guru atau pengelola dapat mengatur saluran agar hanya menampilkan pengumuman atau agar anggota bisa berdiskusi. Tanyakan kepada pengelola kelas apabila Anda perlu mengirim pesan di saluran yang terkunci.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-chat-grup-kegunaan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.chat-grup.kegunaan.title">Apa gunanya obrolan grup jika sudah memakai WhatsApp atau aplikasi lain?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.chat-grup.kegunaan.body1">Obrolan grup menyimpan percakapan kelas bersama kegiatan belajar di Jelajah Ilmu. Keanggotaannya mengikuti akun di platform dan dapat dibatasi pada anggota kelas.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-chat-grup-guru" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.chat-grup.guru.title">Bisakah siswa berbicara dengan guru lewat grup?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.chat-grup.guru.body1">Ya, jika guru mengizinkan siswa mengirim pesan di grup. Buka saluran kelas yang aktif dan tulis pertanyaan atau pesan di sana.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-chat-grup-pesan-instan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.chat-grup.pesan-instan.title">Bisakah obrolan grup digunakan untuk pesan instan?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.chat-grup.pesan-instan.body1">Gunakan saluran obrolan utama untuk berkirim pesan dengan orang yang menjadi anggota grup dan memiliki akun Jelajah Ilmu.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-chat-grup-abaikan" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.chat-grup.abaikan.title">Apa yang bisa saya lakukan jika menerima pesan yang tidak pantas?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.chat-grup.abaikan.body1">Gunakan opsi Abaikan pada pengguna terkait untuk menambahkannya ke daftar abaikan. Jika perlu bantuan untuk menangani kejadian di kelas, sampaikan kepada guru atau pengelola.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-chat-grup-buat" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.chat-grup.buat.title">Bagaimana guru membuat grup obrolan untuk siswa?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.chat-grup.buat.body1">Buka obrolan teks dari dasbor atau navigasi ruang kelas. Klik tombol tambah untuk membuat saluran dan isi nama serta deskripsi.</p>
+              <p data-i18n="help.guide.chat-grup.buat.body2">Cari akun siswa yang akan diundang. Pilih pengaturan privat bila diperlukan, kemudian simpan saluran.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-pengumuman" data-help-guide>
+        <summary><span data-i18n="help.topic.announcements">Pengumuman</span></summary>
+        <div class="help-guide-entries">
+          <details class="question" id="panduan-pengumuman-fungsi" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.pengumuman.fungsi.title">Di mana pengumuman kelas muncul?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.pengumuman.fungsi.body1">Siswa melihat pengumuman di papan pengumuman dasbor. Guru dapat membukanya dari dasbor atau tab Pengumuman untuk mengelola pesan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-pengumuman-buat" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.pengumuman.buat.title">Bagaimana guru membuat pengumuman?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.pengumuman.buat.body1">Dari dasbor, buka Obrolan dan Pengumuman lalu pilih Pengumuman. Tentukan siswa atau wali yang menerima pesan, pilih kelas atau cakupan sekolah yang sesuai, lalu isi pesan dan lanjutkan untuk menerbitkannya.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-pengumuman-edit" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.pengumuman.edit.title">Bisakah pengumuman yang sudah dibuat diubah?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.pengumuman.edit.body1">Buka tab Pengumuman, pilih pengumuman yang ingin diperbarui, lalu pilih edit. Ubah pesan atau sasaran penerima dan simpan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-pengumuman-berhenti" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.pengumuman.berhenti.title">Kapan pengumuman berhenti ditampilkan?</span>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.pengumuman.berhenti.body1">Pengumuman berhenti tampil sesuai masa tayang yang dijadwalkan. Untuk mengakhirinya lebih cepat, buka daftar pengumuman aktif dan pilih Hentikan pada pengumuman terkait.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="help-guide" id="panduan-rilis-fitur" data-help-guide>
+        <summary><span data-i18n="help.topic.releases">Rilis fitur</span></summary>
+        <div class="help-guide-entries">
+          <p class="help-release-note" data-i18n="help.releaseNote">Fitur dapat diperbarui secara berkala. Catatan di bawah menjelaskan perubahan pada tanggal setiap rilis.</p>
+          <details class="question" id="panduan-rilis-fitur-2025-12-25-guru" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2025-12-25-guru.title">Papan tulis untuk guru</span>
+                <time datetime="2025-12-25" data-i18n="help.guide.rilis-fitur.2025-12-25-guru.date">25 Desember 2025</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2025-12-25-guru.body1">Guru dapat membuat papan tulis dari Materi Pembelajaran → Materi Saya → Papan Tulis → Baru. Gunakan alat tulis dan gambar untuk menambahkan warna, bentuk, atau teks, lalu simpan. Papan bisa diunduh atau dibagikan ke kelas. Opsi hapus tersedia sebelum papan dibagikan.</p>
+              <p data-i18n="help.guide.rilis-fitur.2025-12-25-guru.body2">Papan yang dibagikan dapat dilihat guru dan siswa di Ruang Kelas → Konten Guru. Untuk membuat papan yang terhubung dengan buku, pilih mata pelajaran di Materi Pembelajaran, buka Tinjau eBook, lalu pilih ikon papan tulis di sisi kanan dan simpan. Papan tersimpan di Materi Pembelajaran dan membawa eBook terkait saat dibagikan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2025-05-29-guru" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2025-05-29-guru.title">Nilai A–F, daftar eBook, dan masuk dengan Google</span>
+                <time datetime="2025-05-29" data-i18n="help.guide.rilis-fitur.2025-05-29-guru.date">29 Mei 2025</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2025-05-29-guru.body1">Saat membuat tugas normal, tugas lembar asesmen normal, atau tugas eBook, guru dapat memilih skala A–F. Setelah siswa mengumpulkan tugas, buka Ruang Kelas → Tugas, buka Laporan Lengkap, lalu gunakan Tambahkan Nilai/Keterangan untuk memasukkan nilai dan mengirimnya.</p>
+              <p data-i18n="help.guide.rilis-fitur.2025-05-29-guru.body2">Daftar eBook menampilkan jumlah kelas dan buku per mata pelajaran. Guru membukanya melalui Materi Pembelajaran, sedangkan siswa melalui Mata Pelajaran.</p>
+              <p data-i18n="help.guide.rilis-fitur.2025-05-29-guru.body3">Siswa, guru, pimpinan, dan orang tua dapat menautkan Google dari Profil Saya → Akun Sosial Tertaut. Pilih akun Google, selesaikan otorisasi, lalu gunakan akun tersebut untuk masuk.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2025-02-18-siswa" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2025-02-18-siswa.title">Pilihan bab soal dan pratinjau file untuk siswa</span>
+                <time datetime="2025-02-18" data-i18n="help.guide.rilis-fitur.2025-02-18-siswa.date">18 Februari 2025</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2025-02-18-siswa.body1">Saat membuat lembar asesmen, siswa dapat memilih Ganti pada sebuah soal lalu menentukan bab atau topik soal pengganti. Klik lampiran untuk melihat pratinjau file sebelum mengunduhnya.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2025-02-18-guru" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2025-02-18-guru.title">Pilihan bab soal, pratinjau file, dan unduhan laporan untuk guru</span>
+                <time datetime="2025-02-18" data-i18n="help.guide.rilis-fitur.2025-02-18-guru.date">18 Februari 2025</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2025-02-18-guru.body1">Saat mengganti soal di lembar asesmen, guru dapat menentukan bab atau topik soal pengganti. Lampiran dapat dibuka untuk pratinjau sebelum diunduh.</p>
+              <p data-i18n="help.guide.rilis-fitur.2025-02-18-guru.body2">Unduh Analisis Pertanyaan dari Ruang Kelas → Tugas → Laporan Lengkap dengan membuka pilihan Unduh Laporan. Untuk melihat performa per siswa, buka Semua Siswa dari Ruang Kelas, pilih aksi pada siswa terkait, buka Tugas, lalu unduh Laporan Tugas. Kedua jenis laporan memakai format yang lebih rinci.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2025-02-18-kepala-sekolah" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2025-02-18-kepala-sekolah.title">Rincian laporan untuk kepala sekolah</span>
+                <time datetime="2025-02-18" data-i18n="help.guide.rilis-fitur.2025-02-18-kepala-sekolah.date">18 Februari 2025</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2025-02-18-kepala-sekolah.body1">Informasi Grup Kelas untuk rombongan atau shift muncul dalam laporan kelas, siswa, dan guru. Pimpinan dapat memfilter laporan kelas berdasarkan grup dan membuka rincian kelas untuk melihat data penggunaan eBook.</p>
+              <p data-i18n="help.guide.rilis-fitur.2025-02-18-kepala-sekolah.body2">Laporan siswa dan guru menambahkan kategori Tugas dan Detail Lainnya, serta filter jenis dan status tugas. Dari tab Guru → Lihat Detail, pimpinan juga dapat meninjau sesi yang akan datang.</p>
+              <p data-i18n="help.guide.rilis-fitur.2025-02-18-kepala-sekolah.body3">Lampiran sekarang bisa dipratinjau langsung. Untuk pimpinan yang mengelola beberapa sekolah, Beranda Dasbor Kantor Pusat menampilkan rincian sekolah dalam satu tampilan.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2024-08-27-guru" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2024-08-27-guru.title">Analisis Pertanyaan pada asesmen mandiri dan tugas IVy</span>
+                <time datetime="2024-08-27" data-i18n="help.guide.rilis-fitur.2024-08-27-guru.date">27 Agustus 2024</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2024-08-27-guru.body1">Dari Ruang Kelas → Tugas, buka Laporan Lengkap untuk lembar asesmen mandiri, lalu pilih Analisis Pertanyaan. Guru dapat melihat daftar soal, pilihan yang paling sering dipilih, dan jawaban tiap siswa untuk menemukan bagian yang perlu dibahas kembali.</p>
+              <p data-i18n="help.guide.rilis-fitur.2024-08-27-guru.body2">Alur yang sama juga berlaku pada tugas IVy jika sekolah berlangganan Video Interaktif.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2024-08-13-siswa" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2024-08-13-siswa.title">Perubahan email dan riwayat asesmen untuk siswa</span>
+                <time datetime="2024-08-13" data-i18n="help.guide.rilis-fitur.2024-08-13-siswa.date">13 Agustus 2024</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2024-08-13-siswa.body1">Ganti alamat dari Profil Saya → Informasi Dasar dengan memasukkan email baru dan kata sandi saat ini. Konfirmasikan dari pesan verifikasi yang dikirim ke alamat baru.</p>
+              <p data-i18n="help.guide.rilis-fitur.2024-08-13-siswa.body2">Buka Ruang Kelas → Tugas → Laporan Lengkap, lalu pilih Lihat Jawaban untuk meninjau nilai, jumlah soal yang dikerjakan, dan waktu kirim. Jawaban yang terkirim tetap tersimpan. Jika mengirim ulang, kiriman baru akan tercatat terpisah. Gunakan Lihat Riwayat untuk meninjau kiriman dan umpan balik guru.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2024-08-13-guru" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2024-08-13-guru.title">Perubahan email dan detail jawaban siswa untuk guru</span>
+                <time datetime="2024-08-13" data-i18n="help.guide.rilis-fitur.2024-08-13-guru.date">13 Agustus 2024</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2024-08-13-guru.body1">Ganti alamat dari Profil Saya → Informasi Dasar. Masukkan email baru dan kata sandi saat ini, lalu konfirmasikan melalui email baru.</p>
+              <p data-i18n="help.guide.rilis-fitur.2024-08-13-guru.body2">Untuk penugasan atau lembar asesmen mandiri, buka Ruang Kelas → Tugas → Laporan Lengkap dan pilih Lihat Jawaban. Guru dapat melihat nilai, jumlah soal yang dikerjakan, waktu pengumpulan, serta jawaban yang benar dan salah.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2023-09-07-siswa" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2023-09-07-siswa.title">Notifikasi, Jadwal Saya, dan aktivitas siswa</span>
+                <time datetime="2023-09-07" data-i18n="help.guide.rilis-fitur.2023-09-07-siswa.date">7 September 2023</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2023-09-07-siswa.body1">Jumlah notifikasi yang dapat dilihat bertambah dari 20 menjadi 50. Jadwal Saya di menu atas memberi siswa tampilan mingguan dan bulanan untuk sesi mendatang.</p>
+              <p data-i18n="help.guide.rilis-fitur.2023-09-07-siswa.body2">Aktivitas Platform Saya menawarkan tampilan sederhana maupun terperinci untuk aktivitas seperti pembelian mata pelajaran dan pembuatan lembar ujian. Gunakan filter waktu atau jenis aktivitas seperti eBook dan tugas.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2023-09-07-guru" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2023-09-07-guru.title">Notifikasi dan aktivitas platform untuk guru</span>
+                <time datetime="2023-09-07" data-i18n="help.guide.rilis-fitur.2023-09-07-guru.date">7 September 2023</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2023-09-07-guru.body1">Jumlah notifikasi yang dapat dilihat bertambah dari 20 menjadi 50. Melalui ikon profil, guru dapat membuka Aktivitas Platform Saya untuk meninjau aktivitasnya sendiri, seperti pembuatan sesi, lembar ujian, dan tugas.</p>
+              <p data-i18n="help.guide.rilis-fitur.2023-09-07-guru.body2">Pilih tampilan sederhana atau terperinci dan filter berdasarkan rentang waktu atau jenis aktivitas seperti eBook dan tugas.</p>
+            </div>
+          </details>
+          <details class="question" id="panduan-rilis-fitur-2023-07-31-ebook" data-help-entry>
+            <summary>
+              <span>
+                <span data-i18n="help.guide.rilis-fitur.2023-07-31-ebook.title">eBook luring untuk ponsel dan tablet</span>
+                <time datetime="2023-07-31" data-i18n="help.guide.rilis-fitur.2023-07-31-ebook.date">31 Juli 2023</time>
+              </span>
+            </summary>
+            <div class="help-guide-answer">
+              <p data-i18n="help.guide.rilis-fitur.2023-07-31-ebook.body1">Pada saat rilis, fitur diperkenalkan bagi siswa di Android dan iOS. Buka aplikasi Jelajah Ilmu saat terhubung ke internet, pilih ikon unduh pada buku, lalu konfirmasikan. Tanda centang hijau menunjukkan unduhan selesai.</p>
+              <p data-i18n="help.guide.rilis-fitur.2023-07-31-ebook.body2">Saat tidak terhubung ke internet, buka aplikasi dan pilih Lainnya → Unduh untuk membaca buku yang sudah tersimpan.</p>
+            </div>
+          </details>
+        </div>
+      </details>
     </section>
   </div>
 </main>
@@ -209,9 +977,9 @@
     <div class="wrap contact-panel">
       <div>
         <h2 id="help-contact-title" data-i18n="help.supportTitle">Masih membutuhkan bantuan?</h2>
-        <p data-i18n="help.supportBody">Buka pusat bantuan resmi dan gunakan fitur chat untuk menjelaskan kendala yang Anda alami.</p>
+        <p data-i18n="help.supportBody">Ceritakan kendala dan langkah yang sudah Anda coba kepada tim dukungan Jelajah Ilmu.</p>
       </div>
-      <a class="action inverse" href="https://help.jelajahilmu.com/" data-i18n="help.supportLink">Buka pusat bantuan resmi</a>
+      <a class="action inverse" href="mailto:info@jelajahilmu.com" data-i18n="help.supportLink">Email tim dukungan</a>
     </div>
   </section>
   <div class="wrap">
