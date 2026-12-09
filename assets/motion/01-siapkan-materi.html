@@ -1,379 +1,414 @@
-<!doctype html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>01 - Siapkan Materi (Jelajah Ilmu)</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: transparent;
-      overflow: hidden;
-    }
-    svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  </style>
-</head>
-<body>
-  <svg id="scene" viewBox="52 15 425 425" width="500" height="500" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <!-- Clip falling files so they slide cleanly behind the folder front wall -->
-      <clipPath id="pocket-slot-clip">
-        <rect x="70" y="30" width="360" height="278" rx="16" />
-      </clipPath>
-    </defs>
+﻿<!doctype html>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+  }
 
-    <!-- Whole folder assembly anchored at bottom-center (250, 422) for squash & stretch -->
-    <g id="folder-rig">
-      <!-- Folder Back Plate + Top-Left Tab -->
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    user-select: none;
+  }
+
+  svg:focus-visible {
+    outline: 2px solid #0c793f;
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; }
+  }
+
+  .interactive-el {
+    cursor: pointer;
+  }
+
+  .doc-item {
+    cursor: pointer;
+    transition: filter 0.2s ease;
+  }
+
+  .doc-item:hover {
+    filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.14));
+  }
+
+  .folder-front-el:hover {
+    filter: drop-shadow(0 12px 22px rgba(253, 178, 51, 0.28));
+  }
+</style>
+<svg id="motionScene" viewBox="65 -16 470 470" xmlns="http://www.w3.org/2000/svg" lang="id" role="group" tabindex="0" aria-label="Siapkan materi. Tekan angka 1 sampai 3 untuk menjatuhkan berkas atau Spasi untuk mengulang.">
+  <defs>
+    <!-- Soft floor shadow -->
+    <radialGradient id="floorShadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.11" />
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Folder back flap gradient -->
+    <linearGradient id="folderBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fb9c24" />
+      <stop offset="100%" stop-color="#ee8811" />
+    </linearGradient>
+
+    <!-- Folder front body gradient -->
+    <linearGradient id="folderFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdb83b" />
+      <stop offset="55%" stop-color="#fdb233" />
+      <stop offset="100%" stop-color="#f7a018" />
+    </linearGradient>
+
+    <!-- Document paper fill -->
+    <linearGradient id="sheetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6f7f9" />
+      <stop offset="100%" stop-color="#eceef2" />
+    </linearGradient>
+
+    <!-- Subtle elevation shadow on sheets -->
+    <filter id="sheetShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+
+    <!-- Clip path keeps lower portion of inserted icons tucked cleanly inside the folder pocket -->
+    <clipPath id="pocketClip">
+      <path d="M 80 0 L 520 0 L 520 318 Q 515 412 474 416 L 126 416 Q 85 412 80 318 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse id="groundShadow" cx="300" cy="434" rx="182" ry="15" fill="url(#floorShadowGrad)" />
+
+  <!-- Complete Folder Assembly -->
+  <g id="folderAssembly" transform="translate(0, 0)">
+    <!-- 1. Folder Back Plate with Left Tab -->
+    <path
+      d="M 118 220
+         Q 118 202 136 202
+         L 206 202
+         Q 218 202 226 213
+         L 238 228
+         L 464 228
+         Q 482 228 482 246
+         L 468 396
+         Q 465 416 442 416
+         L 158 416
+         Q 135 416 132 396
+         Z"
+      fill="url(#folderBackGrad)"
+    />
+
+    <!-- Subtle inner pocket shadow -->
+    <rect x="142" y="232" width="316" height="52" rx="12" fill="#d37008" opacity="0.26" />
+
+    <!-- 2. Clipped Layer for Sequential Top-Down Falling Document Icons -->
+    <g clip-path="url(#pocketClip)">
+      <!-- ICON 1: PDF FILE (Left slot, tilted -11deg) -->
+      <g id="pdfIcon" class="doc-item" opacity="0">
+        <g id="pdfPose" transform="translate(212, 214) rotate(-11)">
+          <g filter="url(#sheetShadow)">
+            <path d="M -52 -66 L 26 -66 L 52 -40 L 52 66 L -52 66 Z" fill="url(#sheetGrad)" stroke="#e2e5eb" stroke-width="1.4" />
+            <path d="M 26 -66 L 26 -40 L 52 -40 Z" fill="#d6d6d6" />
+          </g>
+          <!-- Red PDF Pill -->
+          <rect x="-36" y="-32" width="64" height="30" rx="8" fill="#f93a34" />
+          <text x="-4" y="-11" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="800" letter-spacing="0.6">PDF</text>
+          <!-- Text Lines -->
+          <rect x="-36" y="12" width="68" height="7" rx="3.5" fill="#d6d6d6" />
+          <rect x="-36" y="27" width="52" height="7" rx="3.5" fill="#d6d6d6" />
+        </g>
+      </g>
+
+      <!-- ICON 3: DOC FILE (Right slot, tilted +11deg) -->
+      <g id="docIcon" class="doc-item" opacity="0">
+        <g id="docPose" transform="translate(388, 220) rotate(11)">
+          <g filter="url(#sheetShadow)">
+            <path d="M -52 -66 L 26 -66 L 52 -40 L 52 66 L -52 66 Z" fill="url(#sheetGrad)" stroke="#e2e5eb" stroke-width="1.4" />
+            <path d="M 26 -66 L 26 -40 L 52 -40 Z" fill="#d6d6d6" />
+          </g>
+          <!-- Blue DOC Pill -->
+          <rect x="-36" y="-32" width="66" height="30" rx="8" fill="#4491f7" />
+          <text x="-3" y="-11" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="800" letter-spacing="0.6">DOC</text>
+          <!-- Text Lines -->
+          <rect x="-36" y="12" width="68" height="7" rx="3.5" fill="#d6d6d6" />
+          <rect x="-36" y="27" width="48" height="7" rx="3.5" fill="#d6d6d6" />
+        </g>
+      </g>
+
+      <!-- ICON 2: IMAGE FILE (Center slot, upright 0deg) -->
+      <g id="imgIcon" class="doc-item" opacity="0">
+        <g id="imgPose" transform="translate(300, 228) rotate(0)">
+          <g filter="url(#sheetShadow)">
+            <path d="M -52 -66 L 26 -66 L 52 -40 L 52 66 L -52 66 Z" fill="url(#sheetGrad)" stroke="#e2e5eb" stroke-width="1.4" />
+            <path d="M 26 -66 L 26 -40 L 52 -40 Z" fill="#d6d6d6" />
+          </g>
+          <!-- Sky Backdrop -->
+          <rect x="-36" y="-36" width="72" height="64" rx="7" fill="#a3d7fc" />
+          <!-- Sun -->
+          <circle cx="16" cy="-16" r="9.5" fill="#fdb233" />
+          <!-- Right Peak -->
+          <path d="M -8 28 L 13 2 L 36 28 Z" fill="#2da472" />
+          <!-- Left Main Peak -->
+          <path d="M -36 28 L -10 -6 L 18 28 Z" fill="#37b882" />
+        </g>
+      </g>
+    </g>
+
+    <!-- 3. Folder Front Pocket -->
+    <g id="folderFront" class="interactive-el folder-front-el">
+      <!-- Top Rim Highlight -->
       <path
-        d="M 115 248
-           C 115 233 127 221 142 221
-           L 204 221
-           C 214 221 222 226 227 234
-           L 234 244
-           C 237 248 242 250 247 250
-           L 359 250
-           C 373 250 385 262 385 276
-           L 385 396
-           C 385 410 373 422 359 422
-           L 141 422
-           C 127 422 115 410 115 396
+        d="M 114 250
+           Q 114 235 130 235
+           L 210 235
+           Q 222 235 230 245
+           L 240 256
+           L 470 256
+           Q 486 256 486 270
+           L 470 396
+           Q 467 416 442 416
+           L 158 416
+           Q 133 416 130 396
            Z"
-        fill="#0c793f"
+        fill="#fbc555"
       />
-
-      <!-- Subtle inner paper lip peeking inside pocket -->
-      <rect x="134" y="262" width="232" height="56" rx="14" fill="#f0f8f2" />
-      <rect x="148" y="271" width="204" height="40" rx="10" fill="#fefefe" />
-    </g>
-
-    <!-- Falling file icons layer (behind front pocket wall, clipped at pocket floor) -->
-    <g clip-path="url(#pocket-slot-clip)">
-      <!-- 1. PDF File Icon -->
-      <g id="file-pdf" opacity="0">
-        <!-- Card body with folded corner cutout -->
-        <path
-          d="M -42 -51
-             L 18 -51
-             L 42 -27
-             L 42 37
-             C 42 45 35 51 27 51
-             L -27 51
-             C -35 51 -42 45 -42 37
-             L -42 -37
-             C -42 -45 -35 -51 -27 -51
-             Z"
-          fill="#fefefe"
-          stroke="#cfe7d7"
-          stroke-width="3"
-          stroke-linejoin="round"
-        />
-        <!-- Folded corner flap -->
-        <path d="M 18 -51 L 18 -33 C 18 -29 21 -27 25 -27 L 42 -27 Z" fill="#dcebe1" />
-        <!-- Coral-orange PDF pill -->
-        <rect x="-27" y="-14" width="54" height="24" rx="10" fill="#f58c5c" />
-        <text
-          x="0"
-          y="2.5"
-          text-anchor="middle"
-          font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
-          font-size="13.5"
-          font-weight="800"
-          letter-spacing="0.8"
-          fill="#fefefe"
-        >PDF</text>
-        <!-- Minimalist document lines -->
-        <rect x="-24" y="19" width="48" height="6" rx="3" fill="#dcebe1" />
-        <rect x="-24" y="30" width="32" height="6" rx="3" fill="#e8f3ec" />
-      </g>
-
-      <!-- 2. Image File Icon -->
-      <g id="file-img" opacity="0">
-        <path
-          d="M -42 -51
-             L 18 -51
-             L 42 -27
-             L 42 37
-             C 42 45 35 51 27 51
-             L -27 51
-             C -35 51 -42 45 -42 37
-             L -42 -37
-             C -42 -45 -35 -51 -27 -51
-             Z"
-          fill="#fefefe"
-          stroke="#cfe7d7"
-          stroke-width="3"
-          stroke-linejoin="round"
-        />
-        <path d="M 18 -51 L 18 -33 C 18 -29 21 -27 25 -27 L 42 -27 Z" fill="#dcebe1" />
-        <!-- Inner mint picture frame -->
-        <rect x="-28" y="-18" width="56" height="48" rx="10" fill="#f0f8f2" />
-        <!-- Sunlit gold circle -->
-        <circle cx="-13" cy="-5" r="6.5" fill="#ffc107" />
-        <!-- Minimalist twin mountain peaks -->
-        <path d="M -24 26 L -5 3 L 14 26 Z" fill="#24a74f" />
-        <path d="M -2 26 L 13 9 L 25 26 Z" fill="#ace6db" />
-        <!-- Bottom caption stub -->
-        <rect x="-22" y="35" width="44" height="5.5" rx="2.75" fill="#dcebe1" />
-      </g>
-
-      <!-- 3. DOC File Icon -->
-      <g id="file-doc" opacity="0">
-        <path
-          d="M -42 -51
-             L 18 -51
-             L 42 -27
-             L 42 37
-             C 42 45 35 51 27 51
-             L -27 51
-             C -35 51 -42 45 -42 37
-             L -42 -37
-             C -42 -45 -35 -51 -27 -51
-             Z"
-          fill="#fefefe"
-          stroke="#cfe7d7"
-          stroke-width="3"
-          stroke-linejoin="round"
-        />
-        <path d="M 18 -51 L 18 -33 C 18 -29 21 -27 25 -27 L 42 -27 Z" fill="#dcebe1" />
-        <!-- Sky-blue DOC pill -->
-        <rect x="-27" y="-14" width="54" height="24" rx="10" fill="#009ff0" />
-        <text
-          x="0"
-          y="2.5"
-          text-anchor="middle"
-          font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
-          font-size="13.5"
-          font-weight="800"
-          letter-spacing="0.7"
-          fill="#fefefe"
-        >DOC</text>
-        <!-- 3 minimalist text bars -->
-        <rect x="-24" y="18" width="48" height="5.5" rx="2.75" fill="#dcebe1" />
-        <rect x="-24" y="27.5" width="40" height="5.5" rx="2.75" fill="#e8f3ec" />
-        <rect x="-24" y="37" width="28" height="5.5" rx="2.75" fill="#e8f3ec" />
-      </g>
-    </g>
-
-    <!-- Front Folder Pocket (moves synchronously with folder-rig) -->
-    <g id="folder-front">
-      <rect x="115" y="280" width="270" height="142" rx="26" fill="#1e8a41" />
-      <!-- Crisp flat top rim highlight -->
+      <!-- Main Yellow Folder Body -->
       <path
-        d="M 141 280 L 359 280 C 373 280 385 292 385 306 L 385 309 C 385 297 373 288 359 288 L 141 288 C 127 288 115 297 115 309 L 115 306 C 115 292 127 280 141 280 Z"
-        fill="#24a74f"
-      />
-      <!-- Minimalist folder label emblem on front pocket -->
-      <rect x="195" y="338" width="110" height="10" rx="5" fill="#ace6db" opacity="0.55" />
-      <rect x="218" y="357" width="64" height="8" rx="4" fill="#f0f8f2" opacity="0.45" />
-    </g>
-
-    <!-- Completion Check Badge + Sparkles -->
-    <g id="check-badge" opacity="0">
-      <circle cx="0" cy="0" r="34" fill="#fefefe" />
-      <circle cx="0" cy="0" r="28" fill="#24a74f" />
-      <path
-        d="M -11 0.5 L -3.5 8 L 12 -8"
-        fill="none"
-        stroke="#fefefe"
-        stroke-width="6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        d="M 114 255
+           Q 114 240 130 240
+           L 210 240
+           Q 222 240 230 250
+           L 240 261
+           L 470 261
+           Q 486 261 486 275
+           L 470 396
+           Q 467 416 442 416
+           L 158 416
+           Q 133 416 130 396
+           Z"
+        fill="url(#folderFrontGrad)"
       />
     </g>
+  </g>
+</svg>
+<script>
+(() => {
+  const scene = document.querySelector("svg");
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const supportsObserver = "IntersectionObserver" in window;
+  let inView = !supportsObserver;
+  let animationFrame;
 
-    <!-- 3 Crisp Geometric Sparkles (centered at 0,0 for clean scale pivot) -->
-    <circle id="spark-1" cx="0" cy="0" r="6" fill="#ffc107" opacity="0" />
-    <circle id="spark-2" cx="0" cy="0" r="5" fill="#ace6db" opacity="0" />
-    <circle id="spark-3" cx="0" cy="0" r="5" fill="#f58c5c" opacity="0" />
-  </svg>
+  const DURATION = 5.0; // Exact 5.0-second cycle
+  let elapsed = 0;
+  let lastTimestamp = null;
 
-  <script>
-    const DURATION = 5.0;
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const mapRange = (t, a, b) => clamp01((t - a) / (b - a));
-    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
-    const easeInCubic = (x) => x * x * x;
-    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-    const easeOutBack = (x, s = 1.7) => {
-      const c3 = s + 1;
-      const u = x - 1;
-      return 1 + c3 * u * u * u + s * u * u;
-    };
+  // Interactive state for hover peek & click re-drop
+  const hoverTarget = { PDF: false, IMG: false, DOC: false };
+  const hoverLift = { PDF: 0, IMG: 0, DOC: 0 };
+  const manualDropProgress = { PDF: null, IMG: null, DOC: null };
+  let folderClickBounce = 0;
 
-    const folderRig = document.getElementById('folder-rig');
-    const folderFront = document.getElementById('folder-front');
-    const filePdf = document.getElementById('file-pdf');
-    const fileImg = document.getElementById('file-img');
-    const fileDoc = document.getElementById('file-doc');
-    const checkBadge = document.getElementById('check-badge');
-    const spark1 = document.getElementById('spark-1');
-    const spark2 = document.getElementById('spark-2');
-    const spark3 = document.getElementById('spark-3');
+  // DOM elements
+  const folderAssembly = document.getElementById("folderAssembly");
+  const groundShadow = document.getElementById("groundShadow");
+  const pdfIcon = document.getElementById("pdfIcon");
+  const imgIcon = document.getElementById("imgIcon");
+  const docIcon = document.getElementById("docIcon");
+  const folderFront = document.getElementById("folderFront");
 
-    function animateFile(el, t, startT, startX, startRot) {
-      const endT = startT + 0.95;
-      if (t < startT || t >= endT) {
-        el.setAttribute('opacity', '0');
-        el.setAttribute('transform', 'translate(250, -120) scale(0.4)');
-        return;
-      }
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
 
-      // Pop in at top over first 0.28s
-      const popP = mapRange(t, startT, startT + 0.28);
-      const scale = lerp(0.45, 1.0, easeOutBack(popP, 1.9));
-      const appearAlpha = easeOutCubic(mapRange(t, startT, startT + 0.16));
+  function easeOutBack(t) {
+    const c1 = 1.48;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
 
-      // Drop into folder from startT + 0.20 to endT
-      const dropP = easeInOutCubic(mapRange(t, startT + 0.20, endT));
-      const x = lerp(startX, 250, dropP);
-      const y = lerp(88, 308, dropP);
-      const rot = lerp(startRot, 0, dropP);
-      // Clean fade inside pocket right before clip floor
-      const fadeOut = 1 - easeInCubic(mapRange(t, endT - 0.16, endT));
-      const alpha = appearAlpha * fadeOut;
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
 
-      el.setAttribute('opacity', alpha.toFixed(4));
-      el.setAttribute(
-        'transform',
-        `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${scale.toFixed(4)})`
-      );
+  // Computes top-down drop motion (y from -215px above down to 0px inside folder)
+  function getDropState(progress) {
+    if (progress <= 0) {
+      return { y: -215, opacity: 0, impact: 0 };
     }
+    const p = clamp01(progress);
+    const dropEase = easeOutBack(p);
+    const opacity = easeOutCubic(clamp01(p * 2.6));
+    const y = -215 * (1 - dropEase);
 
-    function pocketPulse(t, hitT) {
-      const p = mapRange(t, hitT, hitT + 0.30);
-      if (p <= 0 || p >= 1) return { sx: 1, sy: 1 };
-      // Smooth squash then subtle rebound returning identically to 1
-      const wave = Math.sin(p * Math.PI);
-      const rebound = Math.sin(p * Math.PI * 2) * (1 - p);
-      return {
-        sx: 1 + 0.065 * wave - 0.025 * rebound,
-        sy: 1 - 0.08 * wave + 0.03 * rebound,
-      };
+    // Folder subtle cushion bounce as icon lands (~70% into the drop)
+    const impactWindow = (p - 0.68) / 0.32;
+    const impact = (impactWindow > 0 && impactWindow < 1)
+      ? Math.sin(impactWindow * Math.PI)
+      : 0;
+
+    return { y, opacity, impact };
+  }
+
+  function computeIcon(t, startSec, endSec, key) {
+    if (manualDropProgress[key] !== null) {
+      return getDropState(manualDropProgress[key]);
     }
+    if (t < startSec) {
+      return { y: -215, opacity: 0, impact: 0 };
+    }
+    const progress = (t - startSec) / (endSec - startSec);
+    return getDropState(progress);
+  }
 
-    window.__renderAt = function renderAt(rawT) {
-      const t = ((rawT % DURATION) + DURATION) % DURATION;
+  function render(t, dt) {
+    // Smooth hover lift interpolation
+    ["PDF", "IMG", "DOC"].forEach((key) => {
+      const goal = hoverTarget[key] ? 16 : 0;
+      hoverLift[key] += (goal - hoverLift[key]) * Math.min(1, dt * 14);
+    });
 
-      // Animate 3 falling file cards sequentially
-      animateFile(filePdf, t, 0.20, 204, -7);
-      animateFile(fileImg, t, 1.10, 250, 0);
-      animateFile(fileDoc, t, 2.00, 296, 7);
+    // Folder initial settle (0.00s -> 0.55s)
+    const folderIn = easeOutBack(clamp01(t / 0.55));
+    const folderBaseY = 30 * (1 - folderIn);
+    const folderAlpha = clamp01(t / 0.22);
 
-      // Folder squash-and-stretch on each file landing + gentle celebration lift
-      const b1 = pocketPulse(t, 0.94);
-      const b2 = pocketPulse(t, 1.84);
-      const b3 = pocketPulse(t, 2.74);
+    // Sequential top-down entry into folder:
+    // 1. PDF icon:   0.60s -> 1.70s
+    // 2. Image icon: 1.75s -> 2.85s
+    // 3. DOC icon:   2.90s -> 4.00s
+    // 4. Hold all 3: 4.00s -> 5.00s
+    const pdf = computeIcon(t, 0.60, 1.70, "PDF");
+    const img = computeIcon(t, 1.75, 2.85, "IMG");
+    const doc = computeIcon(t, 2.90, 4.00, "DOC");
 
-      const liftIn = easeOutCubic(mapRange(t, 3.00, 3.30));
-      const liftOut = easeInOutCubic(mapRange(t, 3.30, 3.70));
-      const liftY = -8 * (liftIn - liftOut);
+    pdfIcon.setAttribute("opacity", pdf.opacity.toFixed(3));
+    pdfIcon.setAttribute("transform", `translate(0, ${(pdf.y - hoverLift.PDF).toFixed(2)})`);
 
-      const sx = b1.sx * b2.sx * b3.sx;
-      const sy = b1.sy * b2.sy * b3.sy;
+    imgIcon.setAttribute("opacity", img.opacity.toFixed(3));
+    imgIcon.setAttribute("transform", `translate(0, ${(img.y - hoverLift.IMG).toFixed(2)})`);
 
-      // Anchor squash/stretch at folder bottom-center (250, 422)
-      const folderTransform = `translate(250, ${(422 + liftY).toFixed(2)}) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) translate(-250, -422)`;
-      folderRig.setAttribute('transform', folderTransform);
-      folderFront.setAttribute('transform', folderTransform);
+    docIcon.setAttribute("opacity", doc.opacity.toFixed(3));
+    docIcon.setAttribute("transform", `translate(0, ${(doc.y - hoverLift.DOC).toFixed(2)})`);
 
-      // Check badge: springs in 3.05..3.45, holds, scales out 4.15..4.75
-      let badgeScale = 0;
-      let badgeOpacity = 0;
-      if (t >= 3.05 && t < 4.75) {
-        if (t < 3.45) {
-          const p = mapRange(t, 3.05, 3.45);
-          badgeScale = easeOutBack(p, 2.0);
-          badgeOpacity = easeOutCubic(mapRange(t, 3.05, 3.22));
-        } else if (t <= 4.15) {
-          badgeScale = 1;
-          badgeOpacity = 1;
-        } else {
-          const p = mapRange(t, 4.15, 4.75);
-          badgeScale = 1 - easeInCubic(p);
-          badgeOpacity = 1 - easeInCubic(p);
-        }
+    // Folder reactive bounce when icons drop in
+    const totalImpact = pdf.impact + img.impact + doc.impact + folderClickBounce;
+    const folderY = folderBaseY + totalImpact * 6.5;
+    folderAssembly.setAttribute("opacity", folderAlpha.toFixed(3));
+    folderAssembly.setAttribute("transform", `translate(0, ${folderY.toFixed(2)})`);
+
+    const shadowRx = 182 * (0.86 + 0.14 * folderAlpha + totalImpact * 0.03);
+    groundShadow.setAttribute("rx", shadowRx.toFixed(1));
+  }
+
+  // Replay a single icon's top-down drop on click
+  function triggerSingleDrop(key) {
+    if (motionPreference.matches) return;
+    let start = null;
+    const dropMs = 820;
+    function step(now) {
+      if (!start) start = now;
+      const p = clamp01((now - start) / dropMs);
+      manualDropProgress[key] = p;
+      if (p < 1) {
+        requestAnimationFrame(step);
+      } else {
+        manualDropProgress[key] = null;
       }
-      checkBadge.setAttribute('opacity', badgeOpacity.toFixed(4));
-      checkBadge.setAttribute(
-        'transform',
-        `translate(366, 266) scale(${Math.max(0.001, badgeScale).toFixed(4)})`
-      );
+    }
+    requestAnimationFrame(step);
+  }
 
-      // Sparkles burst gently around badge between 3.15s and 3.85s
-      const sp = mapRange(t, 3.15, 3.85);
-      const spOut = easeOutCubic(sp);
-      const spAlpha = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) : 0;
+  // Folder click bounces and restarts the 5-second sequence
+  function triggerFolderReplay() {
+    if (motionPreference.matches) return;
+    elapsed = 0;
+    manualDropProgress.PDF = null;
+    manualDropProgress.IMG = null;
+    manualDropProgress.DOC = null;
 
-      spark1.setAttribute('opacity', spAlpha.toFixed(4));
-      spark1.setAttribute('transform', `translate(${(330 - 18 * spOut).toFixed(2)}, ${(224 - 20 * spOut).toFixed(2)}) scale(${(1 - 0.35 * sp).toFixed(3)})`);
-
-      spark2.setAttribute('opacity', spAlpha.toFixed(4));
-      spark2.setAttribute('transform', `translate(${(406 + 18 * spOut).toFixed(2)}, ${(236 - 16 * spOut).toFixed(2)}) scale(${(1 - 0.35 * sp).toFixed(3)})`);
-
-      spark3.setAttribute('opacity', spAlpha.toFixed(4));
-      spark3.setAttribute('transform', `translate(${(398 + 18 * spOut).toFixed(2)}, ${(304 + 14 * spOut).toFixed(2)}) scale(${(1 - 0.35 * sp).toFixed(3)})`);
-    };
-
-  </script>
-  <script>
-    (function () {
-      'use strict';
-
-      const scene = document.getElementById('scene');
-      const renderAt = window.__renderAt;
-      const stillFrame = 3.65;
-      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const supportsObserver = 'IntersectionObserver' in window;
-      let visible = !supportsObserver;
-      let manualMode = false;
-      let frame;
-      let startTime;
-
-      function tick(now) {
-        if (startTime === undefined) startTime = now;
-        renderAt((now - startTime) / 1000);
-        frame = requestAnimationFrame(tick);
+    let start = null;
+    const ms = 360;
+    function stepBounce(now) {
+      if (!start) start = now;
+      const p = clamp01((now - start) / ms);
+      folderClickBounce = Math.sin(p * Math.PI) * 1.3;
+      if (p < 1) {
+        requestAnimationFrame(stepBounce);
+      } else {
+        folderClickBounce = 0;
       }
+    }
+    requestAnimationFrame(stepBounce);
+  }
 
-      function syncPlayback() {
-        cancelAnimationFrame(frame);
-        if (manualMode) return;
-        if (motionPreference.matches) {
-          renderAt(stillFrame);
-          return;
-        }
-        if (!visible || document.hidden) return;
+  // Hover & Click bindings
+  const iconMap = [
+    { el: pdfIcon, key: "PDF" },
+    { el: imgIcon, key: "IMG" },
+    { el: docIcon, key: "DOC" }
+  ];
 
-        startTime = undefined;
-        frame = requestAnimationFrame(tick);
-      }
+  iconMap.forEach(({ el, key }) => {
+    el.addEventListener("mouseenter", () => { hoverTarget[key] = true; });
+    el.addEventListener("mouseleave", () => { hoverTarget[key] = false; });
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      triggerSingleDrop(key);
+    });
+  });
 
-      window.__setManualMode = function () {
-        manualMode = true;
-        syncPlayback();
-      };
+  folderFront.addEventListener("click", (e) => {
+    e.stopPropagation();
+    triggerFolderReplay();
+  });
 
-      renderAt(0);
-      if (supportsObserver) {
-        new IntersectionObserver(function ([entry]) {
-          visible = entry.isIntersecting;
-          syncPlayback();
-        }).observe(scene);
-      }
-      document.addEventListener('visibilitychange', syncPlayback);
-      motionPreference.addEventListener('change', syncPlayback);
+  // Keyboard shortcuts: 1 (PDF), 2 (Image), 3 (DOC), R/Space (Replay)
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "1") triggerSingleDrop("PDF");
+    else if (e.key === "2") triggerSingleDrop("IMG");
+    else if (e.key === "3") triggerSingleDrop("DOC");
+    else if (e.key.toLowerCase() === "r" || e.code === "Space") {
+      e.preventDefault();
+      triggerFolderReplay();
+    }
+  });
+
+  function tick(ts) {
+    if (lastTimestamp === null) lastTimestamp = ts;
+    const dt = (ts - lastTimestamp) / 1000;
+    lastTimestamp = ts;
+
+    elapsed = (elapsed + dt) % DURATION;
+    render(elapsed, dt);
+    animationFrame = requestAnimationFrame(tick);
+  }
+
+  function syncPlayback() {
+    cancelAnimationFrame(animationFrame);
+    if (motionPreference.matches) {
+      render(4.25, 0.016);
+      return;
+    }
+    if (!inView || document.hidden) return;
+
+    lastTimestamp = null;
+    animationFrame = requestAnimationFrame(tick);
+  }
+
+  render(4.25, 0.016);
+  if (supportsObserver) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
       syncPlayback();
-    })();
-  </script>
-</body>
-</html>
+    }).observe(scene);
+  }
+  document.addEventListener("visibilitychange", syncPlayback);
+  motionPreference.addEventListener("change", syncPlayback);
+  syncPlayback();
+})();
+</script>

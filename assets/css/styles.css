@@ -1576,13 +1576,12 @@ summary { list-style: none; }
 }
 .lms-flow-motion {
   display: block;
-  width: clamp(5rem, 7vw, 6rem);
+  width: min(100%, clamp(6.25rem, 8.9vw, 8rem));
   height: auto;
   aspect-ratio: 1;
-  margin: -.2rem 0 .45rem -.55rem;
+  margin: -.2rem 0 .45rem -.65rem;
   border: 0;
   background: transparent;
-  pointer-events: none;
 }
 .lms-flow .reference-benefit-grid h3 { margin-bottom: .35rem; }
 :is(.lms-features, .interaktiva-activities, .tka-lab) { background: var(--color-jeli-green-tint); }

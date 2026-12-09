@@ -1,322 +1,556 @@
-<!doctype html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>03 - Pantau Perkembangan (Jelajah Ilmu)</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: transparent;
-      overflow: hidden;
-    }
-    svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  </style>
-</head>
-<body>
-  <svg id="scene" viewBox="15 -18 470 470" width="500" height="500" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <clipPath id="report-card-clip">
-        <rect x="72" y="140" width="356" height="292" rx="28" />
-      </clipPath>
-    </defs>
+﻿<!doctype html>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+  }
 
-    <!-- Minimalist Report Card Frame -->
-    <g id="report-card">
-      <rect
-        x="72"
-        y="140"
-        width="356"
-        height="292"
-        rx="28"
-        fill="#fefefe"
-        stroke="#cfe7d7"
-        stroke-width="3.5"
-      />
-      <!-- Jelajah Ilmu signature top accent bar -->
-      <g clip-path="url(#report-card-clip)">
-        <rect x="72" y="140" width="356" height="9" fill="#1e8a41" />
-      </g>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    user-select: none;
+  }
 
-      <!-- 3 Subtle Horizontal Chart Guide Lines -->
-      <line x1="108" y1="224" x2="392" y2="224" stroke="#eef6f0" stroke-width="3" stroke-linecap="round" />
-      <line x1="108" y1="278" x2="392" y2="278" stroke="#eef6f0" stroke-width="3" stroke-linecap="round" />
-      <line x1="108" y1="332" x2="392" y2="332" stroke="#eef6f0" stroke-width="3" stroke-linecap="round" />
-      <!-- Baseline -->
-      <line x1="104" y1="386" x2="396" y2="386" stroke="#cfe7d7" stroke-width="4" stroke-linecap="round" />
+  svg:focus-visible {
+    outline: 2px solid #0c793f;
+    outline-offset: -2px;
+  }
 
-      <!-- 4 Ascending Bars anchored at y=386 -->
-      <g id="bar-1">
-        <rect x="122" y="320" width="46" height="66" rx="12" fill="#ace6db" />
-      </g>
-      <g id="bar-2">
-        <rect x="192" y="280" width="46" height="106" rx="12" fill="#24a74f" />
-      </g>
-      <g id="bar-3">
-        <rect x="262" y="238" width="46" height="148" rx="12" fill="#1e8a41" />
-      </g>
-      <g id="bar-4">
-        <rect x="332" y="196" width="46" height="190" rx="12" fill="#0c793f" />
-      </g>
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; }
+  }
 
-      <!-- Upward-Sweeping Coral-Orange Trend Line -->
-      <path
-        id="trend-line"
-        d="M 122 308 Q 228 290 364 178"
-        fill="none"
-        stroke="#f58c5c"
-        stroke-width="9"
-        stroke-linecap="round"
-      />
-      <!-- Crisp Peak Pulse Ring -->
-      <circle id="peak-ring" cx="372" cy="172" r="18" fill="none" stroke="#ffc107" stroke-width="4" opacity="0" />
-      <!-- Trend Arrowhead riding along curve tip -->
-      <g id="trend-arrow" opacity="0">
-        <path
-          d="M -14 -11 L 6 0 L -14 11"
-          fill="none"
-          stroke="#f58c5c"
-          stroke-width="9"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </g>
+  .interactive {
+    cursor: pointer;
+  }
+
+  .check-row {
+    cursor: pointer;
+  }
+
+  .check-row:hover rect.check-box {
+    filter: brightness(1.08);
+  }
+
+  .bar-col {
+    cursor: pointer;
+    transition: filter 0.2s ease;
+  }
+
+  .bar-col:hover {
+    filter: brightness(1.12) drop-shadow(0 0 8px rgba(55, 153, 245, 0.55));
+  }
+
+  .progres-card:hover {
+    filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+  }
+
+  .magnifier-el:hover {
+    filter: brightness(1.06) drop-shadow(0 8px 18px rgba(37, 115, 212, 0.4));
+  }
+</style>
+<svg id="scene" viewBox="84 9 440 440" xmlns="http://www.w3.org/2000/svg" lang="id" role="group" tabindex="0" aria-label="Evaluasi hasil belajar. Tekan angka 1 sampai 3 untuk memilih ceklis, panah atas untuk mengulang grafik, atau Spasi untuk mengulang.">
+  <defs>
+    <!-- Orange clipboard body gradient -->
+    <linearGradient id="clipboardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffab2e" />
+      <stop offset="55%" stop-color="#fba327" />
+      <stop offset="100%" stop-color="#f28c16" />
+    </linearGradient>
+
+    <!-- Top clip gradient -->
+    <linearGradient id="topClipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffb63d" />
+      <stop offset="100%" stop-color="#f7981c" />
+    </linearGradient>
+
+    <!-- Paper sheet gradient -->
+    <linearGradient id="sheetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f3f4f7" />
+    </linearGradient>
+
+    <!-- Pop-up card gradient -->
+    <linearGradient id="popupCardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f2f4f8" />
+    </linearGradient>
+
+    <!-- Blue ascending bars gradient -->
+    <linearGradient id="barBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#45a3ff" />
+      <stop offset="100%" stop-color="#2781e8" />
+    </linearGradient>
+
+    <!-- Green accent gradient -->
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#29b377" />
+      <stop offset="100%" stop-color="#35c485" />
+    </linearGradient>
+
+    <!-- Magnifying glass rim gradient -->
+    <linearGradient id="lensRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#358ef2" />
+      <stop offset="100%" stop-color="#1f64c2" />
+    </linearGradient>
+
+    <!-- Magnifying glass lens fill -->
+    <radialGradient id="lensGlassGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f4fbff" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#d5ebfc" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#b8dcf9" stop-opacity="0.95" />
+    </radialGradient>
+
+    <!-- Elevation shadows -->
+    <filter id="popupShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="-4" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.34" />
+    </filter>
+
+    <filter id="lensShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  <!-- 1. MAIN ORANGE CLIPBOARD ("Evaluasi") -->
+  <g id="clipboardGroup" opacity="0">
+    <!-- Outer Orange Board -->
+    <rect id="boardHitArea" class="interactive" x="148" y="88" width="218" height="296" rx="24" fill="url(#clipboardGrad)" />
+    <!-- Subtle Top Highlight Rim -->
+    <rect x="153" y="93" width="208" height="286" rx="20" fill="none" stroke="#ffc45c" stroke-width="2" opacity="0.55" />
+
+    <!-- White Document Sheet -->
+    <rect x="168" y="108" width="178" height="256" rx="13" fill="url(#sheetGrad)" />
+
+    <!-- Subtle Shadow Under Clip -->
+    <rect x="208" y="108" width="98" height="12" rx="5" fill="#d9dfe8" opacity="0.65" />
+
+    <!-- Top Orange Clipboard Clasp -->
+    <g id="clipClasp" class="interactive">
+      <!-- Wide rounded clasp bar -->
+      <rect x="202" y="75" width="110" height="38" rx="12" fill="url(#topClipGrad)" />
+      <!-- Top arch -->
+      <path d="M 231 79 C 231 54, 283 54, 283 79 Z" fill="url(#topClipGrad)" />
+      <!-- Center cutout hole -->
+      <circle cx="257" cy="73" r="8" fill="#000000" />
+      <!-- Bottom clasp lip -->
+      <rect x="208" y="107" width="98" height="4.5" rx="2.25" fill="#dd7d0e" opacity="0.55" />
     </g>
 
-    <!-- Upward-Moving Accent Particles near peak -->
-    <g id="up-particle-1" opacity="0">
-      <path d="M -8 5 L 0 -5 L 8 5" fill="none" stroke="#24a74f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- "Evaluasi" Title -->
+    <g id="evaluasiTitle" opacity="0">
+      <text x="257" y="148" text-anchor="middle" fill="#2573d4" font-size="23" font-weight="800" letter-spacing="-0.2">Evaluasi</text>
     </g>
-    <circle id="up-particle-2" cx="404" cy="156" r="6" fill="#ffc107" opacity="0" />
-    <circle id="up-particle-3" cx="352" cy="134" r="5" fill="#f58c5c" opacity="0" />
 
-    <!-- Hero Floating Pop-up Bubble overlapping upper-left edge of card -->
-    <g id="popup-bubble" opacity="0">
-      <!-- Crisp paper border ring separates popup cleanly without blurry shadow -->
-      <rect x="-94" y="-48" width="188" height="96" rx="24" fill="#0c793f" stroke="#fefefe" stroke-width="5" />
-      <!-- Upward arrow badge inside popup -->
-      <circle cx="-48" cy="0" r="24" fill="#24a74f" />
+    <!-- Checklist Row 1 (Checked by default) -->
+    <g id="checkRow1" class="check-row" data-row="0" opacity="0">
+      <rect class="check-box" x="184" y="168" width="28" height="28" rx="7" fill="#2bb67a" stroke="#2bb67a" stroke-width="2.5" />
+      <path class="check-mark" d="M 191.5 182.2 L 196.2 187.0 L 205.2 177.2" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="221" y="173" width="84" height="6.5" rx="3.25" fill="#c4cad2" />
+      <rect x="221" y="185" width="54" height="6.5" rx="3.25" fill="#c4cad2" />
+    </g>
+
+    <!-- Checklist Row 2 (Checked by default) -->
+    <g id="checkRow2" class="check-row" data-row="1" opacity="0">
+      <rect class="check-box" x="184" y="212" width="28" height="28" rx="7" fill="#2bb67a" stroke="#2bb67a" stroke-width="2.5" />
+      <path class="check-mark" d="M 191.5 226.2 L 196.2 231.0 L 205.2 221.2" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="221" y="217" width="62" height="6.5" rx="3.25" fill="#c4cad2" />
+      <rect x="221" y="229" width="44" height="6.5" rx="3.25" fill="#c4cad2" />
+    </g>
+
+    <!-- Checklist Row 3 (Unchecked box by default) -->
+    <g id="checkRow3" class="check-row" data-row="2" opacity="0">
+      <rect class="check-box" x="184" y="256" width="28" height="28" rx="7" fill="#ffffff" stroke="#b6bdc7" stroke-width="2.6" />
+      <path class="check-mark" d="M 191.5 270.2 L 196.2 275.0 L 205.2 265.2" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+      <rect x="221" y="261" width="32" height="6.5" rx="3.25" fill="#c4cad2" />
+      <rect x="221" y="273" width="26" height="6.5" rx="3.25" fill="#c4cad2" />
+    </g>
+  </g>
+
+  <!-- 2. POP-UP CARD ("Progres") WITH UPWARD-MOVING ANIMATED GRAPHIC -->
+  <g id="popupGroup" class="progres-card" opacity="0" filter="url(#popupShadow)">
+    <!-- Pop-up Card Background -->
+    <rect id="popupCardBg" class="interactive" x="242" y="196" width="184" height="198" rx="16" fill="url(#popupCardGrad)" />
+    <rect x="243" y="197" width="182" height="196" rx="15" fill="none" stroke="#e4e7ed" stroke-width="1.5" />
+
+    <!-- "Progres" Header -->
+    <text x="334" y="227" text-anchor="middle" fill="#2573d4" font-size="18.5" font-weight="800" letter-spacing="-0.1">Progres</text>
+
+    <!-- UPWARD-MOVING ANIMATED BAR CHART (Baseline y = 332) -->
+    <g id="chartBarsGroup">
+      <!-- Bar 1 (Left, Short) -->
+      <rect id="bar1" class="bar-col" data-bar="0" x="262" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
+      <!-- Bar 2 (Middle, Medium) -->
+      <rect id="bar2" class="bar-col" data-bar="1" x="291" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
+      <!-- Bar 3 (Right, Tall) -->
+      <rect id="bar3" class="bar-col" data-bar="2" x="320" y="332" width="21" height="0" rx="5.5" fill="url(#barBlueGrad)" />
+    </g>
+
+    <!-- UPWARD-MOVING GREEN TREND ARROW -->
+    <g id="trendArrowGroup">
+      <!-- Curved upward trajectory line -->
       <path
-        d="M -48 11 L -48 -10 M -57 -1 L -48 -11 L -39 -1"
+        id="trendCurve"
+        d="M 266 286 Q 305 276 342 251"
         fill="none"
-        stroke="#ffc107"
+        stroke="#2bb67a"
         stroke-width="5.5"
         stroke-linecap="round"
-        stroke-linejoin="round"
       />
-      <!-- Clean minimalist progress indicator bars -->
-      <rect x="-12" y="-15" width="76" height="12" rx="6" fill="#fefefe" />
-      <rect x="-12" y="6" width="52" height="10" rx="5" fill="#ace6db" />
+      <!-- Arrowhead positioned & rotated dynamically along the upward curve -->
+      <polygon
+        id="trendHead"
+        points="9,0 -6,-7.5 -3.5,0 -6,7.5"
+        fill="#2bb67a"
+        opacity="0"
+      />
     </g>
-  </svg>
 
-  <script>
-    const DURATION = 5.0;
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const mapRange = (t, a, b) => clamp01((t - a) / (b - a));
-    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
-    const easeInCubic = (x) => x * x * x;
-    const easeOutBack = (x, s = 2.0) => {
-      const c3 = s + 1;
-      const u = x - 1;
-      return 1 + c3 * u * u * u + s * u * u;
-    };
+    <!-- BOTTOM PROGRESS TRACK & 75% INDICATOR -->
+    <g id="bottomProgressGroup">
+      <!-- Background Track -->
+      <rect x="262" y="352" width="102" height="17" rx="8.5" fill="#d4d7db" />
+      <!-- Animated Green Fill -->
+      <rect id="progressFill" x="262" y="352" width="0" height="17" rx="8.5" fill="url(#greenGrad)" />
+      <!-- Percentage Text -->
+      <text id="percentText" x="373" y="365.5" fill="#3a4659" font-size="14.5" font-weight="800">0%</text>
+    </g>
 
-    const bars = [
-      { el: document.getElementById('bar-1'), cx: 145, startT: 0.28, endT: 0.85, outT: 4.18 },
-      { el: document.getElementById('bar-2'), cx: 215, startT: 0.41, endT: 1.00, outT: 4.10 },
-      { el: document.getElementById('bar-3'), cx: 285, startT: 0.54, endT: 1.15, outT: 4.02 },
-      { el: document.getElementById('bar-4'), cx: 355, startT: 0.67, endT: 1.32, outT: 3.94 },
-    ];
+    <!-- MAGNIFYING GLASS OVERLAY -->
+    <g id="magnifierGroup" class="interactive magnifier-el" opacity="0" filter="url(#lensShadow)">
+      <!-- Diagonal Blue Handle -->
+      <line x1="414" y1="322" x2="447" y2="355" stroke="#2266c4" stroke-width="14" stroke-linecap="round" />
+      <line x1="414" y1="322" x2="445" y2="353" stroke="#3182e8" stroke-width="7" stroke-linecap="round" opacity="0.45" />
 
-    const trendLine = document.getElementById('trend-line');
-    const trendLen = trendLine.getTotalLength();
-    trendLine.setAttribute('stroke-dasharray', trendLen.toFixed(2));
-    const trendArrow = document.getElementById('trend-arrow');
-    const peakRing = document.getElementById('peak-ring');
-    const popup = document.getElementById('popup-bubble');
-    const up1 = document.getElementById('up-particle-1');
-    const up2 = document.getElementById('up-particle-2');
-    const up3 = document.getElementById('up-particle-3');
+      <!-- Outer Circular Rim -->
+      <circle cx="388" cy="296" r="37" fill="url(#lensRimGrad)" />
+      <!-- Inner Glass Lens -->
+      <circle cx="388" cy="296" r="27.5" fill="url(#lensGlassGrad)" />
+      <!-- Subtle Glass Reflection Arc -->
+      <path d="M 371 285 A 20 20 0 0 1 393 275" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
+    </g>
+  </g>
+</svg>
+<script>
+(() => {
+  const scene = document.querySelector("svg");
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const supportsObserver = "IntersectionObserver" in window;
+  let inView = !supportsObserver;
+  let animationFrame;
 
-    window.__renderAt = function renderAt(rawT) {
-      const t = ((rawT % DURATION) + DURATION) % DURATION;
+  const DURATION = 5.0; // Exact 5.0-second cycle
+  let elapsed = 0;
+  let lastTs = null;
 
-      // 1. Bars grow upward from baseline y=386
-      for (const b of bars) {
-        let sy = 0.14;
-        if (t >= b.startT && t < b.outT + 0.54) {
-          if (t < b.endT) {
-            const p = easeOutCubic(mapRange(t, b.startT, b.endT));
-            sy = lerp(0.14, 1.0, p);
-          } else if (t < b.outT) {
-            sy = 1.0;
-          } else {
-            const p = easeInCubic(mapRange(t, b.outT, b.outT + 0.54));
-            sy = lerp(1.0, 0.14, p);
-          }
-        }
-        b.el.setAttribute(
-          'transform',
-          `translate(${b.cx}, 386) scale(1, ${sy.toFixed(4)}) translate(${-b.cx}, -386)`
-        );
-      }
+  // State: default matches original image (2 checked boxes = 75%)
+  let checkedState = [true, true, false];
+  let targetPercent = 75;
+  let displayedPercent = 0;
+  let userInteracted = false;
 
-      // 2. Upward-sweeping trend line + arrowhead
-      let drawP = 0;
-      if (t >= 0.70 && t < 4.55) {
-        if (t < 1.75) {
-          drawP = easeOutCubic(mapRange(t, 0.70, 1.75));
-        } else if (t <= 3.92) {
-          drawP = 1;
-        } else {
-          drawP = 1 - easeInCubic(mapRange(t, 3.92, 4.55));
-        }
-      }
+  // Interactive impulses
+  const impulses = {
+    clipboard: 0,
+    popup: 0,
+    bars: [0, 0, 0],
+    magnifier: 0,
+    chartReplayBoost: 0
+  };
 
-      if (drawP <= 0.01) {
-        trendLine.setAttribute('opacity', '0');
-        trendLine.setAttribute('stroke-dashoffset', trendLen.toFixed(2));
-        trendArrow.setAttribute('opacity', '0');
-      } else {
-        trendLine.setAttribute('opacity', '1');
-        trendLine.setAttribute('stroke-dashoffset', (trendLen * (1 - drawP)).toFixed(2));
+  // DOM References
+  const clipboardGroup = document.getElementById("clipboardGroup");
+  const evaluasiTitle = document.getElementById("evaluasiTitle");
+  const checkRows = [
+    document.getElementById("checkRow1"),
+    document.getElementById("checkRow2"),
+    document.getElementById("checkRow3")
+  ];
+  const popupGroup = document.getElementById("popupGroup");
+  const barEls = [
+    document.getElementById("bar1"),
+    document.getElementById("bar2"),
+    document.getElementById("bar3")
+  ];
+  const trendCurve = document.getElementById("trendCurve");
+  const trendHead = document.getElementById("trendHead");
+  const progressFill = document.getElementById("progressFill");
+  const percentText = document.getElementById("percentText");
+  const magnifierGroup = document.getElementById("magnifierGroup");
 
-        const pt = trendLine.getPointAtLength(trendLen * drawP);
-        const ptPrev = trendLine.getPointAtLength(Math.max(0, trendLen * drawP - 4));
-        const angle = (Math.atan2(pt.y - ptPrev.y, pt.x - ptPrev.x) * 180) / Math.PI;
-        const arrowFade = clamp01(drawP / 0.12);
-        trendArrow.setAttribute('opacity', arrowFade.toFixed(4));
-        trendArrow.setAttribute(
-          'transform',
-          `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}) rotate(${angle.toFixed(2)})`
-        );
-      }
+  const curveTotalLength = trendCurve.getTotalLength();
+  trendCurve.style.strokeDasharray = `${curveTotalLength}`;
+  trendCurve.style.strokeDashoffset = `${curveTotalLength}`;
 
-      // 3. Peak ring pulse (2.15..2.95)
-      const pr = mapRange(t, 2.15, 2.95);
-      if (pr > 0 && pr < 1) {
-        const rs = lerp(0.5, 1.55, easeOutCubic(pr));
-        const ro = (1 - easeOutCubic(pr)) * 0.9;
-        peakRing.setAttribute('opacity', ro.toFixed(4));
-        peakRing.setAttribute('transform', `translate(372, 172) scale(${rs.toFixed(3)}) translate(-372, -172)`);
-      } else {
-        peakRing.setAttribute('opacity', '0');
-      }
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
 
-      // 4. Floating Pop-up Bubble (springs up 1.35..2.05, floats gently 2.05..3.85, retracts 3.85..4.60)
-      let popScale = 0;
-      let popOpacity = 0;
-      let popDy = 0;
-      if (t >= 1.35 && t < 4.60) {
-        if (t < 2.05) {
-          const p = mapRange(t, 1.35, 2.05);
-          popScale = lerp(0.35, 1.0, easeOutBack(p, 2.0));
-          popOpacity = easeOutCubic(mapRange(t, 1.35, 1.60));
-          popDy = lerp(34, 0, easeOutCubic(p));
-        } else if (t <= 3.85) {
-          const holdP = mapRange(t, 2.05, 3.85);
-          popScale = 1;
-          popOpacity = 1;
-          popDy = -5 * Math.sin(holdP * Math.PI * 2);
-        } else {
-          const p = mapRange(t, 3.85, 4.60);
-          popScale = lerp(1.0, 0.35, easeInCubic(p));
-          popOpacity = 1 - easeInCubic(p);
-          popDy = lerp(0, 22, easeInCubic(p));
-        }
-      }
-      popup.setAttribute('opacity', popOpacity.toFixed(4));
-      popup.setAttribute(
-        'transform',
-        `translate(186, ${(106 + popDy).toFixed(2)}) scale(${Math.max(0.01, popScale).toFixed(4)})`
-      );
+  function easeOutBack(t) {
+    const c1 = 1.68;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
 
-      // 5. Upward-floating accent particles (1.50..2.75)
-      const u1 = mapRange(t, 1.50, 2.65);
-      if (u1 > 0 && u1 < 1) {
-        up1.setAttribute('opacity', Math.sin(u1 * Math.PI).toFixed(4));
-        up1.setAttribute('transform', `translate(390, ${(178 - 44 * easeOutCubic(u1)).toFixed(2)})`);
-      } else {
-        up1.setAttribute('opacity', '0');
-      }
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
 
-      const u2 = mapRange(t, 1.65, 2.80);
-      if (u2 > 0 && u2 < 1) {
-        up2.setAttribute('opacity', Math.sin(u2 * Math.PI).toFixed(4));
-        up2.setAttribute('transform', `translate(0, ${(-38 * easeOutCubic(u2)).toFixed(2)})`);
-      } else {
-        up2.setAttribute('opacity', '0');
-      }
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
 
-      const u3 = mapRange(t, 1.80, 2.90);
-      if (u3 > 0 && u3 < 1) {
-        up3.setAttribute('opacity', Math.sin(u3 * Math.PI).toFixed(4));
-        up3.setAttribute('transform', `translate(0, ${(-34 * easeOutCubic(u3)).toFixed(2)})`);
-      } else {
-        up3.setAttribute('opacity', '0');
-      }
-    };
-
-  </script>
-  <script>
-    (function () {
-      'use strict';
-
-      const scene = document.getElementById('scene');
-      const renderAt = window.__renderAt;
-      const stillFrame = 3.45;
-      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const supportsObserver = 'IntersectionObserver' in window;
-      let visible = !supportsObserver;
-      let manualMode = false;
-      let frame;
-      let startTime;
-
-      function tick(now) {
-        if (startTime === undefined) startTime = now;
-        renderAt((now - startTime) / 1000);
-        frame = requestAnimationFrame(tick);
-      }
-
-      function syncPlayback() {
-        cancelAnimationFrame(frame);
-        if (manualMode) return;
-        if (motionPreference.matches) {
-          renderAt(stillFrame);
-          return;
-        }
-        if (!visible || document.hidden) return;
-
-        startTime = undefined;
-        frame = requestAnimationFrame(tick);
-      }
-
-      window.__setManualMode = function () {
-        manualMode = true;
-        syncPlayback();
+  // Pop-up transform around pivot (cx, cy)
+  function popTransform(t, start, end, cx, cy, extraScale = 0, extraY = 0) {
+    if (t < start) {
+      return {
+        opacity: 0,
+        transform: `translate(${cx}, ${cy + 20}) scale(0.01) translate(${-cx}, ${-cy})`
       };
+    }
+    const p = clamp01((t - start) / (end - start));
+    const scale = Math.max(0.01, easeOutBack(p) + extraScale);
+    const opacity = easeOutCubic(clamp01(p * 2.8));
+    const dy = (1 - easeOutCubic(p)) * 16 + extraY;
+    return {
+      opacity,
+      transform: `translate(${cx}, ${cy + dy}) scale(${scale.toFixed(4)}) translate(${-cx}, ${-cy})`
+    };
+  }
 
-      renderAt(0);
-      if (supportsObserver) {
-        new IntersectionObserver(function ([entry]) {
-          visible = entry.isIntersecting;
-          syncPlayback();
-        }).observe(scene);
+  function syncChecklistVisuals() {
+    checkRows.forEach((row, idx) => {
+      const box = row.querySelector(".check-box");
+      const mark = row.querySelector(".check-mark");
+      if (checkedState[idx]) {
+        box.setAttribute("fill", "#2bb67a");
+        box.setAttribute("stroke", "#2bb67a");
+        mark.setAttribute("opacity", "1");
+      } else {
+        box.setAttribute("fill", "#ffffff");
+        box.setAttribute("stroke", "#b6bdc7");
+        mark.setAttribute("opacity", "0");
       }
-      document.addEventListener('visibilitychange', syncPlayback);
-      motionPreference.addEventListener('change', syncPlayback);
+    });
+  }
+
+  function updateTargetFromChecklist() {
+    const count = checkedState.filter(Boolean).length;
+    // Default 2 checked -> 75% (matching image); 0 -> 25%, 1 -> 50%, 3 -> 100%
+    const map = [25, 50, 75, 100];
+    targetPercent = map[count];
+  }
+
+  function pulseImpulse(setter, ms = 380) {
+    if (motionPreference.matches) {
+      render(4.25, 0.016);
+      return;
+    }
+    let start = null;
+    function step(now) {
+      if (!start) start = now;
+      const p = clamp01((now - start) / ms);
+      setter(Math.sin(p * Math.PI));
+      if (p < 1) requestAnimationFrame(step);
+      else setter(0);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function render(t, dt) {
+    // 1. Main Clipboard pops up (0.05s -> 0.65s)
+    const clip = popTransform(t, 0.05, 0.65, 257, 236, impulses.clipboard * 0.05);
+    clipboardGroup.setAttribute("opacity", clip.opacity.toFixed(3));
+    clipboardGroup.setAttribute("transform", clip.transform);
+
+    // 2. "Evaluasi" heading & 3 checklist rows appear sequentially (0.35s -> 1.15s)
+    const titleAnim = popTransform(t, 0.35, 0.72, 257, 142);
+    evaluasiTitle.setAttribute("opacity", titleAnim.opacity.toFixed(3));
+    evaluasiTitle.setAttribute("transform", titleAnim.transform);
+
+    const rowStarts = [0.52, 0.68, 0.84];
+    for (let i = 0; i < 3; i++) {
+      const r = popTransform(t, rowStarts[i], rowStarts[i] + 0.34, 240, 182 + i * 44);
+      checkRows[i].setAttribute("opacity", r.opacity.toFixed(3));
+      checkRows[i].setAttribute("transform", r.transform);
+    }
+
+    // 3. "Progres" Pop-up Card appears (1.05s -> 1.70s)
+    const popCard = popTransform(t, 1.05, 1.70, 334, 295, impulses.popup * 0.06);
+    popupGroup.setAttribute("opacity", popCard.opacity.toFixed(3));
+    popupGroup.setAttribute("transform", popCard.transform);
+
+    // 4. Upward-Moving Bar Chart Columns grow upward from baseline y = 332 (1.55s -> 2.85s)
+    const scaleRatio = targetPercent / 75;
+    const baseHeights = [28, 42, 56].map((h) => h * scaleRatio);
+    const barStarts = [1.55, 1.78, 2.01];
+    const baselineY = 332;
+
+    for (let i = 0; i < 3; i++) {
+      const p = clamp01((t - barStarts[i]) / 0.68);
+      const growth = p <= 0 ? 0 : easeOutBack(p);
+      const extra = impulses.bars[i] * 12 + impulses.chartReplayBoost * 5;
+      const h = Math.max(0, baseHeights[i] * growth + extra);
+      barEls[i].setAttribute("height", h.toFixed(2));
+      barEls[i].setAttribute("y", (baselineY - h).toFixed(2));
+    }
+
+    // 5. Upward-Moving Green Trend Arrow sweeps upward (1.85s -> 3.05s)
+    const arrowP = clamp01((t - 1.85) / 1.15);
+    const arrowEase = easeInOutCubic(arrowP);
+    const drawLen = curveTotalLength * arrowEase;
+    trendCurve.style.strokeDashoffset = (curveTotalLength - drawLen).toFixed(2);
+
+    if (arrowEase > 0.04) {
+      const pt = trendCurve.getPointAtLength(drawLen);
+      const prevPt = trendCurve.getPointAtLength(Math.max(0, drawLen - 2));
+      const angle = Math.atan2(pt.y - prevPt.y, pt.x - prevPt.x) * (180 / Math.PI);
+      const headScale = clamp01(arrowEase * 4);
+      trendHead.setAttribute("opacity", headScale.toFixed(3));
+      trendHead.setAttribute(
+        "transform",
+        `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}) rotate(${angle.toFixed(2)}) scale(${headScale.toFixed(3)})`
+      );
+    } else {
+      trendHead.setAttribute("opacity", "0");
+    }
+
+    // 6. Bottom Progress Fill & Counter animate upward to targetPercent (2.00s -> 3.45s)
+    const progP = clamp01((t - 2.00) / 1.40);
+    const progEase = easeOutCubic(progP);
+    const currentPct = Math.round(targetPercent * progEase);
+    displayedPercent += (currentPct - displayedPercent) * Math.min(1, dt * 18);
+    const shownPct = progP >= 0.99 ? targetPercent : Math.round(displayedPercent);
+
+    const maxTrackW = 102;
+    const fillW = maxTrackW * (shownPct / 100);
+    progressFill.setAttribute("width", Math.max(0, fillW).toFixed(2));
+    percentText.textContent = `${shownPct}%`;
+
+    // 7. Magnifying Glass pops in (2.25s -> 2.85s) & gently floats upward to inspect chart (2.85s -> 4.10s)
+    const scanPhase = clamp01((t - 2.85) / 1.25);
+    const upwardFloatY = -6.5 * Math.sin(scanPhase * Math.PI) - impulses.magnifier * 8;
+    const mag = popTransform(
+      t,
+      2.25,
+      2.85,
+      395,
+      305,
+      impulses.magnifier * 0.1,
+      upwardFloatY
+    );
+    magnifierGroup.setAttribute("opacity", mag.opacity.toFixed(3));
+    magnifierGroup.setAttribute("transform", mag.transform);
+  }
+
+  // Interactive Checklist Toggles (updates progress percentage & animates upward bars)
+  checkRows.forEach((row, idx) => {
+    row.addEventListener("click", (e) => {
+      e.stopPropagation();
+      userInteracted = true;
+      checkedState[idx] = !checkedState[idx];
+      syncChecklistVisuals();
+      updateTargetFromChecklist();
+
+      if (elapsed < 3.5) elapsed = 3.55;
+      pulseImpulse((v) => { impulses.popup = v * 0.75; }, 340);
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          pulseImpulse((v) => { impulses.bars[i] = v * 0.85; }, 380);
+        }, i * 55);
+      }
+    });
+  });
+
+  // Interactive Individual Bar Surge on Click
+  barEls.forEach((bar, idx) => {
+    bar.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (elapsed < 2.8) elapsed = 2.85;
+      pulseImpulse((v) => { impulses.bars[idx] = v * 1.25; }, 420);
+    });
+  });
+
+  // Interactive Magnifying Glass Inspect Pulse
+  magnifierGroup.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (elapsed < 2.9) elapsed = 2.95;
+    pulseImpulse((v) => { impulses.magnifier = v; }, 460);
+  });
+
+  // Clicking the Progres Pop-up Card replays the upward chart & arrow animation
+  document.getElementById("popupCardBg").addEventListener("click", (e) => {
+    e.stopPropagation();
+    elapsed = 1.05;
+    pulseImpulse((v) => { impulses.popup = v; }, 360);
+  });
+
+  // Clicking the Clipboard replays the full 5-second pop-up animation
+  function replayFullSequence() {
+    elapsed = 0;
+    pulseImpulse((v) => { impulses.clipboard = v; }, 380);
+  }
+  document.getElementById("boardHitArea").addEventListener("click", replayFullSequence);
+  document.getElementById("clipClasp").addEventListener("click", replayFullSequence);
+
+  // Keyboard controls: 1-3 toggle checklist items, UpArrow replays upward chart, R/Space replays all
+  window.addEventListener("keydown", (e) => {
+    if (e.key >= "1" && e.key <= "3") {
+      checkRows[parseInt(e.key, 10) - 1].dispatchEvent(new Event("click"));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      elapsed = 1.05;
+    } else if (e.key.toLowerCase() === "r" || e.code === "Space") {
+      e.preventDefault();
+      replayFullSequence();
+    }
+  });
+
+  // Main 5.0-second seamless loop
+  function tick(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+
+    elapsed += dt;
+    if (elapsed >= DURATION) {
+      elapsed = elapsed % DURATION;
+      if (!userInteracted) {
+        checkedState = [true, true, false];
+        targetPercent = 75;
+        syncChecklistVisuals();
+      }
+    }
+
+    render(elapsed, dt);
+    animationFrame = requestAnimationFrame(tick);
+  }
+
+  syncChecklistVisuals();
+  function syncPlayback() {
+    cancelAnimationFrame(animationFrame);
+    if (motionPreference.matches) {
+      render(4.25, 0.016);
+      return;
+    }
+    if (!inView || document.hidden) return;
+
+    lastTs = null;
+    animationFrame = requestAnimationFrame(tick);
+  }
+
+  render(4.25, 0.016);
+  if (supportsObserver) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
       syncPlayback();
-    })();
-  </script>
-</body>
-</html>
+    }).observe(scene);
+  }
+  document.addEventListener("visibilitychange", syncPlayback);
+  motionPreference.addEventListener("change", syncPlayback);
+  syncPlayback();
+})();
+</script>
