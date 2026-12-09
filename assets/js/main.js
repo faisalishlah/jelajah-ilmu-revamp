@@ -1236,13 +1236,17 @@
 
     var input = form.querySelector('input');
     var results = document.getElementById('help-results');
-    var topics = results.querySelector('[data-help-topics]');
-    var directory = results.querySelector('[data-help-directory]');
-    var toolbar = results.querySelector('[data-help-toolbar]');
-    var status = toolbar.querySelector('[data-help-status]');
-    var empty = results.querySelector('[data-help-empty]');
+    var reading = results.querySelector('[data-help-reading]');
+    var directory = reading.querySelector('[data-help-directory]');
+    var searchResults = reading.querySelector('[data-help-search-results]');
+    var status = searchResults.querySelector('[data-help-status]');
+    var empty = searchResults.querySelector('[data-help-empty]');
+    var matchList = searchResults.querySelector('[data-help-matches]');
+    var clear = searchResults.querySelector('[data-help-clear]');
+    var toc = results.querySelector('[data-help-toc-toggle]');
+    var topicLinks = Array.from(results.querySelectorAll('[data-help-topics] a'));
     var guides = Array.from(directory.querySelectorAll('[data-help-guide]'));
-    var previouslyOpen = null;
+    var activeGuide = guides[0];
 
     function normalize(text) {
       return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -1251,77 +1255,107 @@
     function filterHelp() {
       var terms = normalize(input.value).split(' ').filter(Boolean);
       var searching = terms.length > 0;
-      var matches = 0;
-      if (searching && previouslyOpen === null) {
-        previouslyOpen = new Set(guides.filter(function (guide) { return guide.open; }));
-      }
+      directory.hidden = searching;
+      searchResults.hidden = !searching;
+      topicLinks.forEach(function (link) {
+        if (!searching && link.hash === '#' + activeGuide.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (!searching) return;
 
+      var matches = [];
       guides.forEach(function (guide) {
-        var title = guide.querySelector('summary').textContent;
-        var guideMatches = 0;
+        var topic = guide.querySelector('h2').textContent;
         guide.querySelectorAll('[data-help-entry]').forEach(function (entry) {
-          var text = searching ? normalize(title + ' ' + entry.textContent) : '';
-          entry.hidden = searching && !terms.every(function (term) { return text.includes(term); });
-          if (!entry.hidden) guideMatches += 1;
-        });
+          var title = entry.querySelector('summary').textContent.replace(/\s+/g, ' ').trim();
+          var text = normalize(topic + ' ' + entry.textContent);
+          if (!terms.every(function (term) { return text.includes(term); })) return;
 
-        guide.hidden = searching && guideMatches === 0;
-        if (searching) guide.open = guideMatches > 0;
-        else if (previouslyOpen !== null) guide.open = previouslyOpen.has(guide);
-        matches += guideMatches;
+          var row = document.createElement('li');
+          var link = document.createElement('a');
+          var topicLabel = document.createElement('span');
+          var titleLabel = document.createElement('span');
+          link.href = '#' + entry.id;
+          topicLabel.className = 'help-match-topic';
+          topicLabel.textContent = topic;
+          titleLabel.textContent = title;
+          link.append(topicLabel, titleLabel);
+          row.append(link);
+          matches.push(row);
+        });
       });
 
-      if (!searching) previouslyOpen = null;
-      topics.hidden = searching;
-      directory.hidden = searching && matches === 0;
-      empty.hidden = !searching || matches > 0;
-      toolbar.hidden = !searching;
+      matchList.replaceChildren(...matches);
+      empty.hidden = matches.length > 0;
       var language = safeGetLang();
       var template = window.JELI_I18N[language]['help.resultCount'];
-      status.textContent = searching ? template.replace('{count}', new Intl.NumberFormat(language).format(matches)) : '';
+      status.textContent = template.replace('{count}', new Intl.NumberFormat(language).format(matches.length));
     }
 
-    function revealGuide(target) {
-      if (!target || !target.matches('[data-help-guide], [data-help-entry]')) return false;
-      var guide = target.closest('[data-help-guide]');
-      if (!directory.contains(guide)) return false;
-      if (previouslyOpen !== null) {
-        input.value = '';
-        filterHelp();
+    function showTopic(guide) {
+      activeGuide = guide;
+      guides.forEach(function (item) { item.hidden = item !== guide; });
+      input.value = '';
+      filterHelp();
+    }
+
+    function reveal(element, focusTarget) {
+      focusTarget.focus({ preventScroll: true });
+      var box = focusTarget.getBoundingClientRect();
+      var margin = parseFloat(window.getComputedStyle(element).scrollMarginTop);
+      if (box.top < margin || box.bottom > window.innerHeight) element.scrollIntoView({ block: 'start' });
+    }
+
+    function showTarget(target) {
+      var guide = target && target.closest('[data-help-guide]');
+      if (!guide || !directory.contains(guide)) return;
+
+      toc.setAttribute('aria-expanded', 'false');
+      showTopic(guide);
+      if (target.matches('[data-help-entry]')) {
+        target.open = true;
+        reveal(target, target.querySelector('summary'));
+      } else {
+        reveal(guide, guide.querySelector('h2'));
       }
-      guide.open = true;
-      target.open = true;
-      return true;
     }
 
-    function revealHash() {
-      var target = document.getElementById(window.location.hash.slice(1));
-      if (revealGuide(target)) target.scrollIntoView({ block: 'start' });
+    function restoreLocation() {
+      if (!window.location.hash) showTopic(guides[0]);
+      else showTarget(document.getElementById(window.location.hash.slice(1)));
     }
 
+    results.classList.add('is-enhanced');
     form.hidden = false;
     input.addEventListener('input', filterHelp);
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       filterHelp();
-      results.focus({ preventScroll: true });
-      results.scrollIntoView({ block: 'start' });
+      reveal(reading, reading);
     });
-    results.querySelectorAll('[data-help-clear]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        input.value = '';
-        filterHelp();
-        input.focus();
-      });
+    clear.addEventListener('click', function () {
+      input.value = '';
+      filterHelp();
+      input.focus();
     });
-    topics.addEventListener('click', function (event) {
-      var link = event.target.closest('a[href^="#"]');
-      if (link) revealGuide(document.getElementById(link.hash.slice(1)));
+    toc.addEventListener('click', function () {
+      toc.setAttribute('aria-expanded', String(toc.getAttribute('aria-expanded') === 'false'));
     });
-    window.addEventListener('hashchange', revealHash);
+    results.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#panduan-"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      var target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+
+      event.preventDefault();
+      if (link.hash !== window.location.hash) window.history.pushState(null, '', link.hash);
+      showTarget(target);
+    });
+
+    window.addEventListener('hashchange', restoreLocation);
     onLangHooks.push(filterHelp);
-    filterHelp();
-    revealHash();
+    showTopic(activeGuide);
+    if (window.location.hash) restoreLocation();
   }
 
   /* Homepage: Latest 3 Ecosystem News Cards */
