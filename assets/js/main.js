@@ -1235,127 +1235,232 @@
     if (!form || !window.JELI_I18N) return;
 
     var input = form.querySelector('input');
+    var hero = document.getElementById('bantuan');
+    var home = document.querySelector('[data-help-home]');
     var results = document.getElementById('help-results');
     var reading = results.querySelector('[data-help-reading]');
     var directory = reading.querySelector('[data-help-directory]');
+    var browse = reading.querySelector('[data-help-browse-view]');
+    var article = reading.querySelector('[data-help-article]');
+    var crumbs = reading.querySelector('[data-help-crumbs]');
     var searchResults = reading.querySelector('[data-help-search-results]');
     var status = searchResults.querySelector('[data-help-status]');
     var empty = searchResults.querySelector('[data-help-empty]');
     var matchList = searchResults.querySelector('[data-help-matches]');
-    var clear = searchResults.querySelector('[data-help-clear]');
     var toc = results.querySelector('[data-help-toc-toggle]');
     var topicLinks = Array.from(results.querySelectorAll('[data-help-topics] a'));
-    var guides = Array.from(directory.querySelectorAll('[data-help-guide]'));
-    var activeGuide = guides[0];
+    var guideLinks = new Map(topicLinks.map(function (link) { return [link.hash.slice(1), link]; }));
+    var entries = Array.from(directory.querySelectorAll('[data-help-entry]'));
+    var target = null;
 
     function normalize(text) {
-      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ').replace(/\bpassword\b/g, 'sandi')
+        .replace(/\b(log ?in|sign in|masuk)\b/g, 'login').trim();
     }
 
-    function filterHelp() {
-      var terms = normalize(input.value).split(' ').filter(Boolean);
-      var searching = terms.length > 0;
-      directory.hidden = searching;
-      searchResults.hidden = !searching;
-      topicLinks.forEach(function (link) {
-        if (!searching && link.hash === '#' + activeGuide.id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-      if (!searching) return;
+    function makeLink(id, label) {
+      var link = document.createElement('a');
+      link.href = '#' + id;
+      link.textContent = label;
+      return link;
+    }
 
+    function entryTitle(entry) {
+      return entry.querySelector('summary [data-i18n]').textContent;
+    }
+
+    function makeEntryRow(entry, topic) {
+      var row = document.createElement('li');
+      var link = document.createElement('a');
+      var title = document.createElement('span');
+      var date = entry.querySelector('time');
+      link.href = '#' + entry.id;
+      title.textContent = entryTitle(entry);
+      if (topic || date) {
+        var label = document.createElement('span');
+        label.className = 'help-match-topic';
+        label.textContent = [topic, date && date.textContent].filter(Boolean).join(' · ');
+        link.append(label);
+      }
+      link.append(title);
+      row.append(link);
+      return row;
+    }
+
+    function makeGuideList(guide, limit) {
+      var list = document.createElement('ul');
+      list.className = 'help-match-list';
+      var guideEntries = Array.from(guide.querySelectorAll('[data-help-entry]'));
+      guideEntries.slice(0, limit).forEach(function (entry) { list.append(makeEntryRow(entry)); });
+      return list;
+    }
+
+    function renderBrowse(group, guide) {
+      var heading = browse.querySelector('h2');
+      var items = browse.querySelector('[data-help-browse-items]');
+      if (guide) {
+        heading.textContent = guide.querySelector('h2').textContent;
+        items.replaceChildren(makeGuideList(guide));
+        return;
+      }
+
+      heading.textContent = group.querySelector('h3').textContent;
+      items.replaceChildren(...Array.from(group.querySelectorAll('a'), function (link) {
+        var subtopic = document.getElementById(link.hash.slice(1));
+        var section = document.createElement('section');
+        var title = document.createElement('h3');
+        title.append(makeLink(subtopic.id, link.textContent));
+        section.append(title, makeGuideList(subtopic, 2));
+        return section;
+      }));
+    }
+
+    function renderArticle(entry) {
+      article.querySelector('h2').textContent = entryTitle(entry);
+      var body = article.querySelector('[data-help-article-body]');
+      var date = entry.querySelector('time');
+      body.replaceChildren();
+      if (date) body.append(date.cloneNode(true));
+      body.append(entry.querySelector('.help-guide-answer').cloneNode(true));
+    }
+
+    function renderCrumbs(group, guide, entry) {
+      var list = document.createElement('ol');
+      var homeItem = document.createElement('li');
+      homeItem.append(makeLink('bantuan', window.JELI_I18N[safeGetLang()]['new.help']));
+      list.append(homeItem);
+
+      var groupItem = document.createElement('li');
+      var label = group.querySelector('h3').textContent;
+      if (guide) groupItem.append(makeLink(group.id, label));
+      else {
+        groupItem.textContent = label;
+        groupItem.setAttribute('aria-current', 'location');
+      }
+      list.append(groupItem);
+
+      if (guide) {
+        var topic = document.createElement('li');
+        var title = guide.querySelector('h2').textContent;
+        if (entry) topic.append(makeLink(guide.id, title));
+        else {
+          topic.textContent = title;
+          topic.setAttribute('aria-current', 'location');
+        }
+        list.append(topic);
+      }
+      crumbs.replaceChildren(list);
+    }
+
+    function filterHelp(terms) {
       var matches = [];
-      guides.forEach(function (guide) {
-        var topic = guide.querySelector('h2').textContent;
-        guide.querySelectorAll('[data-help-entry]').forEach(function (entry) {
-          var title = entry.querySelector('summary').textContent.replace(/\s+/g, ' ').trim();
-          var text = normalize(topic + ' ' + entry.textContent);
-          if (!terms.every(function (term) { return text.includes(term); })) return;
+      var otherMatches = [];
+      entries.forEach(function (entry) {
+        var topic = entry.closest('[data-help-guide]').querySelector('h2').textContent;
+        var title = normalize(entryTitle(entry));
+        var text = normalize(topic + ' ' + entry.textContent);
+        if (!terms.every(function (term) { return text.includes(term); })) return;
 
-          var row = document.createElement('li');
-          var link = document.createElement('a');
-          var topicLabel = document.createElement('span');
-          var titleLabel = document.createElement('span');
-          link.href = '#' + entry.id;
-          topicLabel.className = 'help-match-topic';
-          topicLabel.textContent = topic;
-          titleLabel.textContent = title;
-          link.append(topicLabel, titleLabel);
-          row.append(link);
-          matches.push(row);
-        });
+        var row = makeEntryRow(entry, topic);
+        if (terms.every(function (term) { return title.includes(term); })) matches.push(row);
+        else otherMatches.push(row);
       });
 
-      matchList.replaceChildren(...matches);
-      empty.hidden = matches.length > 0;
+      matchList.replaceChildren(...matches, ...otherMatches);
+      var count = matches.length + otherMatches.length;
+      empty.hidden = count > 0;
       var language = safeGetLang();
       var template = window.JELI_I18N[language]['help.resultCount'];
-      status.textContent = template.replace('{count}', new Intl.NumberFormat(language).format(matches.length));
+      status.textContent = template.replace('{count}', new Intl.NumberFormat(language).format(count));
     }
 
-    function showTopic(guide) {
-      activeGuide = guide;
-      guides.forEach(function (item) { item.hidden = item !== guide; });
-      input.value = '';
-      filterHelp();
-    }
-
-    function reveal(element, focusTarget) {
-      focusTarget.focus({ preventScroll: true });
-      var box = focusTarget.getBoundingClientRect();
-      var margin = parseFloat(window.getComputedStyle(element).scrollMarginTop);
-      if (box.top < margin || box.bottom > window.innerHeight) element.scrollIntoView({ block: 'start' });
-    }
-
-    function showTarget(target) {
+    function render() {
+      var terms = normalize(input.value).split(' ').filter(Boolean);
+      var searching = terms.length > 0;
       var guide = target && target.closest('[data-help-guide]');
-      if (!guide || !directory.contains(guide)) return;
+      var entry = target && target.matches('[data-help-entry]') ? target : null;
+      var landing = !searching && !target;
+      hero.classList.toggle('is-compact', Boolean(target));
+      home.hidden = !landing;
+      results.hidden = landing;
+      results.classList.toggle('is-searching', searching);
+      searchResults.hidden = !searching;
+      crumbs.hidden = searching || landing;
+      browse.hidden = searching || landing || Boolean(entry);
+      article.hidden = searching || !entry;
 
+      topicLinks.forEach(function (link) {
+        if (!searching && guide && link.hash === '#' + guide.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+
+      if (searching) {
+        filterHelp(terms);
+        return;
+      }
+      if (landing) return;
+
+      var group = guide ? guideLinks.get(guide.id).closest('[data-help-category]') : target;
+      renderCrumbs(group, guide, entry);
+      if (entry) renderArticle(entry);
+      else renderBrowse(group, guide);
+    }
+
+    function reveal(panel) {
+      var heading = panel.querySelector('h1, h2');
+      heading.focus({ preventScroll: true });
+      var box = heading.getBoundingClientRect();
+      var margin = parseFloat(window.getComputedStyle(panel).scrollMarginTop);
+      if (box.top < margin || box.bottom > window.innerHeight) panel.scrollIntoView({ block: 'start' });
+    }
+
+    function restoreLocation(focus) {
+      var hash = window.location.hash.slice(1);
+      var item = document.getElementById(hash);
+      if (hash && hash !== 'bantuan' && (!item || !item.matches('[data-help-category], [data-help-guide], [data-help-entry]'))) return;
+
+      target = hash === 'bantuan' ? null : item;
+      input.value = '';
       toc.setAttribute('aria-expanded', 'false');
-      showTopic(guide);
-      if (target.matches('[data-help-entry]')) {
-        target.open = true;
-        reveal(target, target.querySelector('summary'));
-      } else {
-        reveal(guide, guide.querySelector('h2'));
+      render();
+      if (focus) {
+        var panel = article.hidden ? browse : article;
+        reveal(target ? panel : hero);
       }
     }
 
-    function restoreLocation() {
-      if (!window.location.hash) showTopic(guides[0]);
-      else showTarget(document.getElementById(window.location.hash.slice(1)));
-    }
-
+    directory.hidden = true;
     results.classList.add('is-enhanced');
     form.hidden = false;
-    input.addEventListener('input', filterHelp);
+    input.addEventListener('input', render);
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      filterHelp();
-      reveal(reading, reading);
+      render();
+      if (!searchResults.hidden) reveal(searchResults);
     });
-    clear.addEventListener('click', function () {
+    searchResults.querySelector('[data-help-clear]').addEventListener('click', function () {
       input.value = '';
-      filterHelp();
+      render();
       input.focus();
     });
     toc.addEventListener('click', function () {
       toc.setAttribute('aria-expanded', String(toc.getAttribute('aria-expanded') === 'false'));
     });
-    results.addEventListener('click', function (event) {
-      var link = event.target.closest('a[href^="#panduan-"]');
+
+    document.querySelector('main').addEventListener('click', function (event) {
+      var link = event.target.closest('a[href="#bantuan"], a[href^="#topik-"], a[href^="#panduan-"]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      var target = document.getElementById(link.hash.slice(1));
-      if (!target) return;
 
       event.preventDefault();
       if (link.hash !== window.location.hash) window.history.pushState(null, '', link.hash);
-      showTarget(target);
+      restoreLocation(true);
     });
 
-    window.addEventListener('hashchange', restoreLocation);
-    onLangHooks.push(filterHelp);
-    showTopic(activeGuide);
-    if (window.location.hash) restoreLocation();
+    window.addEventListener('hashchange', function () { restoreLocation(true); });
+    onLangHooks.push(render);
+    render();
+    if (window.location.hash) restoreLocation(true);
   }
 
   /* Homepage: Latest 3 Ecosystem News Cards */
