@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 - Pantau Perkembangan (Jelajah Ilmu)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <svg id="scene" viewBox="15 -18 470 470" width="500" height="500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="report-card-clip">
+        <rect x="72" y="140" width="356" height="292" rx="28" />
+      </clipPath>
+    </defs>
+
+    <!-- Minimalist Report Card Frame -->
+    <g id="report-card">
+      <rect
+        x="72"
+        y="140"
+        width="356"
+        height="292"
+        rx="28"
+        fill="#fefefe"
+        stroke="#cfe7d7"
+        stroke-width="3.5"
+      />
+      <!-- Jelajah Ilmu signature top accent bar -->
+      <g clip-path="url(#report-card-clip)">
+        <rect x="72" y="140" width="356" height="9" fill="#1e8a41" />
+      </g>
+
+      <!-- 3 Subtle Horizontal Chart Guide Lines -->
+      <line x1="108" y1="224" x2="392" y2="224" stroke="#eef6f0" stroke-width="3" stroke-linecap="round" />
+      <line x1="108" y1="278" x2="392" y2="278" stroke="#eef6f0" stroke-width="3" stroke-linecap="round" />
+      <line x1="108" y1="332" x2="392" y2="332" stroke="#eef6f0" stroke-width="3" stroke-linecap="round" />
+      <!-- Baseline -->
+      <line x1="104" y1="386" x2="396" y2="386" stroke="#cfe7d7" stroke-width="4" stroke-linecap="round" />
+
+      <!-- 4 Ascending Bars anchored at y=386 -->
+      <g id="bar-1">
+        <rect x="122" y="320" width="46" height="66" rx="12" fill="#ace6db" />
+      </g>
+      <g id="bar-2">
+        <rect x="192" y="280" width="46" height="106" rx="12" fill="#24a74f" />
+      </g>
+      <g id="bar-3">
+        <rect x="262" y="238" width="46" height="148" rx="12" fill="#1e8a41" />
+      </g>
+      <g id="bar-4">
+        <rect x="332" y="196" width="46" height="190" rx="12" fill="#0c793f" />
+      </g>
+
+      <!-- Upward-Sweeping Coral-Orange Trend Line -->
+      <path
+        id="trend-line"
+        d="M 122 308 Q 228 290 364 178"
+        fill="none"
+        stroke="#f58c5c"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+      <!-- Crisp Peak Pulse Ring -->
+      <circle id="peak-ring" cx="372" cy="172" r="18" fill="none" stroke="#ffc107" stroke-width="4" opacity="0" />
+      <!-- Trend Arrowhead riding along curve tip -->
+      <g id="trend-arrow" opacity="0">
+        <path
+          d="M -14 -11 L 6 0 L -14 11"
+          fill="none"
+          stroke="#f58c5c"
+          stroke-width="9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+
+    <!-- Upward-Moving Accent Particles near peak -->
+    <g id="up-particle-1" opacity="0">
+      <path d="M -8 5 L 0 -5 L 8 5" fill="none" stroke="#24a74f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <circle id="up-particle-2" cx="404" cy="156" r="6" fill="#ffc107" opacity="0" />
+    <circle id="up-particle-3" cx="352" cy="134" r="5" fill="#f58c5c" opacity="0" />
+
+    <!-- Hero Floating Pop-up Bubble overlapping upper-left edge of card -->
+    <g id="popup-bubble" opacity="0">
+      <!-- Crisp paper border ring separates popup cleanly without blurry shadow -->
+      <rect x="-94" y="-48" width="188" height="96" rx="24" fill="#0c793f" stroke="#fefefe" stroke-width="5" />
+      <!-- Upward arrow badge inside popup -->
+      <circle cx="-48" cy="0" r="24" fill="#24a74f" />
+      <path
+        d="M -48 11 L -48 -10 M -57 -1 L -48 -11 L -39 -1"
+        fill="none"
+        stroke="#ffc107"
+        stroke-width="5.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Clean minimalist progress indicator bars -->
+      <rect x="-12" y="-15" width="76" height="12" rx="6" fill="#fefefe" />
+      <rect x="-12" y="6" width="52" height="10" rx="5" fill="#ace6db" />
+    </g>
+  </svg>
+
+  <script>
+    const DURATION = 5.0;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const mapRange = (t, a, b) => clamp01((t - a) / (b - a));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    const easeInCubic = (x) => x * x * x;
+    const easeOutBack = (x, s = 2.0) => {
+      const c3 = s + 1;
+      const u = x - 1;
+      return 1 + c3 * u * u * u + s * u * u;
+    };
+
+    const bars = [
+      { el: document.getElementById('bar-1'), cx: 145, startT: 0.28, endT: 0.85, outT: 4.18 },
+      { el: document.getElementById('bar-2'), cx: 215, startT: 0.41, endT: 1.00, outT: 4.10 },
+      { el: document.getElementById('bar-3'), cx: 285, startT: 0.54, endT: 1.15, outT: 4.02 },
+      { el: document.getElementById('bar-4'), cx: 355, startT: 0.67, endT: 1.32, outT: 3.94 },
+    ];
+
+    const trendLine = document.getElementById('trend-line');
+    const trendLen = trendLine.getTotalLength();
+    trendLine.setAttribute('stroke-dasharray', trendLen.toFixed(2));
+    const trendArrow = document.getElementById('trend-arrow');
+    const peakRing = document.getElementById('peak-ring');
+    const popup = document.getElementById('popup-bubble');
+    const up1 = document.getElementById('up-particle-1');
+    const up2 = document.getElementById('up-particle-2');
+    const up3 = document.getElementById('up-particle-3');
+
+    window.__renderAt = function renderAt(rawT) {
+      const t = ((rawT % DURATION) + DURATION) % DURATION;
+
+      // 1. Bars grow upward from baseline y=386
+      for (const b of bars) {
+        let sy = 0.14;
+        if (t >= b.startT && t < b.outT + 0.54) {
+          if (t < b.endT) {
+            const p = easeOutCubic(mapRange(t, b.startT, b.endT));
+            sy = lerp(0.14, 1.0, p);
+          } else if (t < b.outT) {
+            sy = 1.0;
+          } else {
+            const p = easeInCubic(mapRange(t, b.outT, b.outT + 0.54));
+            sy = lerp(1.0, 0.14, p);
+          }
+        }
+        b.el.setAttribute(
+          'transform',
+          `translate(${b.cx}, 386) scale(1, ${sy.toFixed(4)}) translate(${-b.cx}, -386)`
+        );
+      }
+
+      // 2. Upward-sweeping trend line + arrowhead
+      let drawP = 0;
+      if (t >= 0.70 && t < 4.55) {
+        if (t < 1.75) {
+          drawP = easeOutCubic(mapRange(t, 0.70, 1.75));
+        } else if (t <= 3.92) {
+          drawP = 1;
+        } else {
+          drawP = 1 - easeInCubic(mapRange(t, 3.92, 4.55));
+        }
+      }
+
+      if (drawP <= 0.01) {
+        trendLine.setAttribute('opacity', '0');
+        trendLine.setAttribute('stroke-dashoffset', trendLen.toFixed(2));
+        trendArrow.setAttribute('opacity', '0');
+      } else {
+        trendLine.setAttribute('opacity', '1');
+        trendLine.setAttribute('stroke-dashoffset', (trendLen * (1 - drawP)).toFixed(2));
+
+        const pt = trendLine.getPointAtLength(trendLen * drawP);
+        const ptPrev = trendLine.getPointAtLength(Math.max(0, trendLen * drawP - 4));
+        const angle = (Math.atan2(pt.y - ptPrev.y, pt.x - ptPrev.x) * 180) / Math.PI;
+        const arrowFade = clamp01(drawP / 0.12);
+        trendArrow.setAttribute('opacity', arrowFade.toFixed(4));
+        trendArrow.setAttribute(
+          'transform',
+          `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}) rotate(${angle.toFixed(2)})`
+        );
+      }
+
+      // 3. Peak ring pulse (2.15..2.95)
+      const pr = mapRange(t, 2.15, 2.95);
+      if (pr > 0 && pr < 1) {
+        const rs = lerp(0.5, 1.55, easeOutCubic(pr));
+        const ro = (1 - easeOutCubic(pr)) * 0.9;
+        peakRing.setAttribute('opacity', ro.toFixed(4));
+        peakRing.setAttribute('transform', `translate(372, 172) scale(${rs.toFixed(3)}) translate(-372, -172)`);
+      } else {
+        peakRing.setAttribute('opacity', '0');
+      }
+
+      // 4. Floating Pop-up Bubble (springs up 1.35..2.05, floats gently 2.05..3.85, retracts 3.85..4.60)
+      let popScale = 0;
+      let popOpacity = 0;
+      let popDy = 0;
+      if (t >= 1.35 && t < 4.60) {
+        if (t < 2.05) {
+          const p = mapRange(t, 1.35, 2.05);
+          popScale = lerp(0.35, 1.0, easeOutBack(p, 2.0));
+          popOpacity = easeOutCubic(mapRange(t, 1.35, 1.60));
+          popDy = lerp(34, 0, easeOutCubic(p));
+        } else if (t <= 3.85) {
+          const holdP = mapRange(t, 2.05, 3.85);
+          popScale = 1;
+          popOpacity = 1;
+          popDy = -5 * Math.sin(holdP * Math.PI * 2);
+        } else {
+          const p = mapRange(t, 3.85, 4.60);
+          popScale = lerp(1.0, 0.35, easeInCubic(p));
+          popOpacity = 1 - easeInCubic(p);
+          popDy = lerp(0, 22, easeInCubic(p));
+        }
+      }
+      popup.setAttribute('opacity', popOpacity.toFixed(4));
+      popup.setAttribute(
+        'transform',
+        `translate(186, ${(106 + popDy).toFixed(2)}) scale(${Math.max(0.01, popScale).toFixed(4)})`
+      );
+
+      // 5. Upward-floating accent particles (1.50..2.75)
+      const u1 = mapRange(t, 1.50, 2.65);
+      if (u1 > 0 && u1 < 1) {
+        up1.setAttribute('opacity', Math.sin(u1 * Math.PI).toFixed(4));
+        up1.setAttribute('transform', `translate(390, ${(178 - 44 * easeOutCubic(u1)).toFixed(2)})`);
+      } else {
+        up1.setAttribute('opacity', '0');
+      }
+
+      const u2 = mapRange(t, 1.65, 2.80);
+      if (u2 > 0 && u2 < 1) {
+        up2.setAttribute('opacity', Math.sin(u2 * Math.PI).toFixed(4));
+        up2.setAttribute('transform', `translate(0, ${(-38 * easeOutCubic(u2)).toFixed(2)})`);
+      } else {
+        up2.setAttribute('opacity', '0');
+      }
+
+      const u3 = mapRange(t, 1.80, 2.90);
+      if (u3 > 0 && u3 < 1) {
+        up3.setAttribute('opacity', Math.sin(u3 * Math.PI).toFixed(4));
+        up3.setAttribute('transform', `translate(0, ${(-34 * easeOutCubic(u3)).toFixed(2)})`);
+      } else {
+        up3.setAttribute('opacity', '0');
+      }
+    };
+
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      const scene = document.getElementById('scene');
+      const renderAt = window.__renderAt;
+      const stillFrame = 3.45;
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const supportsObserver = 'IntersectionObserver' in window;
+      let visible = !supportsObserver;
+      let manualMode = false;
+      let frame;
+      let startTime;
+
+      function tick(now) {
+        if (startTime === undefined) startTime = now;
+        renderAt((now - startTime) / 1000);
+        frame = requestAnimationFrame(tick);
+      }
+
+      function syncPlayback() {
+        cancelAnimationFrame(frame);
+        if (manualMode) return;
+        if (motionPreference.matches) {
+          renderAt(stillFrame);
+          return;
+        }
+        if (!visible || document.hidden) return;
+
+        startTime = undefined;
+        frame = requestAnimationFrame(tick);
+      }
+
+      window.__setManualMode = function () {
+        manualMode = true;
+        syncPlayback();
+      };
+
+      renderAt(0);
+      if (supportsObserver) {
+        new IntersectionObserver(function ([entry]) {
+          visible = entry.isIntersecting;
+          syncPlayback();
+        }).observe(scene);
+      }
+      document.addEventListener('visibilitychange', syncPlayback);
+      motionPreference.addEventListener('change', syncPlayback);
+      syncPlayback();
+    })();
+  </script>
+</body>
+</html>

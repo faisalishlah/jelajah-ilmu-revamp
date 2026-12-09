@@ -1574,7 +1574,16 @@ summary { list-style: none; }
   border-radius: var(--radius-media);
   background: var(--color-paper);
 }
-.lms-flow .reference-benefit-grid .study-emblem { --emblem-bg: var(--color-jeli-green-tint); }
+.lms-flow-motion {
+  display: block;
+  width: clamp(5rem, 7vw, 6rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: -.2rem 0 .45rem -.55rem;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
 .lms-flow .reference-benefit-grid h3 { margin-bottom: .35rem; }
 :is(.lms-features, .interaktiva-activities, .tka-lab) { background: var(--color-jeli-green-tint); }
 :is(.lms-features, .interaktiva-activities, .tka-lab) .tab-layout { grid-template-columns: minmax(0, 1fr); gap: clamp(.9rem, 2.5vw, 1.65rem); }

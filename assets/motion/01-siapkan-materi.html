@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 - Siapkan Materi (Jelajah Ilmu)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <svg id="scene" viewBox="52 15 425 425" width="500" height="500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Clip falling files so they slide cleanly behind the folder front wall -->
+      <clipPath id="pocket-slot-clip">
+        <rect x="70" y="30" width="360" height="278" rx="16" />
+      </clipPath>
+    </defs>
+
+    <!-- Whole folder assembly anchored at bottom-center (250, 422) for squash & stretch -->
+    <g id="folder-rig">
+      <!-- Folder Back Plate + Top-Left Tab -->
+      <path
+        d="M 115 248
+           C 115 233 127 221 142 221
+           L 204 221
+           C 214 221 222 226 227 234
+           L 234 244
+           C 237 248 242 250 247 250
+           L 359 250
+           C 373 250 385 262 385 276
+           L 385 396
+           C 385 410 373 422 359 422
+           L 141 422
+           C 127 422 115 410 115 396
+           Z"
+        fill="#0c793f"
+      />
+
+      <!-- Subtle inner paper lip peeking inside pocket -->
+      <rect x="134" y="262" width="232" height="56" rx="14" fill="#f0f8f2" />
+      <rect x="148" y="271" width="204" height="40" rx="10" fill="#fefefe" />
+    </g>
+
+    <!-- Falling file icons layer (behind front pocket wall, clipped at pocket floor) -->
+    <g clip-path="url(#pocket-slot-clip)">
+      <!-- 1. PDF File Icon -->
+      <g id="file-pdf" opacity="0">
+        <!-- Card body with folded corner cutout -->
+        <path
+          d="M -42 -51
+             L 18 -51
+             L 42 -27
+             L 42 37
+             C 42 45 35 51 27 51
+             L -27 51
+             C -35 51 -42 45 -42 37
+             L -42 -37
+             C -42 -45 -35 -51 -27 -51
+             Z"
+          fill="#fefefe"
+          stroke="#cfe7d7"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        <!-- Folded corner flap -->
+        <path d="M 18 -51 L 18 -33 C 18 -29 21 -27 25 -27 L 42 -27 Z" fill="#dcebe1" />
+        <!-- Coral-orange PDF pill -->
+        <rect x="-27" y="-14" width="54" height="24" rx="10" fill="#f58c5c" />
+        <text
+          x="0"
+          y="2.5"
+          text-anchor="middle"
+          font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+          font-size="13.5"
+          font-weight="800"
+          letter-spacing="0.8"
+          fill="#fefefe"
+        >PDF</text>
+        <!-- Minimalist document lines -->
+        <rect x="-24" y="19" width="48" height="6" rx="3" fill="#dcebe1" />
+        <rect x="-24" y="30" width="32" height="6" rx="3" fill="#e8f3ec" />
+      </g>
+
+      <!-- 2. Image File Icon -->
+      <g id="file-img" opacity="0">
+        <path
+          d="M -42 -51
+             L 18 -51
+             L 42 -27
+             L 42 37
+             C 42 45 35 51 27 51
+             L -27 51
+             C -35 51 -42 45 -42 37
+             L -42 -37
+             C -42 -45 -35 -51 -27 -51
+             Z"
+          fill="#fefefe"
+          stroke="#cfe7d7"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        <path d="M 18 -51 L 18 -33 C 18 -29 21 -27 25 -27 L 42 -27 Z" fill="#dcebe1" />
+        <!-- Inner mint picture frame -->
+        <rect x="-28" y="-18" width="56" height="48" rx="10" fill="#f0f8f2" />
+        <!-- Sunlit gold circle -->
+        <circle cx="-13" cy="-5" r="6.5" fill="#ffc107" />
+        <!-- Minimalist twin mountain peaks -->
+        <path d="M -24 26 L -5 3 L 14 26 Z" fill="#24a74f" />
+        <path d="M -2 26 L 13 9 L 25 26 Z" fill="#ace6db" />
+        <!-- Bottom caption stub -->
+        <rect x="-22" y="35" width="44" height="5.5" rx="2.75" fill="#dcebe1" />
+      </g>
+
+      <!-- 3. DOC File Icon -->
+      <g id="file-doc" opacity="0">
+        <path
+          d="M -42 -51
+             L 18 -51
+             L 42 -27
+             L 42 37
+             C 42 45 35 51 27 51
+             L -27 51
+             C -35 51 -42 45 -42 37
+             L -42 -37
+             C -42 -45 -35 -51 -27 -51
+             Z"
+          fill="#fefefe"
+          stroke="#cfe7d7"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        <path d="M 18 -51 L 18 -33 C 18 -29 21 -27 25 -27 L 42 -27 Z" fill="#dcebe1" />
+        <!-- Sky-blue DOC pill -->
+        <rect x="-27" y="-14" width="54" height="24" rx="10" fill="#009ff0" />
+        <text
+          x="0"
+          y="2.5"
+          text-anchor="middle"
+          font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+          font-size="13.5"
+          font-weight="800"
+          letter-spacing="0.7"
+          fill="#fefefe"
+        >DOC</text>
+        <!-- 3 minimalist text bars -->
+        <rect x="-24" y="18" width="48" height="5.5" rx="2.75" fill="#dcebe1" />
+        <rect x="-24" y="27.5" width="40" height="5.5" rx="2.75" fill="#e8f3ec" />
+        <rect x="-24" y="37" width="28" height="5.5" rx="2.75" fill="#e8f3ec" />
+      </g>
+    </g>
+
+    <!-- Front Folder Pocket (moves synchronously with folder-rig) -->
+    <g id="folder-front">
+      <rect x="115" y="280" width="270" height="142" rx="26" fill="#1e8a41" />
+      <!-- Crisp flat top rim highlight -->
+      <path
+        d="M 141 280 L 359 280 C 373 280 385 292 385 306 L 385 309 C 385 297 373 288 359 288 L 141 288 C 127 288 115 297 115 309 L 115 306 C 115 292 127 280 141 280 Z"
+        fill="#24a74f"
+      />
+      <!-- Minimalist folder label emblem on front pocket -->
+      <rect x="195" y="338" width="110" height="10" rx="5" fill="#ace6db" opacity="0.55" />
+      <rect x="218" y="357" width="64" height="8" rx="4" fill="#f0f8f2" opacity="0.45" />
+    </g>
+
+    <!-- Completion Check Badge + Sparkles -->
+    <g id="check-badge" opacity="0">
+      <circle cx="0" cy="0" r="34" fill="#fefefe" />
+      <circle cx="0" cy="0" r="28" fill="#24a74f" />
+      <path
+        d="M -11 0.5 L -3.5 8 L 12 -8"
+        fill="none"
+        stroke="#fefefe"
+        stroke-width="6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+
+    <!-- 3 Crisp Geometric Sparkles (centered at 0,0 for clean scale pivot) -->
+    <circle id="spark-1" cx="0" cy="0" r="6" fill="#ffc107" opacity="0" />
+    <circle id="spark-2" cx="0" cy="0" r="5" fill="#ace6db" opacity="0" />
+    <circle id="spark-3" cx="0" cy="0" r="5" fill="#f58c5c" opacity="0" />
+  </svg>
+
+  <script>
+    const DURATION = 5.0;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const mapRange = (t, a, b) => clamp01((t - a) / (b - a));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    const easeInCubic = (x) => x * x * x;
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOutBack = (x, s = 1.7) => {
+      const c3 = s + 1;
+      const u = x - 1;
+      return 1 + c3 * u * u * u + s * u * u;
+    };
+
+    const folderRig = document.getElementById('folder-rig');
+    const folderFront = document.getElementById('folder-front');
+    const filePdf = document.getElementById('file-pdf');
+    const fileImg = document.getElementById('file-img');
+    const fileDoc = document.getElementById('file-doc');
+    const checkBadge = document.getElementById('check-badge');
+    const spark1 = document.getElementById('spark-1');
+    const spark2 = document.getElementById('spark-2');
+    const spark3 = document.getElementById('spark-3');
+
+    function animateFile(el, t, startT, startX, startRot) {
+      const endT = startT + 0.95;
+      if (t < startT || t >= endT) {
+        el.setAttribute('opacity', '0');
+        el.setAttribute('transform', 'translate(250, -120) scale(0.4)');
+        return;
+      }
+
+      // Pop in at top over first 0.28s
+      const popP = mapRange(t, startT, startT + 0.28);
+      const scale = lerp(0.45, 1.0, easeOutBack(popP, 1.9));
+      const appearAlpha = easeOutCubic(mapRange(t, startT, startT + 0.16));
+
+      // Drop into folder from startT + 0.20 to endT
+      const dropP = easeInOutCubic(mapRange(t, startT + 0.20, endT));
+      const x = lerp(startX, 250, dropP);
+      const y = lerp(88, 308, dropP);
+      const rot = lerp(startRot, 0, dropP);
+      // Clean fade inside pocket right before clip floor
+      const fadeOut = 1 - easeInCubic(mapRange(t, endT - 0.16, endT));
+      const alpha = appearAlpha * fadeOut;
+
+      el.setAttribute('opacity', alpha.toFixed(4));
+      el.setAttribute(
+        'transform',
+        `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${scale.toFixed(4)})`
+      );
+    }
+
+    function pocketPulse(t, hitT) {
+      const p = mapRange(t, hitT, hitT + 0.30);
+      if (p <= 0 || p >= 1) return { sx: 1, sy: 1 };
+      // Smooth squash then subtle rebound returning identically to 1
+      const wave = Math.sin(p * Math.PI);
+      const rebound = Math.sin(p * Math.PI * 2) * (1 - p);
+      return {
+        sx: 1 + 0.065 * wave - 0.025 * rebound,
+        sy: 1 - 0.08 * wave + 0.03 * rebound,
+      };
+    }
+
+    window.__renderAt = function renderAt(rawT) {
+      const t = ((rawT % DURATION) + DURATION) % DURATION;
+
+      // Animate 3 falling file cards sequentially
+      animateFile(filePdf, t, 0.20, 204, -7);
+      animateFile(fileImg, t, 1.10, 250, 0);
+      animateFile(fileDoc, t, 2.00, 296, 7);
+
+      // Folder squash-and-stretch on each file landing + gentle celebration lift
+      const b1 = pocketPulse(t, 0.94);
+      const b2 = pocketPulse(t, 1.84);
+      const b3 = pocketPulse(t, 2.74);
+
+      const liftIn = easeOutCubic(mapRange(t, 3.00, 3.30));
+      const liftOut = easeInOutCubic(mapRange(t, 3.30, 3.70));
+      const liftY = -8 * (liftIn - liftOut);
+
+      const sx = b1.sx * b2.sx * b3.sx;
+      const sy = b1.sy * b2.sy * b3.sy;
+
+      // Anchor squash/stretch at folder bottom-center (250, 422)
+      const folderTransform = `translate(250, ${(422 + liftY).toFixed(2)}) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) translate(-250, -422)`;
+      folderRig.setAttribute('transform', folderTransform);
+      folderFront.setAttribute('transform', folderTransform);
+
+      // Check badge: springs in 3.05..3.45, holds, scales out 4.15..4.75
+      let badgeScale = 0;
+      let badgeOpacity = 0;
+      if (t >= 3.05 && t < 4.75) {
+        if (t < 3.45) {
+          const p = mapRange(t, 3.05, 3.45);
+          badgeScale = easeOutBack(p, 2.0);
+          badgeOpacity = easeOutCubic(mapRange(t, 3.05, 3.22));
+        } else if (t <= 4.15) {
+          badgeScale = 1;
+          badgeOpacity = 1;
+        } else {
+          const p = mapRange(t, 4.15, 4.75);
+          badgeScale = 1 - easeInCubic(p);
+          badgeOpacity = 1 - easeInCubic(p);
+        }
+      }
+      checkBadge.setAttribute('opacity', badgeOpacity.toFixed(4));
+      checkBadge.setAttribute(
+        'transform',
+        `translate(366, 266) scale(${Math.max(0.001, badgeScale).toFixed(4)})`
+      );
+
+      // Sparkles burst gently around badge between 3.15s and 3.85s
+      const sp = mapRange(t, 3.15, 3.85);
+      const spOut = easeOutCubic(sp);
+      const spAlpha = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) : 0;
+
+      spark1.setAttribute('opacity', spAlpha.toFixed(4));
+      spark1.setAttribute('transform', `translate(${(330 - 18 * spOut).toFixed(2)}, ${(224 - 20 * spOut).toFixed(2)}) scale(${(1 - 0.35 * sp).toFixed(3)})`);
+
+      spark2.setAttribute('opacity', spAlpha.toFixed(4));
+      spark2.setAttribute('transform', `translate(${(406 + 18 * spOut).toFixed(2)}, ${(236 - 16 * spOut).toFixed(2)}) scale(${(1 - 0.35 * sp).toFixed(3)})`);
+
+      spark3.setAttribute('opacity', spAlpha.toFixed(4));
+      spark3.setAttribute('transform', `translate(${(398 + 18 * spOut).toFixed(2)}, ${(304 + 14 * spOut).toFixed(2)}) scale(${(1 - 0.35 * sp).toFixed(3)})`);
+    };
+
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      const scene = document.getElementById('scene');
+      const renderAt = window.__renderAt;
+      const stillFrame = 3.65;
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const supportsObserver = 'IntersectionObserver' in window;
+      let visible = !supportsObserver;
+      let manualMode = false;
+      let frame;
+      let startTime;
+
+      function tick(now) {
+        if (startTime === undefined) startTime = now;
+        renderAt((now - startTime) / 1000);
+        frame = requestAnimationFrame(tick);
+      }
+
+      function syncPlayback() {
+        cancelAnimationFrame(frame);
+        if (manualMode) return;
+        if (motionPreference.matches) {
+          renderAt(stillFrame);
+          return;
+        }
+        if (!visible || document.hidden) return;
+
+        startTime = undefined;
+        frame = requestAnimationFrame(tick);
+      }
+
+      window.__setManualMode = function () {
+        manualMode = true;
+        syncPlayback();
+      };
+
+      renderAt(0);
+      if (supportsObserver) {
+        new IntersectionObserver(function ([entry]) {
+          visible = entry.isIntersecting;
+          syncPlayback();
+        }).observe(scene);
+      }
+      document.addEventListener('visibilitychange', syncPlayback);
+      motionPreference.addEventListener('change', syncPlayback);
+      syncPlayback();
+    })();
+  </script>
+</body>
+</html>
