@@ -804,48 +804,6 @@
     }
   }
 
-  /* TKA Racing: Interactive CBT Sample & Explanation Shortcut */
-  function initTkaInteractive() {
-    var root = document.getElementById('simulasi-tka');
-    if (!root) return;
-
-    var optBtns = root.querySelectorAll('[data-tka-opt]');
-    var feedbackEl = document.getElementById('tka-cbt-feedback');
-    var selectedOpt = null;
-
-    function renderFeedback() {
-      var dict = (window.JELI_I18N && window.JELI_I18N[safeGetLang()]) || {};
-      var key = 'ux.tka.hint';
-      if (selectedOpt) key = selectedOpt === 'B' ? 'ux.tka.correct' : 'ux.tka.incorrect';
-      feedbackEl.textContent = dict[key] || feedbackEl.textContent;
-    }
-
-    optBtns.forEach(function (button) {
-      button.disabled = false;
-      button.addEventListener('click', function () {
-        selectedOpt = button.dataset.tkaOpt;
-        optBtns.forEach(function (option) {
-          var selected = option === button;
-          option.setAttribute('aria-pressed', String(selected));
-          option.classList.toggle('is-correct', selected && selectedOpt === 'B');
-          option.classList.toggle('is-wrong', selected && selectedOpt !== 'B');
-        });
-        renderFeedback();
-      });
-    });
-
-    root.querySelectorAll('[data-tka-goto]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var tab = root.querySelector('[data-tab-target="' + button.dataset.tkaGoto + '"]');
-        if (!tab) return;
-        tab.click();
-        tab.focus();
-      });
-    });
-
-    onLangHooks.push(renderFeedback);
-  }
-
   /* TKA Racing & Global Focus Trap */
   function dialogFocus(modal, close) {
     var returnTo;
@@ -1569,7 +1527,6 @@
     initInteraktivaInteractive();
     initJelajahSoalDialogs();
     initJelajahBacaCatalog();
-    initTkaInteractive();
     initDemoModal();
     initHelpPage();
     initHomeNewsStrip();

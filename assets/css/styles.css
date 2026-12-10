@@ -1162,14 +1162,14 @@ summary { list-style: none; }
   background: var(--color-paper);
   font-size: .875rem;
 }
-.mock-bar-track, .tka-bar-track {
+.mock-bar-track {
   width: 100%;
   height: 8px;
   border-radius: 100vw;
   background: var(--color-line);
   overflow: hidden;
 }
-.mock-bar-fill, .tka-bar-fill {
+.mock-bar-fill {
   display: block;
   height: 100%;
   border-radius: inherit;
@@ -1424,46 +1424,6 @@ summary { list-style: none; }
 }
 @media (min-width: 1000px) {
   .baca-catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-/* TKA Racing Interactive CBT & Report Bars */
-.sample-answer-btn {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 44px;
-  padding: .55rem .85rem;
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
-  background: var(--color-sand);
-  text-align: left;
-  font-weight: 600;
-}
-.sample-answer-btn:hover { border-color: var(--color-forest); }
-.sample-answer-btn.is-correct { background: var(--color-mint); border-color: var(--color-forest); color: var(--color-forest); }
-.sample-answer-btn.is-wrong { background: color-mix(in srgb, var(--color-jeli-red) 18%, var(--color-paper)); border-color: var(--color-jeli-red); }
-.tka-feedback {
-  margin-top: .85rem;
-  padding: .75rem .9rem;
-  border-radius: 12px;
-  background: var(--color-sand);
-  font-size: .9375rem;
-}
-.tka-bars {
-  display: grid;
-  gap: .75rem;
-  margin-top: 1rem;
-}
-.tka-bar-item {
-  display: grid;
-  gap: .35rem;
-  font-size: .9375rem;
-}
-.tka-bar-head {
-  display: flex;
-  justify-content: space-between;
-  gap: .5rem;
-  font-weight: 600;
 }
 
 /* Tentang Partners & 9 Capabilities */
@@ -1953,11 +1913,11 @@ summary { list-style: none; }
 }
 
 /* TKA Racing */
-.tka-brand {
-  margin-bottom: .85rem;
-  color: var(--color-forest);
-  font-size: 1.05rem;
-  font-weight: 750;
+.tka-hero-logo {
+  display: block;
+  width: clamp(8.75rem, 16vw, 13rem);
+  height: auto;
+  margin-bottom: clamp(1rem, 2.6vw, 1.8rem);
 }
 .tka-hero .reference-product-grid h1 {
   max-width: 17ch;
@@ -1966,38 +1926,41 @@ summary { list-style: none; }
 }
 .tka-hero-copy .actions { margin-top: 1.6rem; }
 .tka-hero-art {
-  display: grid;
-  place-items: center;
   margin: 0;
-  padding: clamp(1.2rem, 4vw, 3.35rem);
+  border-bottom: clamp(.25rem, .6vw, .5rem) solid var(--color-gold);
   border-radius: var(--radius-panel);
-  background: var(--color-lemon) radial-gradient(circle at 65% 45%, var(--color-gold) 0 41%, transparent 41.25%);
+  background: var(--color-lemon);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--color-forest) 13%, transparent);
+  overflow: hidden;
 }
-.tka-hero-art img { display: block; width: min(100%, 33rem); height: auto; }
+.tka-hero-art img { display: block; width: 100%; height: auto; }
 
 .tka-flow > .wrap { background: var(--color-jeli-green-tint); }
 .tka-flow .section-intro p { max-width: 62ch; }
-.tka-flow .reference-benefit-grid li { background: var(--color-paper); }
-.tka-step-number {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  aspect-ratio: 1;
-  margin-bottom: .75rem;
-  border-radius: 50%;
-  background: var(--color-gold);
-  color: var(--color-ink);
-  font-weight: 750;
+.tka-flow .reference-benefit-grid li {
+  border-top: 3px solid var(--color-gold);
+  background: var(--color-paper);
 }
+.tka-flow .study-emblem { --emblem-bg: var(--color-lemon); }
 
 .tka-lab .section-intro h2 { color: var(--color-forest); }
 .tka-lab .tab-choices { justify-content: flex-start; }
+.tka-lab .tab-choice.active {
+  border-color: var(--color-jeli-yellow);
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
 .tka-lab .tab-sheet h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2.2rem); }
-.tka-quiz-layout { display: grid; gap: clamp(1rem, 4vw, 3rem); }
-.tka-quiz-layout .sample-answers { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
-.tka-lab .tab-sheet:not([role="tabpanel"]) [data-tka-goto] { display: none; }
-.tka-explanation { display: grid; gap: .65rem; max-width: 65ch; margin: 1.1rem 0 0; padding-left: 1.4rem; }
-.tka-lab .tka-bars { max-width: 36rem; }
+.tka-preview-layout { display: grid; align-items: center; gap: clamp(1rem, 4vw, 3rem); }
+.tka-preview-copy .action { margin-top: 1.15rem; }
+.tka-preview-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: clamp(.7rem, 2vw, 1.2rem);
+}
+.tka-guide-link { display: inline-block; margin-top: 1.2rem; color: var(--color-forest); }
 .tka-faq { padding-top: var(--band-padding); }
 .tka-faq .question a { display: inline-block; margin-top: .7rem; color: var(--color-forest); }
 
@@ -2026,7 +1989,10 @@ summary { list-style: none; }
 .tka-access-card p { max-width: 44ch; }
 
 @media (min-width: 720px) {
-  .tka-quiz-layout, .tka-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tka-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 820px) {
+  .tka-preview-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
 }
 
 /* Light navigation */
