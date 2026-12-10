@@ -18,9 +18,9 @@
 <meta content="Interaktiva by Jelajah Ilmu — Solusi Papan Interaktif Digital (PID)" name="twitter:title"/>
 <meta content="Gunakan Interaktiva untuk membuka buku digital, memberi anotasi, dan melibatkan siswa lewat multimedia di Papan Interaktif Digital (PID)." name="twitter:description"/>
 <link href="assets/css/theme.css" rel="stylesheet"/>
-<link href="assets/css/styles.css?v=navigasi-ponsel-1" rel="stylesheet"/>
-<script defer="" src="assets/js/i18n.js?v=solusi-interaktiva-1"></script>
-<script defer="" src="assets/js/main.js?v=navigasi-ponsel-1"></script>
+<link href="assets/css/styles.css?v=interaktiva-beranda-1" rel="stylesheet"/>
+<script defer="" src="assets/js/i18n.js?v=interaktiva-beranda-1"></script>
+<script defer="" src="assets/js/main.js?v=interaktiva-beranda-1"></script>
 <script defer="" src="assets/js/vendor/lenis-1.3.30.min.js"></script>
 <script defer="" src="assets/js/smooth-scroll.js"></script>
 </head>
@@ -81,8 +81,17 @@
         <a class="action outline" data-i18n="ux.play" href="https://play.google.com/store/apps/details?id=com.mysecondteacher.tv.indonesia&amp;hl=id" target="_blank" rel="noopener noreferrer">Lihat di Google Play</a>
       </div>
     </div>
-    <figure class="interaktiva-hero-photo">
-      <img src="assets/images/interaktiva-siswa.jpg" alt="Dua siswa menggunakan roda putar Interaktiva di papan interaktif" data-i18n-alt="ux.interaktiva.heroPhoto" width="1024" height="768" fetchpriority="high">
+    <figure class="interaktiva-home">
+      <div class="interaktiva-home-screen">
+        <img src="assets/images/interaktiva-home.webp" alt="Beranda Interaktiva yang menampilkan koleksi buku dan multimedia untuk kelas" data-i18n-alt="ux.interaktiva.heroScreen" width="1280" height="720" fetchpriority="high">
+      </div>
+      <figcaption>
+        <ul class="interaktiva-home-features" role="list">
+          <li data-i18n="ux.interaktiva.bookTab">Buku digital</li>
+          <li data-i18n="ux.interaktiva.heroMultimedia">Multimedia interaktif</li>
+          <li data-i18n="ux.interaktiva.heroWhiteboard">Papan tulis digital</li>
+        </ul>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -94,17 +103,17 @@
     </div>
     <ol class="steps-list reference-benefit-grid" role="list">
         <li>
-          <span class="interaktiva-step" aria-hidden="true">1</span>
+          <span class="study-emblem emblem-books" aria-hidden="true"><span></span></span>
           <h3 data-i18n="ux.interaktiva.openTitle">Buka bahan ajar</h3>
           <p data-i18n="ux.interaktiva.openBody">Tampilkan buku digital atau multimedia yang sesuai dengan topik pelajaran.</p>
         </li>
         <li>
-          <span class="interaktiva-step" aria-hidden="true">2</span>
+          <span class="study-emblem emblem-classroom" aria-hidden="true"><span></span></span>
           <h3 data-i18n="ux.interaktiva.markTitle">Tandai bagian penting</h3>
           <p data-i18n="ux.interaktiva.markBody">Sorot teks, tambahkan catatan, atau gambar langsung di halaman buku saat menjelaskan.</p>
         </li>
         <li>
-          <span class="interaktiva-step" aria-hidden="true">3</span>
+          <span class="study-emblem emblem-display" aria-hidden="true"><span></span></span>
           <h3 data-i18n="ux.interaktiva.participateTitle">Ajak siswa ke depan</h3>
           <p data-i18n="ux.interaktiva.participateBody">Ajak siswa menyentuh layar untuk mencoba aktivitas dan membahas hasilnya bersama.</p>
         </li>
@@ -114,9 +123,9 @@
 
 <section class="band interaktiva-activities" id="interaktiva-multimedia">
   <div class="wrap">
-    <div class="section-intro split">
+    <div class="section-intro">
       <h2 data-i18n="ux.interaktiva.activities">Coba aktivitas untuk layar kelas</h2>
-      <p data-i18n="ux.interaktiva.activitiesIntro">Lihat contoh buku digital atau coba tiga aktivitas yang menggambarkan cara siswa berinteraksi di layar.</p>
+      <p data-i18n="ux.interaktiva.activitiesIntro">Tonton panduan buku digital atau coba contoh infografik, simulasi, dan roda putar.</p>
     </div>
     <div class="tab-layout" data-tab-group>
       <div class="tab-choices" role="tablist" aria-label="Jenis aktivitas kelas" data-i18n-aria="ux.interaktiva.activityTypes">
@@ -131,11 +140,14 @@
             <div class="interaktiva-activity-copy">
               <h3 data-i18n="ux.interaktiva.bookTitle">Beri anotasi langsung di buku digital</h3>
               <p data-i18n="ux.interaktiva.bookBody">Sorot bagian yang sedang dibahas, gambar di halaman, atau beri penanda agar mudah ditemukan kembali.</p>
-              <a class="action outline compact" href="https://www.youtube.com/watch?v=Kivl6JWXrRY" target="_blank" rel="noopener noreferrer" data-i18n="ux.interaktiva.bookVideo">Tonton contoh penggunaan</a>
+              <a class="action outline compact" href="https://www.youtube.com/watch?v=Kivl6JWXrRY" target="_blank" rel="noopener noreferrer" data-i18n="ux.interaktiva.bookYoutube">Buka di YouTube</a>
             </div>
-            <figure class="interaktiva-book-preview">
-              <img src="assets/images/interaktiva-play.png" alt="Pratinjau buku digital dan alat anotasi Interaktiva" data-i18n-alt="ux.interaktiva.bookImage" width="1052" height="592" loading="lazy" decoding="async">
-            </figure>
+            <div class="interaktiva-video" data-interaktiva-video="Kivl6JWXrRY">
+              <a class="interaktiva-video-poster" href="https://www.youtube.com/watch?v=Kivl6JWXrRY" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/interaktiva-play.png" alt="" width="1052" height="592" loading="lazy" decoding="async">
+                <span class="interaktiva-video-label"><span data-i18n="ux.interaktiva.bookVideo">Tonton panduan penggunaan</span></span>
+              </a>
+            </div>
           </div>
         </div>
         <div class="tab-sheet" data-tab-panel="m2">
