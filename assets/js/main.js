@@ -782,8 +782,8 @@
     }
   }
 
-  /* Jelajah Baca Page: Shelf Filter & School Portal Branding Customizer */
-  function initJelajahBacaWidgets() {
+  /* Jelajah Baca Page: Shelf Filter */
+  function initJelajahBacaCatalog() {
     var filterWrap = document.getElementById('jbaca-category-filter');
     if (filterWrap) {
       var books = document.querySelectorAll('[data-book-cat]');
@@ -801,59 +801,6 @@
         });
       });
       filterWrap.hidden = false;
-    }
-
-    var brandRoot = document.getElementById('jbaca-branding-preview');
-    if (brandRoot) {
-      var presets = {
-        sman1: {
-          crest: 'S1',
-          name: 'SMA Negeri 1 Merdeka',
-          url: 'sman1merdeka.jelajahbaca.com',
-          bg: 'var(--color-forest)'
-        },
-        sdit: {
-          crest: 'SD',
-          name: 'SDIT Harapan Bangsa',
-          url: 'sditharapan.jelajahbaca.com',
-          bg: 'color-mix(in srgb, var(--color-jeli-cadet-blue) 42%, var(--color-jeli-silver-900))'
-        },
-        smk: {
-          crest: 'TN',
-          name: 'SMK Teknologi Nusantara',
-          url: 'smknusantara.jelajahbaca.com',
-          bg: 'color-mix(in srgb, var(--color-jeli-orange) 23%, var(--color-jeli-black))'
-        }
-      };
-
-      var activeSchool = 'sman1';
-      function renderSchool() {
-        var school = presets[activeSchool];
-        var banner = document.getElementById('portal-banner-el');
-        var crest = document.getElementById('portal-crest-el');
-        var title = document.getElementById('portal-school-name');
-        var url = document.getElementById('portal-school-url');
-
-        if (banner) banner.style.background = school.bg;
-        if (crest) crest.textContent = school.crest;
-        if (title) title.textContent = school.name;
-        if (url) url.textContent = school.url;
-      }
-
-      brandRoot.querySelectorAll('[data-school-preset]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeSchool = btn.getAttribute('data-school-preset');
-          brandRoot.querySelectorAll('[data-school-preset]').forEach(function (b) {
-            var active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-pressed', String(active));
-          });
-          renderSchool();
-        });
-      });
-
-      renderSchool();
-      brandRoot.querySelector('[data-school-options]').hidden = false;
     }
   }
 
@@ -1621,7 +1568,7 @@
     initWhiteboard();
     initInteraktivaInteractive();
     initJelajahSoalDialogs();
-    initJelajahBacaWidgets();
+    initJelajahBacaCatalog();
     initTkaInteractive();
     initDemoModal();
     initHelpPage();
