@@ -1761,7 +1761,14 @@ summary { list-style: none; }
 }
 
 /* Jelajah Soal */
-.jsoal-hero { --tint: var(--color-jeli-pink); }
+.jsoal-hero {
+  --soal-red: #ff5d5d;
+  --soal-blue: #4da3ff;
+  --soal-green: #4dd07a;
+  --soal-yellow: #ffc23d;
+  --tint: var(--soal-red);
+  overflow: clip;
+}
 .jsoal-hero .reference-product-grid h1 {
   max-width: 15ch;
   color: var(--color-forest);
@@ -1802,20 +1809,31 @@ summary { list-style: none; }
 .jsoal-hero-monitor::before { top: 100%; width: 11%; height: clamp(.6rem, 1.25vw, 1rem); }
 .jsoal-hero-monitor::after { top: calc(100% + clamp(.6rem, 1.25vw, 1rem)); width: 28%; height: .2rem; border-radius: .2rem; }
 .jsoal-hero-accents { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.jsoal-hero-accents::before {
+  content: "";
+  position: absolute;
+  inset: -19% -10% -13%;
+  background:
+    radial-gradient(ellipse 49% 44% at 26% 28%, color-mix(in srgb, var(--soal-red) 26%, transparent), transparent),
+    radial-gradient(ellipse 48% 45% at 76% 31%, color-mix(in srgb, var(--soal-blue) 32%, transparent), transparent),
+    radial-gradient(ellipse 47% 43% at 27% 75%, color-mix(in srgb, var(--soal-green) 31%, transparent), transparent),
+    radial-gradient(ellipse 49% 43% at 75% 74%, color-mix(in srgb, var(--soal-yellow) 34%, transparent), transparent);
+  mask-image: radial-gradient(ellipse closest-side, black 70%, transparent);
+}
 .jsoal-hero-accents span { position: absolute; display: block; }
 .jsoal-hero-accents span:nth-child(1) {
   inset: 0 auto auto 12%;
   width: clamp(.95rem, 2.5vw, 2.25rem);
   aspect-ratio: 1;
   border-radius: 31%;
-  background: color-mix(in srgb, var(--tint) 65%, var(--color-paper));
+  background: color-mix(in srgb, var(--soal-red) 78%, var(--color-paper));
   transform: rotate(-19deg);
 }
 .jsoal-hero-accents span:nth-child(2) {
   inset: 13% 0 auto auto;
   width: clamp(1rem, 2.6vw, 2.5rem);
   aspect-ratio: 1;
-  border: clamp(2px, .35vw, 5px) solid color-mix(in srgb, var(--tint) 45%, var(--color-paper));
+  border: clamp(2px, .35vw, 5px) solid var(--soal-blue);
   border-radius: 50%;
 }
 .jsoal-hero-accents span:nth-child(3) {
@@ -1823,7 +1841,7 @@ summary { list-style: none; }
   width: clamp(1.6rem, 4.3vw, 3.9rem);
   height: clamp(.45rem, 1vw, .95rem);
   border-radius: 100vw;
-  background: color-mix(in srgb, var(--tint) 34%, var(--color-paper));
+  background: var(--soal-green);
   transform: rotate(26deg);
 }
 .jsoal-hero-accents span:nth-child(4) {
@@ -1831,7 +1849,7 @@ summary { list-style: none; }
   width: clamp(1rem, 2.8vw, 2.65rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--tint) 53%, var(--color-paper));
+  background: var(--soal-yellow);
 }
 .jsoal-hero-features {
   display: flex;
@@ -1848,8 +1866,9 @@ summary { list-style: none; }
   width: .55rem;
   aspect-ratio: 1;
   border-radius: 35%;
-  background: var(--tint);
+  background: var(--soal-green);
 }
+.jsoal-hero-features span + span::before { background: var(--soal-blue); }
 
 [data-page="jelajah-soal"] main { --quiz-accent: var(--color-jeli-pink); }
 :is(.jsoal-flow, .jsoal-dashboard, #testimoni-jelajah-soal) .section-intro p { max-width: 61ch; }
