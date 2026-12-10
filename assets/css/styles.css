@@ -1807,6 +1807,110 @@ summary { list-style: none; }
   .interaktiva-board-layout, :is(.interaktiva-faq-inner, .tka-faq-inner) { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
 }
 
+/* Jelajah Soal */
+.jsoal-hero {
+  --soal-red: #ff5d5d;
+  --soal-blue: #4da3ff;
+  --soal-green: #4dd07a;
+  --soal-yellow: #ffc23d;
+  --tint: var(--soal-yellow);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--soal-blue) 29%, transparent), transparent 54%),
+    radial-gradient(ellipse at 72% 100%, color-mix(in srgb, var(--soal-green) 22%, transparent), transparent 51%),
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--soal-red) 17%, transparent), transparent 51%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--soal-yellow) 23%, transparent), transparent 55%),
+    var(--color-paper);
+}
+.jsoal-hero .reference-product-grid h1 {
+  max-width: 15ch;
+  color: #17283b;
+  font-weight: 700;
+}
+.jsoal-wordmark {
+  width: clamp(10.25rem, 17vw, 15rem);
+  height: auto;
+  margin-bottom: clamp(1.15rem, 2.5vw, 2rem);
+}
+.jsoal-hero-copy .actions { margin-top: clamp(1.25rem, 3vw, 2rem); }
+.jsoal-hero-copy .action.outline:not(:hover) { background: var(--color-paper); }
+.jsoal-hero-figure {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: clamp(1.55rem, 3vw, 2.75rem);
+  min-width: 0;
+  padding: clamp(.6rem, 2vw, 1.25rem) clamp(.45rem, 1.5vw, 1rem) 0;
+}
+.jsoal-hero-monitor {
+  position: relative;
+  padding: clamp(.25rem, .68vw, .6rem);
+  border: 1px solid #344151;
+  border-radius: clamp(.6rem, 1.6vw, 1.25rem);
+  background: #162132;
+  box-shadow: 0 1.1rem 2.25rem rgb(16 34 53 / .23);
+}
+.jsoal-hero-monitor img { width: 100%; height: auto; border-radius: calc(clamp(.6rem, 1.6vw, 1.25rem) / 2); }
+.jsoal-hero-monitor::before, .jsoal-hero-monitor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #314154;
+  pointer-events: none;
+}
+.jsoal-hero-monitor::before { top: 100%; width: 11%; height: clamp(.6rem, 1.25vw, 1rem); }
+.jsoal-hero-monitor::after { top: calc(100% + clamp(.6rem, 1.25vw, 1rem)); width: 28%; height: .2rem; border-radius: .2rem; }
+.jsoal-hero-accents { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.jsoal-hero-accents span { position: absolute; display: block; }
+.jsoal-hero-accents span:nth-child(1) {
+  inset: 0 auto auto 12%;
+  width: clamp(.95rem, 2.5vw, 2.25rem);
+  aspect-ratio: 1;
+  border-radius: 31%;
+  background: var(--soal-red);
+  transform: rotate(-19deg);
+}
+.jsoal-hero-accents span:nth-child(2) {
+  inset: 13% 0 auto auto;
+  width: clamp(1rem, 2.6vw, 2.5rem);
+  aspect-ratio: 1;
+  border: clamp(2px, .35vw, 5px) solid var(--soal-blue);
+  border-radius: 50%;
+}
+.jsoal-hero-accents span:nth-child(3) {
+  inset: auto auto 18% 0;
+  width: clamp(1.6rem, 4.3vw, 3.9rem);
+  height: clamp(.45rem, 1vw, .95rem);
+  border-radius: 100vw;
+  background: var(--soal-green);
+  transform: rotate(26deg);
+}
+.jsoal-hero-accents span:nth-child(4) {
+  inset: auto 8% 13% auto;
+  width: clamp(1rem, 2.8vw, 2.65rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--soal-yellow);
+}
+.jsoal-hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem 1.1rem;
+  color: #17283b;
+  font-size: clamp(.78rem, .71rem + .3vw, .96rem);
+  font-weight: 700;
+}
+.jsoal-hero-features span { display: inline-flex; align-items: center; gap: .42rem; }
+.jsoal-hero-features span::before {
+  content: "";
+  width: .55rem;
+  aspect-ratio: 1;
+  border-radius: 35%;
+  background: var(--soal-green);
+}
+.jsoal-hero-features span + span::before { background: var(--soal-blue); }
+
 /* TKA Racing */
 .tka-brand {
   margin-bottom: .85rem;
