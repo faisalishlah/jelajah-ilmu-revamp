@@ -886,7 +886,7 @@ summary { list-style: none; }
 .editorial-copy h2 { color: var(--color-forest); text-wrap: balance; }
 .editorial-copy p { max-width: 48ch; margin: 1rem 0; }
 .editorial-frame img { width: 100%; aspect-ratio: 4 / 3; max-height: 355px; object-fit: cover; border-radius: var(--radius-panel); }
-.lms-faq > .wrap, .lms-support-grid {
+.lms-faq > .wrap {
   padding: clamp(1.2rem, 4.8vw, 4.5rem);
   border-radius: var(--radius-panel);
   background: var(--color-jeli-green-tint);
@@ -1626,7 +1626,7 @@ summary { list-style: none; }
 }
 .lms-feature-art img { width: min(100%, 18rem); height: auto; max-height: clamp(8.25rem, 17vw, 13.5rem); object-fit: contain; }
 
-.lms-role-grid, .lms-support-grid { display: grid; gap: clamp(.8rem, 2.6vw, 1.9rem); }
+.lms-role-grid { display: grid; gap: clamp(.8rem, 2.6vw, 1.9rem); }
 .lms-role {
   --role-tint: var(--color-jeli-teal-tint);
   display: grid;
@@ -1663,31 +1663,8 @@ summary { list-style: none; }
 }
 .lms-role h3 { grid-area: title; font-weight: 700; }
 .lms-role p { grid-area: description; }
-.lms-role h3, .lms-academy h2 { color: var(--color-forest); }
-.lms-role p, .lms-academy p { max-width: 52ch; }
-.lms-support { padding-top: 0; }
-.lms-support-grid { align-items: center; }
-.lms-academy h2 { max-width: 23ch; text-wrap: balance; }
-.lms-academy p { margin-top: .85rem; }
-.lms-academy .action { margin-top: 1.1rem; }
-.lms-school-quote {
-  padding: clamp(1.2rem, 3.8vw, 2.5rem);
-  border-radius: var(--radius-panel);
-  background: var(--color-paper);
-}
-.lms-school-quote blockquote { margin: 0; color: var(--color-ink); font-size: clamp(1.15rem, 1rem + .8vw, 1.6rem); line-height: 1.4; }
-.lms-school-quote blockquote::before {
-  content: open-quote;
-  display: block;
-  height: .8em;
-  color: var(--color-sun);
-  font: 700 clamp(3.5rem, 5vw, 5.5rem)/1 Georgia, serif;
-}
-.lms-school-quote blockquote::after { content: no-close-quote; }
-.lms-school-quote figcaption { display: flex; align-items: center; gap: .8rem; margin-top: 1.3rem; }
-.lms-school-quote figcaption img { width: 3.2rem; height: 3.2rem; flex: none; border-radius: .7rem; object-fit: cover; }
-.lms-school-quote figcaption strong, .lms-school-quote figcaption span { display: block; }
-.lms-school-quote figcaption span { color: var(--color-muted); font-size: .875rem; }
+.lms-role h3 { color: var(--color-forest); }
+.lms-role p { max-width: 52ch; }
 
 @media (max-width: 679px) {
   .lms-role {
@@ -1702,10 +1679,9 @@ summary { list-style: none; }
   .lms-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 820px) {
-  .lms-feature-pair, .lms-support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lms-feature-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lms-feature-pair > .lms-feature-art { grid-area: 1 / 1; }
   .lms-feature-pair > .lms-feature-copy { grid-area: 1 / 2; }
-  .lms-support-grid { gap: clamp(1.5rem, 5vw, 5rem); }
 }
 @media (min-width: 1100px) {
   .lms-role-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -2179,7 +2155,7 @@ summary { list-style: none; }
   background: var(--color-paper);
   box-shadow: var(--shadow-preview);
 }
-.reference-lms main .section-intro h2, .lms-academy h2 {
+.reference-lms main .section-intro h2 {
   color: var(--color-forest-hover);
   font-weight: 750;
   text-wrap: balance;
