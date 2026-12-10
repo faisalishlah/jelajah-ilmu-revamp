@@ -1976,34 +1976,34 @@ summary { list-style: none; }
 }
 
 /* Light navigation */
-:is(.reference-home, .reference-lms) .masthead {
+:is(.reference-home, .reference-product) .masthead {
   color: var(--color-forest);
   background: var(--color-jeli-green-tint);
   border-color: color-mix(in srgb, var(--color-forest) 13%, transparent);
 }
-:is(.reference-home, .reference-lms) .masthead :focus-visible { outline-color: var(--color-forest); }
-:is(.reference-home, .reference-lms) .masthead .menu-button { border-color: var(--color-forest); }
-:is(.reference-home, .reference-lms) .masthead-actions > .nav-signin { border-color: color-mix(in srgb, var(--color-forest) 28%, var(--color-paper)); }
-:is(.reference-home, .reference-lms) .navigation { column-gap: clamp(.65rem, 1.2vw, 1.4rem); }
-:is(.reference-home, .reference-lms) .navigation > a:hover,
-:is(.reference-home, .reference-lms) .navigation summary:hover,
-:is(.reference-home, .reference-lms) .product-menu[open] summary { color: var(--color-forest); background: var(--color-paper); }
-:is(.reference-home, .reference-lms) .navigation > a[aria-current="page"],
-.reference-lms .product-menu:has(.product-menu-grid [aria-current="page"]) summary {
+:is(.reference-home, .reference-product) .masthead :focus-visible { outline-color: var(--color-forest); }
+:is(.reference-home, .reference-product) .masthead .menu-button { border-color: var(--color-forest); }
+:is(.reference-home, .reference-product) .masthead-actions > .nav-signin { border-color: color-mix(in srgb, var(--color-forest) 28%, var(--color-paper)); }
+:is(.reference-home, .reference-product) .navigation { column-gap: clamp(.65rem, 1.2vw, 1.4rem); }
+:is(.reference-home, .reference-product) .navigation > a:hover,
+:is(.reference-home, .reference-product) .navigation summary:hover,
+:is(.reference-home, .reference-product) .product-menu[open] summary { color: var(--color-forest); background: var(--color-paper); }
+:is(.reference-home, .reference-product) .navigation > a[aria-current="page"],
+.reference-product .product-menu:has(.product-menu-grid [aria-current="page"]) summary {
   color: var(--color-paper);
   background: var(--color-forest);
   font-weight: 700;
 }
-:is(.reference-home, .reference-lms) .navigation > a[aria-current="page"]:hover,
-.reference-lms .product-menu:has(.product-menu-grid [aria-current="page"]) summary:hover { background: var(--color-forest-hover); }
-:is(.reference-home, .reference-lms) .product-menu[open] summary::after { color: var(--color-forest); }
-.reference-lms .product-menu[open]:has(.product-menu-grid [aria-current="page"]) summary::after { color: var(--color-paper); }
-:is(.reference-home, .reference-lms) .navigation.is-open { color: var(--color-forest); background: var(--color-jeli-green-tint); }
-:is(.reference-home, .reference-lms) .navigation.is-open > .mobile-nav-signin {
+:is(.reference-home, .reference-product) .navigation > a[aria-current="page"]:hover,
+.reference-product .product-menu:has(.product-menu-grid [aria-current="page"]) summary:hover { background: var(--color-forest-hover); }
+:is(.reference-home, .reference-product) .product-menu[open] summary::after { color: var(--color-forest); }
+.reference-product .product-menu[open]:has(.product-menu-grid [aria-current="page"]) summary::after { color: var(--color-paper); }
+:is(.reference-home, .reference-product) .navigation.is-open { color: var(--color-forest); background: var(--color-jeli-green-tint); }
+:is(.reference-home, .reference-product) .navigation.is-open > .mobile-nav-signin {
   color: var(--color-paper);
   background: var(--color-forest);
 }
-:is(.reference-home, .reference-lms) .navigation.is-open > .mobile-nav-signin:hover { background: var(--color-forest-hover); }
+:is(.reference-home, .reference-product) .navigation.is-open > .mobile-nav-signin:hover { background: var(--color-forest-hover); }
 
 /* Help centre */
 .help-hero {
