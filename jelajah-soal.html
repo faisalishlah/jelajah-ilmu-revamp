@@ -18,9 +18,9 @@
 <meta content="Jelajah Soal — Kuis 2–4 Pemain di Satu Layar Kelas" name="twitter:title"/>
 <meta content="Buat kuis untuk 2–4 pemain pada satu layar kelas. Siapkan soal, bagikan kode, dan jalankan kuis di Papan Interaktif Digital." name="twitter:description"/>
 <link href="assets/css/theme.css" rel="stylesheet"/>
-<link href="assets/css/styles.css?v=navbar-produk-1" rel="stylesheet"/>
-<script defer="" src="assets/js/i18n.js?v=hero-jelajah-soal-1"></script>
-<script defer="" src="assets/js/main.js?v=navigasi-ponsel-1"></script>
+<link href="assets/css/styles.css?v=panduan-jelajah-soal-1" rel="stylesheet"/>
+<script defer="" src="assets/js/i18n.js?v=panduan-jelajah-soal-1"></script>
+<script defer="" src="assets/js/main.js?v=panduan-jelajah-soal-1"></script>
 <script defer="" src="assets/js/vendor/lenis-1.3.30.min.js"></script>
 <script defer="" src="assets/js/smooth-scroll.js"></script>
 </head>
@@ -92,32 +92,192 @@
     </figure>
   </div>
 </section>
-<section class="band tone-sand band-compact spacious-paper reference-benefits benefits-quiz" id="cara-kerja-kuis"><div class="wrap"><div class="section-intro"><h2 data-i18n="ux.soal.flow">Dari topik pelajaran ke kuis kelas</h2></div><ol class="steps-list reference-benefit-grid"><li><h3 data-i18n="ux.soal.steps.0.title">Buat soal</h3><p data-i18n="ux.soal.steps.0.body">Mulai dari topik pelajaran. Gunakan bantuan AI atau susun soal sendiri.</p></li><li><h3 data-i18n="ux.soal.steps.1.title">Tinjau kuis</h3><p data-i18n="ux.soal.steps.1.body">Periksa soal dan jawaban sebelum dibagikan.</p></li><li><h3 data-i18n="ux.soal.steps.2.title">Bagikan kode</h3><p data-i18n="ux.soal.steps.2.body">Bagikan kode enam karakter untuk membuka kuis di layar kelas.</p></li><li><h3 data-i18n="ux.soal.steps.3.title">Mainkan di kelas</h3><p data-i18n="ux.soal.steps.3.body">Pilih jumlah pemain. Siswa menjawab soal yang sama secara bersamaan.</p></li></ol><div class="actions"><a class="action outline compact" data-i18n="ux.soal.tryLocal" href="#jsoal-simulator">Lihat simulasi kuis</a></div></div></section><section class="band tone-sand spacious-paper" id="jsoal-dashboard-showcase"><div class="wrap"><div class="section-intro split"><h2 data-i18n="ux.soal.dashboard">Pratinjau cara guru membuat kuis</h2><p data-i18n="jsoal.dashSub">Lihat tampilan asli dashboard guru: mulai dari memilih topik, menghasilkan draf soal AI, meninjau jawaban, hingga mendapatkan kode permanen 6 digit.</p></div><div class="tab-layout"><div class="tab-choices" role="tablist"><button class="tab-choice active" data-jsoal-dash-tab="main" role="tab" type="button"><span data-i18n="jsoal.dashTab1">1. Beranda Dashboard</span></button><button class="tab-choice" data-jsoal-dash-tab="ai-form" role="tab" type="button"><span data-i18n="jsoal.dashTab2">2. Form Kuis AI</span></button><button class="tab-choice" data-jsoal-dash-tab="review-code" role="tab" type="button"><span data-i18n="jsoal.dashTab3">3. Review &amp; Kode Kuis</span></button></div><div class="tab-content"><div class="tab-sheet active" data-jsoal-dash-panel="main"><h3 data-i18n="jsoal.dashTab1">1. Beranda Dashboard</h3><p data-i18n="jsoal.dashWelcomeSub">Susun kuis, lalu mainkan secara berhadapan dengan kelas Anda.</p><div class="cards grid-two"><article class="quiz-sample"><h4>Sistem Pencernaan &amp; Fotosintesis</h4></article><article class="quiz-sample"><h4>KPK, FPB &amp; Pecahan Senilai</h4></article><article class="quiz-sample"><h4>Keragaman Budaya Nusantara</h4></article><article class="quiz-sample"><h4>Peristiwa Proklamasi 1945</h4></article></div><div class="actions"><button class="action primary compact" data-jsoal-goto="ai-form" type="button"><span data-i18n="new.quizNext0">Buat dengan AI</span></button></div></div><div class="tab-sheet" data-jsoal-dash-panel="ai-form"><h3 data-i18n="jsoal.dashTab2">2. Form Kuis AI</h3><p data-i18n="jsoal.formHeader">Jelaskan kuisnya. AI menyusun 8 soal, lalu Anda tinjau dan sunting sebelum siap.</p><div class="quiz-fields"><label class="quiz-field"><span data-i18n="jsoal.formSubject">Mata pelajaran</span><input class="field" readonly="" type="text" value="Ilmu Pengetahuan Alam (IPA)"/></label><label class="quiz-field"><span data-i18n="jsoal.formGrade">Tingkat kelas</span><input class="field" readonly="" type="text" value="Kelas 8 SMP"/></label><label class="quiz-field"><span data-i18n="jsoal.formLang">Bahasa konten</span><input class="field" readonly="" type="text" value="Bahasa Indonesia"/></label><label class="quiz-field"><span data-i18n="jsoal.formTopic">Topik</span><input class="field" readonly="" type="text" value="Fotosintesis, Klorofil, Jaringan Daun"/></label></div><div class="actions"><button class="action primary compact" data-jsoal-goto="review-code" type="button"><span data-i18n="new.quizNext1">Tinjau kuis</span></button></div></div><div class="tab-sheet" data-jsoal-dash-panel="review-code"><h3 data-i18n="jsoal.dashTab3">3. Review &amp; Kode Kuis</h3><p data-i18n="jsoal.codeInstruct">Masukkan kode ini di panel kelas untuk memainkan kuis ini.</p><div aria-label="Contoh kode / Sample code" class="pin-display" id="jsoal-review-pin"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>6</span></div><button aria-pressed="true" class="filter-pill" id="jsoal-code-switch" type="button"><span data-i18n="new.codeToggleActive">Kode kuis aktif</span></button><div class="actions"><button class="action primary compact" data-jsoal-goto="main" type="button"><span data-i18n="new.quizNext2">Kembali ke beranda</span></button></div><div class="actions"><a class="action outline compact" href="#jsoal-simulator"><span data-i18n="new.quizExplore">Lihat kuis kelas</span></a></div></div></div></div></div></section><section class="band tone-paper" id="jsoal-simulator"><div class="wrap"><div class="section-intro split"><h2 data-i18n="ux.soal.simulator">Coba pratinjau kuis kelas</h2><p data-i18n="jsoal.simSub">Pilih salah satu topik pelajaran di bawah untuk melihat tampilan split-screen ClassClash &amp; pilihan 8 gaya permainan di layar PID:</p></div><div class="filter-list" role="group"><button aria-pressed="true" class="filter-pill active" data-jsoal-style="buzzer" type="button"><span>🔔 Adu Bel</span></button><button aria-pressed="false" class="filter-pill" data-jsoal-style="grandprix" type="button"><span>🚩 Grand Prix</span></button><button aria-pressed="false" class="filter-pill" data-jsoal-style="peak" type="button"><span>⛰️ Panjat Puncak</span></button><button aria-pressed="false" class="filter-pill" data-jsoal-style="tower" type="button"><span>🗼 Susun Menara</span></button><button aria-pressed="false" class="filter-pill" data-jsoal-style="garden" type="button"><span>🌱 Kebun Mekar</span></button><button aria-pressed="false" class="filter-pill" data-jsoal-style="gold" type="button"><span>🪙 Demam Emas</span></button><button aria-pressed="false" class="filter-pill" data-jsoal-style="monster" type="button"><span>👾 Beri Makan Monster</span></button><button aria-pressed="false" class="filter-pill" data-jsoal-style="combo" type="button"><span>🔥 Rentetan Kombo</span></button></div><div class="filter-list" role="group"><button aria-pressed="true" class="filter-pill active" data-quiz-topic="math" type="button"><span data-i18n="jsoal.topicMath">Matematika SD · KPK 4 &amp; 6</span></button><button aria-pressed="false" class="filter-pill" data-quiz-topic="science" type="button"><span data-i18n="jsoal.topicScience">IPA SMP · Fotosintesis</span></button><button aria-pressed="false" class="filter-pill" data-quiz-topic="history" type="button"><span data-i18n="jsoal.topicHistory">Sejarah SMA · Proklamasi 1945</span></button></div><div class="class-game"><div class="clash-hud"><span class="clash-hud-badge" id="jsoal-style-badge">🔔 Adu Bel</span><span aria-live="polite" id="jsoal-sim-status" data-i18n="jsoal.simHint">Klik jawaban di jalur pemain untuk mencoba simulasi kuis.</span></div><div class="pin-display" id="jsoal-pin-boxes"></div><div class="cards grid-four" id="jsoal-players-grid"></div></div></div></section><section class="band tone-forest" id="jsoal-teacher-pride"><div class="wrap"><div class="section-intro split"><h2 data-i18n="jsoal.prideTitle">Kuis Karya Anda, Apresiasi Langsung atas Nama Anda</h2><p data-i18n="jsoal.prideSub">Setiap kuis yang Anda susun membawa identitas Anda di depan kelas. Saat pemenang diumumkan di layar PID, pesan apresiasi atas nama Anda tampil menyambut keberhasilan siswa—menghadirkan kedekatan hangat sekaligus menegaskan bahwa kuis seru ini adalah karya Anda sendiri.</p></div><div class="winner-layout"><div><label for="jsoal-teacher-name-input"><span data-i18n="new.teacherName">Nama guru</span></label><input class="field" data-i18n-placeholder="jsoal.prideInputPh" id="jsoal-teacher-name-input" placeholder="Ketik nama Bapak/Ibu Guru..." type="text" value="Ibu Ratna Sari"/><div class="filter-list"><button class="filter-pill active" data-teacher-preset="Ibu Ratna Sari" type="button"><span>Ibu Ratna Sari</span></button><button class="filter-pill" data-teacher-preset="Pak Budi Santoso" type="button"><span>Pak Budi Santoso</span></button><button class="filter-pill" data-teacher-preset="Ibu Siti Aminah" type="button"><span>Ibu Siti Aminah</span></button></div></div><div class="winner-card"><h3 data-i18n="jsoal.winPlayerTop">Pemain 2</h3><p><strong data-teacher-name-slot="">Ibu Ratna Sari</strong> <span data-i18n="new.quizPride">bangga padamu!</span></p></div></div></div></section><section class="band tone-sand spacious-paper"><div class="wrap"><div class="section-intro split"><h2 data-i18n="ux.soal.proof">Lihat Jelajah Soal di kelas</h2></div><div class="cards grid-two"><article class="panel"><a class="video-text-link" href="https://www.youtube.com/watch?v=MVUjbjDfpeU"><span data-i18n="ux.soal.video">Tonton video penggunaan di kelas</span></a><h3 data-i18n="jsoal.proofCard1Title">Aksi Nyata 4 Siswa Berebut Menjawab di PID</h3><p data-i18n="jsoal.proofCard1Desc">Tampilan layar terbagi 4 lajur agar 4 siswa bisa berdiri berdampingan dan menyentuh jawaban di papan PID secara serentak.</p></article><article class="panel"><h3 data-i18n="jsoal.proofCard2Title">Cara menyiapkan kuis kelas</h3><p data-i18n="jsoal.proofCard2Desc">Buka pembuat kuis, tinjau pertanyaan, lalu gunakan kode untuk memainkan kuis di PID.</p><div class="actions"><a class="action outline compact" data-i18n="ux.soal.create" href="https://jelajahsoal.com/app">Buat kuis</a><a class="action text compact" data-i18n="ux.soal.play" href="https://jelajahsoal.com/play">Mainkan kuis</a></div></article></div></div></section><section class="band tone-paper"><div class="wrap"><div class="section-intro split"><h2 data-i18n="jsoal.testiSectionTitle">Liputan Media Guru &amp; Status WhatsApp Spontan dari Sekolah</h2><p data-i18n="jsoal.testiSectionSub">Bukan sekadar klaim—lihat langsung bagaimana guru membagikan pengalaman mengajar interaktif mereka kepada rekan sejawat.</p></div><div class="cards grid-three"><article class="panel"><h3 data-i18n="jsoal.kompTitle">“Era Digital Menuntut Guru Terus Berbenah”</h3><blockquote data-i18n="jsoal.kompQuote">“Penggunaan papan digital interaktif ternyata keren dan menggugah guru untuk terus belajar... Murid juga dibuat kreatif dan menarik dalam belajar.”</blockquote><p data-i18n="jsoal.kompBody">Ditulis langsung oleh Moch. Shidiq (Guru Senior SMPN 6 Klaten) yang mengulas pengalaman kunjungan tim dalam memperkenalkan teknologi pembelajaran interaktif dan papan digital kepada para guru dan siswa di SMPN 6 Klaten.</p><div class="actions"><a class="action outline compact" data-i18n="jsoal.kompBtn" href="https://www.kompasiana.com/mochshidiq/6a87f3d0ed64157bf43d493c/era-digital-menuntut-guru-terus-berbenah" rel="noopener noreferrer" target="_blank">Baca Artikel Asli di Kompasiana</a></div></article><article class="panel wa-proof-card"><img alt="Status WhatsApp Ibu Rena SDN 1 Karanganom" class="wa-proof-thumb" loading="lazy" src="assets/images/testimoni-wa-bu-rena.jpg"/><h3 data-i18n="jsoal.waName">Rena Guru SDN 1 Karanganom</h3><p class="wa-proof-meta" data-i18n="jsoal.waMeta">Status WhatsApp Organik · Foto Kelas PID</p><blockquote data-i18n="jsoal.waCaption">Kalau kayak gni ngerjain soal berapun gak masalah🤣🤣🤭# anak jaman now</blockquote><p data-i18n="jsoal.waTranslation">Dokumentasi spontan guru saat siswa kelasnya antusias berebut menjawab kuis di layar PID.</p><div class="actions"><button class="action outline compact" data-i18n="jsoal.waZoomBtn" data-open-wa-proof="" type="button">Lihat Screenshot Asli ⤢</button></div></article><article class="panel"><img alt="QR Code Komunitas WhatsApp Jelajah Soal" src="assets/images/jelajah-soal-wa-qr.png"/><h3 data-i18n="jsoal.commTitle">Butuh Bantuan atau Inspirasi Kuis?</h3><p data-i18n="jsoal.commDesc">Gabung ke grup WhatsApp Komunitas Jelajah Soal untuk berdiskusi, berbagi kode kuis, dan berkonsultasi langsung bersama tim kami.</p><div class="actions"><a class="action outline compact" data-i18n="jsoal.commBtn" href="https://chat.whatsapp.com/DBvKZJionK5JQRZ3TvF16V" rel="noopener noreferrer" target="_blank">Gabung Komunitas WhatsApp</a></div></article></div></div></section><section class="band tone-sand band-compact spacious-paper"><div class="wrap"><div class="section-intro split"><h2 data-i18n="jsoal.faqTitle">Pertanyaan yang Sering Diajukan</h2></div><div class="questions"><details class="question"><summary><span data-i18n="jsoal.faq1Q">Apakah Jelajah Soal benar-benar gratis?</span></summary><div><p data-i18n="jsoal.faq1A">Ya, Jelajah Soal dapat digunakan secara gratis oleh para guru dan siswa untuk membuat maupun memainkan game kuis interaktif di kelas.</p></div></details><details class="question"><summary><span data-i18n="jsoal.faq2Q">Perangkat apa saja yang mendukung Jelajah Soal?</span></summary><div><p data-i18n="jsoal.faq2A">Jelajah Soal diakses langsung lewat browser di Papan Interaktif Digital (PID) tanpa instalasi tambahan. Guru dapat menyusun kuis dari laptop atau smartphone.</p></div></details><details class="question"><summary><span data-i18n="jsoal.faq3Q">Bagaimana AI membantu guru menyusun kuis?</span></summary><div><p data-i18n="jsoal.faq3A">Masukkan topik dan tingkat kelas untuk membuat draf soal. Guru dapat meninjau dan menyuntingnya sebelum membagikan kuis.</p></div></details></div></div></section><section class="band tone-paper band-compact spacious-paper"><div class="wrap"><div class="section-intro split"><h2 data-i18n="new.cross">Telusuri produk lain</h2></div><div class="directory directory-compact"><a class="directory-item tint-mint" href="jelajah-ilmu.html"><span class="product-mark"><img alt="" decoding="async" loading="lazy" src="assets/images/logo-jelajah-ilmu.png"/></span><div><h3>Jelajah Ilmu</h3><p data-i18n="new.product.jeli">LMS, buku &amp; ujian aman</p></div><span class="directory-link"><span data-i18n="new.explore">Lihat produk</span></span></a><a class="directory-item tint-teal" href="interaktiva.html"><span class="product-mark"><img alt="" decoding="async" loading="lazy" src="assets/images/logo-interaktiva.png"/></span><div><h3>Interaktiva</h3><p data-i18n="new.product.interaktiva">Kelas interaktif untuk PID</p></div><span class="directory-link"><span data-i18n="new.explore">Lihat produk</span></span></a><a class="directory-item tint-gold" href="jelajah-baca.html"><span class="product-mark"><img alt="" decoding="async" loading="lazy" src="assets/images/logo-jelajah-baca.svg"/></span><div><h3>Jelajah Baca</h3><p data-i18n="new.product.jbaca">Perpustakaan digital</p></div><span class="directory-link"><span data-i18n="new.explore">Lihat produk</span></span></a><a class="directory-item tint-orange" href="tka-racing.html"><span class="product-mark"><img alt="" decoding="async" loading="lazy" src="assets/images/logo-tka-jeli.png"/></span><div><h3>TKA Racing</h3><p data-i18n="new.product.tka">Simulasi ujian &amp; tryout</p></div><span class="directory-link"><span data-i18n="new.explore">Lihat produk</span></span></a></div></div></section></main>
+<section class="band tone-paper jsoal-flow" id="cara-kerja-kuis">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2 data-i18n="ux.soal.flow">Dari topik pelajaran ke kuis kelas</h2>
+      <p data-i18n="ux.soal.flowIntro">Siapkan kuis sebelum mengajar, mainkan di Papan Interaktif Digital, lalu bahas jawaban bersama siswa.</p>
+    </div>
+    <ul class="jsoal-feature-grid" role="list">
+      <li>
+        <span class="study-emblem emblem-classroom" aria-hidden="true"><span></span></span>
+        <h3 data-i18n="ux.soal.steps.0.title">Buat soal dengan AI</h3>
+        <p data-i18n="ux.soal.steps.0.body">Masukkan topik dan tingkat kelas untuk membuat draf dengan AI. Guru juga bisa menulis soal sendiri.</p>
+      </li>
+      <li>
+        <span class="study-emblem emblem-exam" aria-hidden="true"><span></span></span>
+        <h3 data-i18n="ux.soal.steps.1.title">Tinjau dan sunting soal</h3>
+        <p data-i18n="ux.soal.steps.1.body">Periksa pertanyaan, pilihan jawaban, dan kunci jawaban sebelum kuis siap dimainkan.</p>
+      </li>
+      <li>
+        <span class="study-emblem emblem-news" aria-hidden="true"><span></span></span>
+        <h3 data-i18n="ux.soal.steps.2.title">Gunakan kembali kode kuis</h3>
+        <p data-i18n="ux.soal.steps.2.body">Bagikan kode enam karakter. Guru dapat mengaktifkan atau menonaktifkan kode sesuai jadwal kelas.</p>
+      </li>
+      <li>
+        <span class="study-emblem emblem-display" aria-hidden="true"><span></span></span>
+        <h3 data-i18n="ux.soal.steps.3.title">Mainkan bersama di PID</h3>
+        <p data-i18n="ux.soal.steps.3.body">Dua hingga empat siswa menjawab soal yang sama secara serentak di satu layar tanpa akun siswa.</p>
+      </li>
+      <li>
+        <span class="study-emblem emblem-quiz" aria-hidden="true"><span></span></span>
+        <h3 data-i18n="ux.soal.modeTitle">Pilih cara bermain</h3>
+        <p data-i18n="ux.soal.modeBody">Kuis Klasik menyediakan delapan gaya. Di Ninja Penjawab, siswa menyingkirkan pilihan yang salah.</p>
+      </li>
+      <li>
+        <span class="study-emblem emblem-books" aria-hidden="true"><span></span></span>
+        <h3 data-i18n="ux.soal.revealTitle">Bahas jawaban tiap ronde</h3>
+        <p data-i18n="ux.soal.revealBody">Lihat jawaban yang benar di akhir ronde dan gunakan momen itu untuk membahas alasan di baliknya.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band jsoal-dashboard" id="jsoal-dashboard-showcase">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2 data-i18n="ux.soal.dashboard">Cara guru membuat kuis</h2>
+      <p data-i18n="ux.soal.dashboardIntro">Lihat tampilan fitur dari panduan resmi Jelajah Soal, mulai dari mengisi topik hingga mendapatkan kode kuis.</p>
+    </div>
+    <div class="tab-layout" data-tab-group>
+      <div class="tab-choices" role="tablist" aria-label="Langkah membuat kuis" data-i18n-aria="ux.soal.dashboardTabs">
+        <button class="tab-choice active" aria-selected="true" data-tab-target="materi" role="tab" type="button"><span data-i18n="ux.soal.materialTab">Isi informasi materi</span></button>
+        <button class="tab-choice" aria-selected="false" data-tab-target="draf" role="tab" type="button"><span data-i18n="ux.soal.draftTab">Periksa draf soal</span></button>
+        <button class="tab-choice" aria-selected="false" data-tab-target="kode" role="tab" type="button"><span data-i18n="ux.soal.codeTab">Dapatkan kode kuis</span></button>
+      </div>
+      <div class="tab-content">
+        <div class="tab-sheet active" data-tab-panel="materi">
+          <div class="jsoal-guide-layout">
+            <div>
+              <span class="study-emblem emblem-classroom" aria-hidden="true"><span></span></span>
+              <h3 data-i18n="ux.soal.materialTitle">Mulai dari topik kelas Anda</h3>
+              <p data-i18n="ux.soal.materialBody">Pilih mata pelajaran dan tingkat kelas, lalu tuliskan topik yang akan digunakan AI untuk menyusun draf.</p>
+            </div>
+            <img src="assets/images/jelajah-soal-panduan-materi.webp" alt="Panduan resmi yang menampilkan formulir mata pelajaran, tingkat kelas, dan topik" data-i18n-alt="ux.soal.materialAlt" width="1200" height="1200" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="tab-sheet" data-tab-panel="draf">
+          <div class="jsoal-guide-layout">
+            <div>
+              <span class="study-emblem emblem-exam" aria-hidden="true"><span></span></span>
+              <h3 data-i18n="ux.soal.draftTitle">Cek soal sebelum dibagikan</h3>
+              <p data-i18n="ux.soal.draftBody">Baca draf yang dihasilkan AI dan sesuaikan soal serta jawabannya dengan materi yang sudah dibahas.</p>
+            </div>
+            <img src="assets/images/jelajah-soal-panduan-draf.webp" alt="Panduan resmi yang menunjukkan tombol untuk menghasilkan draf kuis" data-i18n-alt="ux.soal.draftAlt" width="1200" height="1200" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="tab-sheet" data-tab-panel="kode">
+          <div class="jsoal-guide-layout">
+            <div>
+              <span class="study-emblem emblem-display" aria-hidden="true"><span></span></span>
+              <h3 data-i18n="ux.soal.codeTitle">Buka kuis yang sama di PID</h3>
+              <p data-i18n="ux.soal.codeBody">Tandai kuis siap. Masukkan kode yang muncul di perangkat guru ke layar kelas saat siswa siap bermain.</p>
+            </div>
+            <img src="assets/images/jelajah-soal-panduan-kode.webp" alt="Panduan resmi yang memperlihatkan cara menandai kuis siap dan memasukkan kode di PID" data-i18n-alt="ux.soal.codeAlt" width="1200" height="1200" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tone-paper" id="jsoal-simulator">
+  <div class="wrap jsoal-media-layout">
+    <div class="jsoal-section-copy">
+      <h2 data-i18n="ux.soal.simulator">Seperti apa kuis di layar kelas?</h2>
+      <p data-i18n="ux.soal.gameplayBody">Setiap pemain punya jalur sendiri. Pertanyaan muncul bersamaan dan siswa mengetuk jawabannya langsung di layar PID.</p>
+      <p data-i18n="ux.soal.demoCode">Untuk mencoba, masukkan kode demo AAAAAA di portal permainan.</p>
+      <a class="action outline compact" href="https://jelajahsoal.com/play" data-i18n="ux.soal.tryLocal">Buka demo kuis</a>
+    </div>
+    <figure class="jsoal-screen">
+      <img src="assets/images/jelajah-soal-ronde.webp" alt="Pertanyaan kuis yang sama tampil di empat jalur pemain" data-i18n-alt="ux.soal.gameplayAlt" width="1200" height="675" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</section>
+
+<section class="band jsoal-appreciation" id="jsoal-teacher-pride">
+  <div class="wrap jsoal-media-layout">
+    <div class="jsoal-section-copy">
+      <h2 data-i18n="jsoal.prideTitle">Apresiasi untuk pemenang kuis</h2>
+      <p data-i18n="jsoal.prideSub">Saat kuis selesai, siswa melihat pemenang, klasemen akhir, dan ucapan apresiasi atas nama guru.</p>
+      <button class="action outline compact" type="button" data-open-jsoal-appreciation data-i18n="ux.soal.previewAppreciation" aria-haspopup="dialog" hidden>Pratinjau ucapan guru</button>
+    </div>
+    <figure class="jsoal-screen">
+      <img src="assets/images/jelajah-soal-pemenang.webp" alt="Layar pemenang demo Jelajah Soal dengan ucapan dari Mr Demo Teacher dan klasemen akhir" data-i18n-alt="ux.soal.winnerAlt" width="1200" height="675" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</section>
+
+<section class="band tone-paper" id="testimoni-jelajah-soal">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2 data-i18n="ux.soal.proof">Cerita guru menggunakan Jelajah Soal</h2>
+      <p data-i18n="ux.soal.testimonialIntro">Lihat uji coba di kelas dan baca pengalaman guru yang sudah menggunakan papan interaktif bersama siswa.</p>
+    </div>
+    <div class="jsoal-stories">
+      <article class="jsoal-story jsoal-story-video">
+        <div>
+          <h3 data-i18n="ux.soal.classroomVideoTitle">Uji coba Jelajah Soal di kelas</h3>
+          <p data-i18n="ux.soal.classroomVideoBody">Lihat bagaimana siswa menjawab soal bersama di papan interaktif.</p>
+          <div class="actions">
+            <a class="action outline compact" href="https://www.instagram.com/reel/DfODhYEOTIc/" target="_blank" rel="noopener noreferrer" data-i18n="ux.soal.watchTeacher">Tonton testimoni guru di Instagram</a>
+            <a class="action text compact" href="https://www.youtube.com/watch?v=MVUjbjDfpeU" target="_blank" rel="noopener noreferrer" data-i18n="ux.soal.openYouTube">Buka di YouTube</a>
+          </div>
+        </div>
+        <iframe class="jsoal-video" src="https://www.youtube-nocookie.com/embed/MVUjbjDfpeU" title="Uji Coba Jelajah Soal Part2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </article>
+      <article class="jsoal-story">
+        <span class="study-emblem emblem-news" aria-hidden="true"><span></span></span>
+        <h3 data-i18n="jsoal.kompTitle">“Era Digital Menuntut Guru Terus Berbenah”</h3>
+        <blockquote data-i18n="jsoal.kompQuote">“Penggunaan papan digital interaktif ternyata keren dan menggugah guru untuk terus belajar... Murid juga dibuat kreatif dan menarik dalam belajar.”</blockquote>
+        <p><strong>Moch. Shidiq</strong><br><span data-i18n="jsoal.kompRole">Guru Senior SMPN 6 Klaten · Kompasiana</span></p>
+        <a class="action outline compact" href="https://www.kompasiana.com/mochshidiq/6a87f3d0ed64157bf43d493c/era-digital-menuntut-guru-terus-berbenah" target="_blank" rel="noopener noreferrer" data-i18n="jsoal.kompBtn">Baca Artikel Asli di Kompasiana ↗</a>
+      </article>
+      <article class="jsoal-story">
+        <img class="wa-proof-thumb" src="assets/images/testimoni-wa-bu-rena.jpg" alt="" width="738" height="974" loading="lazy" decoding="async">
+        <h3 data-i18n="jsoal.waName">Ibu Rena, guru SDN 1 Karanganom</h3>
+        <p data-i18n="jsoal.waTranslation">Dokumentasi spontan guru saat siswa kelasnya antusias berebut menjawab kuis di layar PID.</p>
+        <button class="action outline compact" data-open-wa-proof type="button" aria-haspopup="dialog" data-i18n="jsoal.waZoomBtn">Lihat status WhatsApp</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band jsoal-community" id="komunitas-jelajah-soal">
+  <div class="wrap">
+    <div class="jsoal-community-panel">
+      <div class="jsoal-section-copy">
+        <h2 data-i18n="jsoal.commTitle">Gabung Komunitas Jelajah Soal</h2>
+        <p data-i18n="jsoal.commDesc">Gabung ke grup WhatsApp Komunitas Jelajah Soal untuk berdiskusi, berbagi kode kuis, dan berkonsultasi langsung bersama tim kami.</p>
+        <a class="action primary compact" href="https://chat.whatsapp.com/DBvKZJionK5JQRZ3TvF16V" target="_blank" rel="noopener noreferrer" data-i18n="jsoal.commBtn">Gabung Komunitas WhatsApp</a>
+      </div>
+      <img src="assets/images/jelajah-soal-wa-qr.png" alt="" width="485" height="503" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<section class="band tone-sand band-compact spacious-paper"><div class="wrap"><div class="section-intro split"><h2 data-i18n="jsoal.faqTitle">Pertanyaan yang Sering Diajukan</h2></div><div class="questions"><details class="question"><summary><span data-i18n="jsoal.faq1Q">Apakah Jelajah Soal benar-benar gratis?</span></summary><div><p data-i18n="jsoal.faq1A">Ya, Jelajah Soal dapat digunakan secara gratis oleh para guru dan siswa untuk membuat maupun memainkan game kuis interaktif di kelas.</p></div></details><details class="question"><summary><span data-i18n="jsoal.faq2Q">Perangkat apa saja yang mendukung Jelajah Soal?</span></summary><div><p data-i18n="jsoal.faq2A">Jelajah Soal diakses langsung lewat browser di Papan Interaktif Digital (PID) tanpa instalasi tambahan. Guru dapat menyusun kuis dari laptop atau smartphone.</p></div></details><details class="question"><summary><span data-i18n="jsoal.faq3Q">Bagaimana AI membantu guru menyusun kuis?</span></summary><div><p data-i18n="jsoal.faq3A">Masukkan topik dan tingkat kelas untuk membuat draf soal. Guru dapat meninjau dan menyuntingnya sebelum membagikan kuis.</p></div></details></div></div></section>
+</main>
 <footer class="site-end">
-<section class="band tone-forest band-compact reference-contact"><div class="wrap"><div class="contact-panel"><div><h2 data-i18n="ux.next">Mulai dari satu kebutuhan sekolah</h2><p data-i18n="ux.nextBody">Ceritakan prioritas Anda. Tim Jelajah Ilmu akan membantu memilih produk dan menyiapkan demo untuk sekolah Anda.</p></div><button class="action primary" data-i18n="ux.demo" data-open-demo="ecosystem" type="button">Jadwalkan Demo Sekolah</button></div></div></section><div class="wrap">
+<div class="wrap">
 <div class="footer-directory"><div class="footer-about"><a class="footer-mark" href="index.html"><img alt="Jelajah Ilmu" decoding="async" loading="lazy" src="assets/images/logo-jelajah-ilmu.png"/></a>
 <p data-i18n="new.footer">Jelajah Ilmu adalah ekosistem pendidikan digital yang menghadirkan konten dan teknologi inovatif untuk mendukung transformasi pembelajaran di Indonesia.</p>
 </div><div class="footer-access"><h2 data-i18n="footer.colAccess">Akses cepat</h2><ul><li><a data-i18n="footer.linkLoginJeli" href="https://app.jelajahilmu.com/login" rel="noopener noreferrer" target="_blank">Login Jelajah Ilmu</a></li><li><a data-i18n="footer.linkAppSoal" href="https://jelajahsoal.com" rel="noopener noreferrer" target="_blank">Buat Kuis Jelajah Soal</a></li><li><a data-i18n="footer.linkLoginBaca" href="https://app.jelajahbaca.com/login" rel="noopener noreferrer" target="_blank">Login Jelajah Baca</a></li><li><a data-i18n="footer.linkPortalTka" href="https://tka.jelajahilmu.com/" rel="noopener noreferrer" target="_blank">Portal Peserta TKA Racing</a></li><li><a data-i18n="footer.linkCatalog" href="https://intanpariwaraedukasi.com/#etalase" rel="noopener noreferrer" target="_blank">Etalase Buku &amp; Solusi IPE</a></li></ul></div><div class="footer-products"><h2 data-i18n="footer.colProducts">Produk</h2><ul><li><a data-i18n="nav.jeli" href="jelajah-ilmu.html">Jelajah Ilmu</a></li><li><a data-i18n="nav.interaktiva" href="interaktiva.html">Interaktiva</a></li><li><a data-i18n="nav.soal" href="jelajah-soal.html">Jelajah Soal</a></li><li><a data-i18n="nav.baca" href="jelajah-baca.html">Jelajah Baca</a></li><li><a data-i18n="nav.tka" href="tka-racing.html">TKA Racing</a></li></ul></div><div class="footer-contact"><h2 data-i18n="footer.colContact">Kontak</h2><ul><li><a data-i18n="footer.waBtn" href="https://wa.me/628112659268">Chat WhatsApp Konsultan</a></li><li><a href="mailto:info@jelajahilmu.com">info@jelajahilmu.com</a></li></ul></div></div>
 <div class="footer-base"><span>© <span data-i18n="new.copyright">Jelajah Ilmu · Intan Pariwara Edukasi</span></span><nav aria-label="Navigasi footer" class="footer-pages" data-i18n-aria="footer.navigation"><a data-i18n="nav.home" href="index.html">Beranda</a><a data-i18n="nav.about" href="tentang.html">Tentang</a><a data-i18n="nav.news" href="berita.html">Berita</a></nav></div></div></footer>
-<div aria-describedby="demo-modal-intro" aria-labelledby="demo-modal-title" aria-modal="true" class="overlay" id="demo-modal" role="dialog">
-<div class="dialog demo-dialog">
-<button aria-label="Tutup formulir demo" class="dialog-close" data-close-demo="" data-i18n-aria="modal.close" type="button">×</button>
-<h3 data-i18n="modal.title" id="demo-modal-title">Jadwalkan Demo Sekolah</h3>
-<p class="demo-intro" data-i18n="modal.subtitle" id="demo-modal-intro">Ceritakan kebutuhan sekolah Anda. Tim kami akan membantu memilih produk dan menyepakati jadwal demo melalui WhatsApp.</p>
-<form id="demo-modal-form">
-<div><label data-i18n="modal.nameLabel" for="demo-name">Nama</label><input autocomplete="name" class="field" data-i18n-placeholder="modal.namePh" id="demo-name" pattern=".*\S.*" placeholder="Ratna Sari" required="" type="text"/></div>
-<div><label data-i18n="modal.schoolLabel" for="demo-school">Nama sekolah atau instansi</label><input autocomplete="organization" class="field" data-i18n-placeholder="modal.schoolPh" id="demo-school" pattern=".*\S.*" placeholder="SMPN 1 Nusantara" required="" type="text"/></div><div><label data-i18n="modal.roleLabel" for="demo-role">Peran di sekolah (opsional)</label><select class="field" id="demo-role"><option data-i18n="modal.roleEmpty" value="">Pilih peran</option><option data-i18n="modal.rolePrincipal" value="Kepala Sekolah / Wakil">Kepala Sekolah / Wakil</option><option data-i18n="modal.roleTeacher" value="Guru / Wali Kelas">Guru / Wali Kelas</option><option data-i18n="modal.roleFoundation" value="Pengurus Yayasan / Dinas">Pengurus Yayasan / Dinas</option><option data-i18n="modal.roleGeneral" value="Orang Tua / Umum">Orang Tua / Umum</option></select></div>
-
-<div><label data-i18n="modal.productLabel" for="demo-product">Produk yang diminati</label><select class="field" id="demo-product"><option data-i18n="modal.optEcosystem" value="ecosystem">Belum yakin, bantu saya memilih</option><option data-i18n="modal.optJeli" value="jelajah-ilmu">Jelajah Ilmu (LMS &amp; Ujian)</option><option data-i18n="modal.optInteraktiva" value="interaktiva">Interaktiva (Aplikasi Layar PID)</option><option data-i18n="modal.optSoal" selected="" value="jelajah-soal">Jelajah Soal (Game Kuis AI Gratis)</option><option data-i18n="modal.optBaca" value="jelajah-baca">Jelajah Baca (Perpustakaan Digital)</option><option data-i18n="modal.optTka" value="tka-racing">TKA Racing (Simulasi &amp; TryOut TKA)</option></select></div>
-<button aria-describedby="demo-whatsapp-hint" class="action primary" data-i18n="modal.submitWa" type="submit">Lanjut ke WhatsApp</button><p class="demo-whatsapp-hint" data-i18n="modal.waHint" id="demo-whatsapp-hint">Tinjau pesan yang sudah disiapkan di WhatsApp sebelum mengirimnya.</p>
-<a class="demo-email" data-i18n="modal.submitEmail" href="mailto:info@jelajahilmu.com">Lebih nyaman lewat email?</a>
-</form>
-</div>
-</div><div aria-labelledby="wa-proof-title" aria-modal="true" class="overlay" id="wa-proof-modal" role="dialog">
+<dialog class="jsoal-appreciation-dialog" id="jsoal-appreciation-dialog" aria-labelledby="jsoal-appreciation-title">
+  <form method="dialog">
+    <button class="dialog-close" type="submit" aria-label="Tutup pratinjau ucapan" data-i18n-aria="ux.soal.closePreview">×</button>
+    <h2 id="jsoal-appreciation-title" data-i18n="ux.soal.previewAppreciation">Pratinjau ucapan guru</h2>
+    <label for="jsoal-teacher-name-input" data-i18n="new.teacherName">Nama guru</label>
+    <input class="field" id="jsoal-teacher-name-input" type="text" maxlength="60" value="Ibu Ratna Sari" autocomplete="off" autofocus>
+    <p class="jsoal-appreciation-message"><strong data-teacher-name-slot>Ibu Ratna Sari</strong> <span data-i18n="jsoal.winAckSuffix">bangga padamu!</span></p>
+  </form>
+</dialog>
+<div aria-labelledby="wa-proof-title" aria-modal="true" class="overlay" id="wa-proof-modal" role="dialog">
 <div class="dialog wa-proof-dialog">
 <button aria-label="Close" class="dialog-close" data-close-wa-proof="" type="button">×</button>
 <h3 data-i18n="jsoal.waName" id="wa-proof-title">Rena Guru SDN 1 Karanganom</h3>
-<img alt="Screenshot asli Status WhatsApp Bu Rena SDN 1 Karanganom" src="assets/images/testimoni-wa-bu-rena-full.jpg"/>
+<img alt="Screenshot asli Status WhatsApp Bu Rena SDN 1 Karanganom" src="assets/images/testimoni-wa-bu-rena-full.jpg" loading="lazy" decoding="async"/>
 <p data-i18n="jsoal.waModalCaption">Tangkapan layar asli Status WhatsApp dari Ibu Rena (SDN 1 Karanganom).</p>
 </div>
 </div>

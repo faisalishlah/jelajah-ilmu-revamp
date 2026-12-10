@@ -53,7 +53,7 @@ summary { list-style: none; }
 [aria-disabled="true"], :disabled { opacity: .55; cursor: default; }
 
 :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 4px; }
-:is(.tone-forest, .site-end, .class-game)
+:is(.tone-forest, .site-end)
   :focus-visible { outline-color: var(--color-sun); }
 :is(.tone-forest, .news-front) .news-featured-card :focus-visible { outline-color: var(--color-forest); }
 
@@ -446,25 +446,11 @@ summary { list-style: none; }
 #portal-crest-el { display: grid; place-items: center; width: 64px; aspect-ratio: 1; border-radius: 50%; color: var(--color-ink); background: var(--color-sun); font-weight: 700; }
 .portal-card small { opacity: .85; overflow-wrap: anywhere; }
 
-.quiz-sample { border: 1px solid var(--color-line); padding: .8rem 1rem; border-radius: 15px; }
-.tab-sheet .cards, .quiz-fields, .pin-display { margin-top: 1rem; }
-.quiz-fields { display: grid; gap: .75rem; }
+.tab-sheet .cards { margin-top: 1rem; }
 .step-choice { border: 1px solid transparent; text-align: left; }
 .step-choice.active { border-color: var(--color-forest); }
 .step-choice strong { display: block; font-family: var(--font-display); font-weight: 600; }
 .step-choice span { display: block; margin-top: .4rem; font-size: .875rem; }
-.class-game { border-radius: var(--radius-panel); padding: clamp(1rem, 3vw, 2rem); background: var(--color-forest); color: var(--color-paper); }
-.class-game .pin-display { margin: 0 0 1rem; }
-.pin-display { display: flex; flex-wrap: wrap; gap: 6px; }
-.pin-display > * { display: inline-grid; place-items: center; min-width: 29px; min-height: 36px; border-radius: 10px; color: var(--color-ink); background: var(--color-sun); font-weight: 700; }
-.clash-lane { padding: .9rem; border-radius: 15px; color: var(--color-ink); background: var(--color-paper); }
-.clash-lane-head { display: flex; justify-content: space-between; gap: .5rem; font-size: .875rem; font-weight: 700; color: var(--color-forest); }
-.clash-lane p { font-size: .875rem; margin: .65rem 0; }
-.clash-opt { margin-top: 6px; border-radius: 10px; background: var(--color-sand); padding: .45rem .65rem; font-size: .875rem; }
-.clash-opt.correct { background: var(--color-mint); }
-.winner-layout { display: grid; gap: var(--site-gap); }
-.winner-layout label { display: block; margin-bottom: .55rem; }
-.winner-card { display: grid; align-content: center; gap: .6rem; padding: 1.5rem; border-radius: var(--radius-panel); background: var(--color-sun); color: var(--color-ink); }
 .questions { max-width: 800px; }
 .question { border-top: 1px solid var(--color-ink); }
 .question:last-child { border-bottom: 1px solid var(--color-ink); }
@@ -588,12 +574,12 @@ summary { list-style: none; }
 
 @media (min-width: 520px) {
   .directory, .grid-two, .grid-three, .grid-four { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .footer-directory, .quiz-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .footer-directory { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .history li { grid-template-columns: 8rem minmax(0,1fr); }
 }
 
 @media (min-width: 768px) {
-  .section-intro.split, .winner-layout { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+  .section-intro.split { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
   .section-intro > .action { justify-self: end; }
   .tab-layout { grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
   .product-spread, .about-mast, .news-featured-card { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
@@ -667,8 +653,6 @@ summary { list-style: none; }
 
 
 .product-menu:has([aria-current]) summary { background: var(--color-forest-hover); }
-.quiz-field { display: grid; gap: .4rem; font-size: .875rem; }
-.quiz-field .field[readonly] { border-color: var(--color-line); }
 .sample-answers { display: grid; gap: .45rem; margin-top: 1rem; }
 .sample-answers > div { border-radius: 10px; background: var(--color-sand); padding: .45rem .7rem; }
 .sample-answers > .sample-correct { background: var(--color-mint); }
@@ -1280,38 +1264,7 @@ summary { list-style: none; }
   background: var(--color-paper);
 }
 
-/* Jelajah Soal Interactive Simulator & WA Proof */
-.pin-display.is-disabled > * {
-  opacity: .42;
-  background: var(--color-line);
-}
-.clash-hud {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem 1rem;
-  margin-bottom: .9rem;
-  font-size: .875rem;
-}
-.clash-hud-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: .25rem .75rem;
-  border-radius: 100vw;
-  background: var(--color-sun);
-  color: var(--color-ink);
-  font-weight: 700;
-}
-.clash-opt {
-  display: block;
-  width: 100%;
-  border: 1px solid transparent;
-  text-align: left;
-  min-height: 44px;
-}
-.clash-opt:hover { border-color: var(--color-forest); }
-.clash-opt.wrong { background: color-mix(in srgb, var(--color-jeli-red) 20%, var(--color-paper)); border-color: var(--color-jeli-red); }
+/* Jelajah Soal WhatsApp proof */
 .wa-proof-thumb {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -1896,6 +1849,93 @@ summary { list-style: none; }
   aspect-ratio: 1;
   border-radius: 35%;
   background: var(--tint);
+}
+
+[data-page="jelajah-soal"] main { --quiz-accent: var(--color-jeli-pink); }
+:is(.jsoal-flow, .jsoal-dashboard, #testimoni-jelajah-soal) .section-intro p { max-width: 61ch; }
+.jsoal-feature-grid, .jsoal-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: clamp(.8rem, 2vw, 1.5rem);
+}
+.jsoal-feature-grid { list-style: none; margin: 0; padding: 0; }
+.jsoal-feature-grid > li, .jsoal-story {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .55rem;
+  padding: clamp(1.15rem, 2.55vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-media);
+  background: var(--color-paper);
+}
+.jsoal-feature-grid > li { border-top: 2px solid color-mix(in srgb, var(--quiz-accent) 60%, var(--color-paper)); }
+.jsoal-feature-grid h3, .jsoal-story h3, .jsoal-section-copy h2 { color: var(--color-forest); }
+.jsoal-dashboard .section-intro h2 { color: var(--color-forest); }
+:is(.jsoal-feature-grid, .jsoal-guide-layout, .jsoal-story) .study-emblem {
+  --emblem-bg: color-mix(in srgb, var(--quiz-accent) 16%, var(--color-paper));
+  width: clamp(3rem, 4.8vw, 3.65rem);
+  margin-bottom: .3rem;
+}
+
+:is(.jsoal-dashboard, .jsoal-appreciation, .jsoal-community) { background: var(--color-sand); }
+.jsoal-dashboard .tab-layout { grid-template-columns: minmax(0, 1fr); }
+.jsoal-dashboard .tab-choices { display: flex; flex-wrap: wrap; gap: .45rem; }
+.jsoal-dashboard .tab-choice { width: auto; min-height: 44px; border-color: var(--color-line); border-radius: 100vw; background: var(--color-paper); }
+.jsoal-dashboard .tab-choice:is(.active, :hover) { border-color: var(--quiz-accent); background: color-mix(in srgb, var(--quiz-accent) 16%, var(--color-paper)); }
+.jsoal-dashboard .tab-choice.active { font-weight: 700; }
+.jsoal-dashboard .tab-choices:not(:has([aria-controls])) { display: none; }
+.jsoal-dashboard .tab-sheet { border: 1px solid var(--color-line); }
+.jsoal-dashboard .tab-sheet:not([role="tabpanel"]) { display: block; }
+.jsoal-dashboard .tab-sheet:not([role="tabpanel"]) + .tab-sheet:not([role="tabpanel"]) { margin-top: .85rem; }
+.jsoal-guide-layout, .jsoal-media-layout, .jsoal-story-video, .jsoal-community-panel {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.05rem, 4vw, 3.5rem);
+}
+.jsoal-guide-layout img { width: min(100%, 31rem); height: auto; justify-self: center; border-radius: var(--radius-media); }
+.jsoal-section-copy p { max-width: 52ch; margin-top: .75rem; }
+.jsoal-section-copy > .action { margin-top: 1.15rem; }
+.jsoal-screen { overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-media); box-shadow: var(--shadow-preview); }
+.jsoal-screen img { width: 100%; height: auto; }
+
+.jsoal-appreciation-dialog {
+  width: min(29rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.35rem, 4vw, 2.25rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+.jsoal-appreciation-dialog::backdrop { background: rgb(20 46 34 / .65); }
+.jsoal-appreciation-dialog h2 { padding-right: 2.4rem; margin-bottom: 1.25rem; color: var(--color-forest); font-size: clamp(1.4rem, 4vw, 2rem); }
+.jsoal-appreciation-dialog label { display: block; margin-bottom: .35rem; font-weight: 650; }
+.jsoal-appreciation-message { margin-top: 1rem; padding: .75rem 1rem; border-radius: .85rem; background: color-mix(in srgb, var(--color-jeli-pink) 14%, var(--color-paper)); overflow-wrap: anywhere; }
+
+.jsoal-stories { grid-template-columns: minmax(0, 1fr); }
+.jsoal-story { height: 100%; }
+.jsoal-story-video { grid-column: 1 / -1; }
+.jsoal-story-video p { margin-top: .65rem; }
+.jsoal-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-media); background: var(--color-ink); }
+.jsoal-story blockquote { margin: 0; }
+.jsoal-story > .action { margin-top: .5rem; }
+.jsoal-community-panel {
+  padding: clamp(1.35rem, 5vw, 3.75rem);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+.jsoal-community-panel img { width: min(100%, 10rem); height: auto; }
+
+@media (min-width: 680px) {
+  .jsoal-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jsoal-community-panel { grid-template-columns: minmax(0, 1fr) minmax(7rem, .3fr); }
+  .jsoal-community-panel img { justify-self: center; }
+}
+@media (min-width: 820px) {
+  .jsoal-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :is(.jsoal-guide-layout, .jsoal-media-layout, .jsoal-story-video) { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
 }
 
 /* TKA Racing */

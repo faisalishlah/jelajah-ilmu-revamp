@@ -741,241 +741,19 @@
     });
   }
 
-  /* Jelajah Soal Page: Interactive 1-Minute AI Quiz & 4-Player ClassClash Preview */
-  function initQuizSimulator() {
-    var root = document.getElementById('jsoal-simulator');
-    if (!root) return;
-
-    var topics = {
-      math: {
-        pin: ['4', '8', '2', '9', '1', '6'],
-        id: {
-          q: 'Kelipatan Persekutuan Terkecil (KPK) dari 4 dan 6 adalah ...',
-          opts: ['8', '12', '18', '24'],
-          correctIdx: 1
-        },
-        en: {
-          q: 'What is the Least Common Multiple (LCM) of 4 and 6?',
-          opts: ['8', '12', '18', '24'],
-          correctIdx: 1
-        }
-      },
-      science: {
-        pin: ['7', '3', '5', '1', '0', '4'],
-        id: {
-          q: 'Gas yang dihasilkan tumbuhan hijau saat proses fotosintesis adalah ...',
-          opts: ['Karbon dioksida', 'Nitrogen', 'Oksigen', 'Metana'],
-          correctIdx: 2
-        },
-        en: {
-          q: 'Which gas is released by green plants during photosynthesis?',
-          opts: ['Carbon dioxide', 'Nitrogen', 'Oxygen', 'Methane'],
-          correctIdx: 2
-        }
-      },
-      history: {
-        pin: ['1', '9', '4', '5', '0', '8'],
-        id: {
-          q: 'Teks Proklamasi Kemerdekaan Indonesia dibacakan pada tanggal ...',
-          opts: ['17 Agustus 1945', '18 Agustus 1945', '1 Juni 1945', '10 November 1945'],
-          correctIdx: 0
-        },
-        en: {
-          q: 'On which date was Indonesia’s Independence Proclamation read?',
-          opts: ['August 17, 1945', 'August 18, 1945', 'June 1, 1945', 'November 10, 1945'],
-          correctIdx: 0
-        }
-      }
-    };
-
-    var activeTopic = 'math';
-    var laneSelections = {};
-    var players = [
-      { idName: 'Pemain 1', enName: 'Player 1', score: 320 },
-      { idName: 'Pemain 2', enName: 'Player 2', score: 410 },
-      { idName: 'Pemain 3', enName: 'Player 3', score: 380 },
-      { idName: 'Pemain 4', enName: 'Player 4', score: 450 }
-    ];
-
-    function setSimStatus(text) {
-      var statusEl = document.getElementById('jsoal-sim-status');
-      if (statusEl) statusEl.textContent = text;
-    }
-
-    function renderTopic() {
-      var lang = safeGetLang();
-      var data = topics[activeTopic];
-      var copy = data[lang] || data.id;
-
-      var pinWrap = document.getElementById('jsoal-pin-boxes');
-      var gridWrap = document.getElementById('jsoal-players-grid');
-
-      if (pinWrap) {
-        pinWrap.innerHTML = data.pin
-          .map(function (d) {
-            return '<span>' + d + '</span>';
-          })
-          .join('');
-      }
-
-      if (gridWrap) {
-        gridWrap.innerHTML = players
-          .map(function (pl, pIdx) {
-            var pName = lang === 'en' ? pl.enName : pl.idName;
-            var picked = laneSelections[activeTopic + ':' + pIdx];
-            var optsHtml = copy.opts
-              .map(function (opt, oIdx) {
-                var cls = 'clash-opt';
-                if (picked !== undefined) {
-                  if (oIdx === copy.correctIdx && picked === oIdx) cls += ' correct';
-                  else if (picked === oIdx) cls += ' wrong';
-                } else if (pIdx === 3 && oIdx === copy.correctIdx) {
-                  cls += ' correct';
-                }
-                return (
-                  '<button type="button" class="' + cls + '" data-lane-idx="' + pIdx + '" data-opt-idx="' + oIdx + '">' +
-                  escapeHtml(opt) +
-                  '</button>'
-                );
-              })
-              .join('');
-
-            return (
-              '<div class="clash-lane">' +
-              '<div class="clash-lane-head"><span>' +
-              pName +
-              '</span><span>' +
-              pl.score +
-              ' pts</span></div>' +
-              '<p>' +
-              escapeHtml(copy.q) +
-              '</p>' +
-              optsHtml +
-              '</div>'
-            );
-          })
-          .join('');
-
-        gridWrap.querySelectorAll('[data-lane-idx]').forEach(function (optBtn) {
-          optBtn.addEventListener('click', function () {
-            var pIdx = Number(optBtn.getAttribute('data-lane-idx'));
-            var oIdx = Number(optBtn.getAttribute('data-opt-idx'));
-            var key = activeTopic + ':' + pIdx;
-            var prev = laneSelections[key];
-            laneSelections[key] = oIdx;
-            var isCorrect = oIdx === copy.correctIdx;
-            if (isCorrect && prev !== copy.correctIdx) {
-              players[pIdx].score += 50;
-            }
-            var pLabel = lang === 'en' ? players[pIdx].enName : players[pIdx].idName;
-            setSimStatus(
-              isCorrect
-                ? (lang === 'en' ? pLabel + ' answered correctly (+50 pts)!' : pLabel + ' menjawab benar (+50 poin)!')
-                : (lang === 'en' ? pLabel + ' missed — try the right answer!' : pLabel + ' belum tepat — coba jawaban lain!')
-            );
-            renderTopic();
-          });
-        });
-      }
-    }
-
-    root.querySelectorAll('[data-quiz-topic]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activeTopic = btn.getAttribute('data-quiz-topic');
-        root.querySelectorAll('[data-quiz-topic]').forEach(function (b) {
-          b.classList.toggle('active', b === btn);
-          b.setAttribute('aria-pressed', String(b.classList.contains('active')));
-        });
-        renderTopic();
-      });
-    });
-
-    onLangHooks.push(renderTopic);
-    renderTopic();
-  }
-
-  /* Jelajah Soal Page: Teacher Dashboard Tabs, Quiz Toggle, Live Teacher Name & WA Proof Modal */
-  function initJelajahSoalInteractive() {
-    var dashTriggers = document.querySelectorAll('[data-jsoal-dash-tab]');
-    var dashPanels = document.querySelectorAll('[data-jsoal-dash-panel]');
-
-    var switchDashTab = connectTabs(dashTriggers, dashPanels,
-      'data-jsoal-dash-tab', 'data-jsoal-dash-panel', 'quiz-dashboard');
-
-    document.querySelectorAll('[data-jsoal-goto]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        switchDashTab(btn.getAttribute('data-jsoal-goto'));
-      });
-    });
-
-    var codeSwitch = document.getElementById('jsoal-code-switch');
-    var reviewPin = document.getElementById('jsoal-review-pin');
-    function syncCodeSwitchLabel() {
-      if (!codeSwitch) return;
-      var active = codeSwitch.getAttribute('aria-pressed') === 'true';
-      var lang = safeGetLang();
-      var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
-      var label = codeSwitch.querySelector('span');
-      if (label) {
-        label.textContent = active
-          ? (dict['new.codeToggleActive'] || 'Kode kuis aktif')
-          : (dict['new.codeTogglePaused'] || 'Kode kuis nonaktif');
-      }
-      if (reviewPin) reviewPin.classList.toggle('is-disabled', !active);
-    }
-    if (codeSwitch) {
-      codeSwitch.addEventListener('click', function () {
-        var current = codeSwitch.getAttribute('aria-pressed') === 'true';
-        codeSwitch.setAttribute('aria-pressed', current ? 'false' : 'true');
-        syncCodeSwitchLabel();
-      });
-      onLangHooks.push(syncCodeSwitchLabel);
-      syncCodeSwitchLabel();
-    }
-
-    var styleBadge = document.getElementById('jsoal-style-badge');
-    var simStatus = document.getElementById('jsoal-sim-status');
-    document.querySelectorAll('[data-jsoal-style]').forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        document.querySelectorAll('[data-jsoal-style]').forEach(function (p) {
-          var isCurrent = p === pill;
-          p.classList.toggle('active', isCurrent);
-          p.setAttribute('aria-pressed', String(isCurrent));
-        });
-        var modeText = pill.textContent.trim();
-        if (styleBadge) styleBadge.textContent = modeText;
-        if (simStatus) {
-          var lang = safeGetLang();
-          var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
-          simStatus.textContent = (dict['jsoal.stylePrefix'] || 'Mode aktif:') + ' ' + modeText;
-        }
-      });
-    });
-
-    var nameInput = document.getElementById('jsoal-teacher-name-input');
-    var presetBtns = document.querySelectorAll('[data-teacher-preset]');
-    function syncTeacherName(rawName) {
-      var clean = (rawName || '').trim() || 'Ibu Ratna Sari';
-      document.querySelectorAll('[data-teacher-name-slot]').forEach(function (slot) {
-        slot.textContent = clean;
-      });
-      presetBtns.forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-teacher-preset') === clean);
-      });
-    }
-
-    if (nameInput) {
+  function initJelajahSoalDialogs() {
+    var appreciation = document.getElementById('jsoal-appreciation-dialog');
+    var previewTrigger = document.querySelector('[data-open-jsoal-appreciation]');
+    if (appreciation && previewTrigger && typeof appreciation.showModal === 'function') {
+      var nameInput = appreciation.querySelector('#jsoal-teacher-name-input');
+      var nameSlot = appreciation.querySelector('[data-teacher-name-slot]');
+      var sampleName = nameSlot.textContent;
+      previewTrigger.hidden = false;
+      previewTrigger.addEventListener('click', function () { appreciation.showModal(); });
       nameInput.addEventListener('input', function () {
-        syncTeacherName(nameInput.value);
+        nameSlot.textContent = nameInput.value.trim() || sampleName;
       });
     }
-    presetBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var val = btn.getAttribute('data-teacher-preset');
-        if (nameInput) nameInput.value = val;
-        syncTeacherName(val);
-      });
-    });
 
     var waModal = document.getElementById('wa-proof-modal');
     if (waModal) {
@@ -1842,8 +1620,7 @@
     initTestimonials();
     initWhiteboard();
     initInteraktivaInteractive();
-    initQuizSimulator();
-    initJelajahSoalInteractive();
+    initJelajahSoalDialogs();
     initJelajahBacaWidgets();
     initTkaInteractive();
     initDemoModal();
