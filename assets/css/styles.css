@@ -1808,31 +1808,19 @@ summary { list-style: none; }
 }
 
 /* Jelajah Soal */
-.jsoal-hero {
-  --soal-red: #ff5d5d;
-  --soal-blue: #4da3ff;
-  --soal-green: #4dd07a;
-  --soal-yellow: #ffc23d;
-  --tint: var(--soal-yellow);
-  background:
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--soal-blue) 29%, transparent), transparent 54%),
-    radial-gradient(ellipse at 72% 100%, color-mix(in srgb, var(--soal-green) 22%, transparent), transparent 51%),
-    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--soal-red) 17%, transparent), transparent 51%),
-    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--soal-yellow) 23%, transparent), transparent 55%),
-    var(--color-paper);
-}
+.jsoal-hero { --tint: var(--color-jeli-pink); }
 .jsoal-hero .reference-product-grid h1 {
   max-width: 15ch;
-  color: #17283b;
-  font-weight: 700;
+  color: var(--color-forest);
+  text-wrap: balance;
 }
+.jsoal-hero .reference-product-grid mark { background: color-mix(in srgb, var(--tint) 25%, var(--color-paper)); }
 .jsoal-wordmark {
   width: clamp(10.25rem, 17vw, 15rem);
   height: auto;
   margin-bottom: clamp(1.15rem, 2.5vw, 2rem);
 }
 .jsoal-hero-copy .actions { margin-top: clamp(1.25rem, 3vw, 2rem); }
-.jsoal-hero-copy .action.outline:not(:hover) { background: var(--color-paper); }
 .jsoal-hero-figure {
   position: relative;
   isolation: isolate;
@@ -1867,14 +1855,14 @@ summary { list-style: none; }
   width: clamp(.95rem, 2.5vw, 2.25rem);
   aspect-ratio: 1;
   border-radius: 31%;
-  background: var(--soal-red);
+  background: color-mix(in srgb, var(--tint) 65%, var(--color-paper));
   transform: rotate(-19deg);
 }
 .jsoal-hero-accents span:nth-child(2) {
   inset: 13% 0 auto auto;
   width: clamp(1rem, 2.6vw, 2.5rem);
   aspect-ratio: 1;
-  border: clamp(2px, .35vw, 5px) solid var(--soal-blue);
+  border: clamp(2px, .35vw, 5px) solid color-mix(in srgb, var(--tint) 45%, var(--color-paper));
   border-radius: 50%;
 }
 .jsoal-hero-accents span:nth-child(3) {
@@ -1882,7 +1870,7 @@ summary { list-style: none; }
   width: clamp(1.6rem, 4.3vw, 3.9rem);
   height: clamp(.45rem, 1vw, .95rem);
   border-radius: 100vw;
-  background: var(--soal-green);
+  background: color-mix(in srgb, var(--tint) 34%, var(--color-paper));
   transform: rotate(26deg);
 }
 .jsoal-hero-accents span:nth-child(4) {
@@ -1890,14 +1878,14 @@ summary { list-style: none; }
   width: clamp(1rem, 2.8vw, 2.65rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--soal-yellow);
+  background: color-mix(in srgb, var(--tint) 53%, var(--color-paper));
 }
 .jsoal-hero-features {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: .45rem 1.1rem;
-  color: #17283b;
+  color: var(--color-forest);
   font-size: clamp(.78rem, .71rem + .3vw, .96rem);
   font-weight: 700;
 }
@@ -1907,9 +1895,8 @@ summary { list-style: none; }
   width: .55rem;
   aspect-ratio: 1;
   border-radius: 35%;
-  background: var(--soal-green);
+  background: var(--tint);
 }
-.jsoal-hero-features span + span::before { background: var(--soal-blue); }
 
 /* TKA Racing */
 .tka-brand {
