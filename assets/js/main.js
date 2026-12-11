@@ -479,6 +479,7 @@
     var strokes = [];
     var activeStroke = null;
     var showHint = true;
+    var saveBtn = document.getElementById('wb-save-btn');
     var lastWidth = 0;
 
     function configureContext(ratio) {
@@ -569,6 +570,7 @@
       activeStroke.points.push({ x: p.nx, y: p.ny });
       ctx.lineTo(p.x, p.y);
       ctx.stroke();
+      if (saveBtn) saveBtn.disabled = false;
       e.preventDefault();
     }
 
@@ -600,6 +602,24 @@
         strokes = [];
         showHint = false;
         drawAll();
+        if (saveBtn) saveBtn.disabled = true;
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function () {
+        if (saveBtn.disabled) return;
+        var exportCanvas = document.createElement('canvas');
+        exportCanvas.width = canvas.width;
+        exportCanvas.height = canvas.height;
+        var exportContext = exportCanvas.getContext('2d');
+        exportContext.fillStyle = '#fff';
+        exportContext.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+        exportContext.drawImage(canvas, 0, 0);
+        var link = document.createElement('a');
+        link.download = 'papan-tulis-interaktiva.png';
+        link.href = exportCanvas.toDataURL('image/png');
+        link.click();
       });
     }
 
@@ -607,10 +627,7 @@
     window.addEventListener('resize', resizeCanvas);
   }
 
-  function initInteraktivaVideo(root) {
-    var player = root.querySelector('[data-interaktiva-video]');
-    if (!player) return;
-
+  function initInteraktivaVideo(player) {
     var poster = player.querySelector('.interaktiva-video-poster');
     var panel = player.closest('[data-tab-panel]');
     var videoId = player.dataset.interaktivaVideo;
@@ -619,6 +636,7 @@
     poster.addEventListener('click', function (event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (frame) return;
       frame = document.createElement('iframe');
       frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1';
       frame.title = poster.textContent.trim();
@@ -630,29 +648,197 @@
       frame.focus({ preventScroll: true });
     });
 
-    new MutationObserver(function () {
-      if (!frame || panel.classList.contains('active')) return;
-      frame.remove();
-      frame = null;
-      poster.hidden = false;
-    }).observe(panel, { attributeFilter: ['class'] });
+    if (panel) {
+      new MutationObserver(function () {
+        if (!frame || panel.classList.contains('active')) return;
+        frame.remove();
+        frame = null;
+        poster.hidden = false;
+      }).observe(panel, { attributeFilter: ['class'] });
+    }
 
     onLangHooks.push(function () {
       if (frame) frame.title = poster.textContent.trim();
     });
   }
 
+
+  function initInteraktivaQuiz(root, t) {
+    var quiz = root.querySelector('[data-interaktiva-quiz]');
+    if (!quiz) return;
+    var progress = quiz.querySelector('[data-quiz-progress]');
+    var question = quiz.querySelector('[data-quiz-question]');
+    var choices = quiz.querySelector('.interaktiva-quiz-options');
+    var options = Array.from(choices.querySelectorAll('button'));
+    var feedback = quiz.querySelector('[data-quiz-feedback]');
+    var next = quiz.querySelector('[data-quiz-next]');
+    var correctOptions = [1, 0, 2];
+    var index = 0;
+    var selected = null;
+    var score = 0;
+
+    function copy(key) {
+      return t('ux.interaktiva.' + key, '');
+    }
+
+    function render() {
+      var complete = index === correctOptions.length;
+      var answered = selected !== null;
+      var key = 'quiz.' + (index + 1);
+      var correct = correctOptions[index];
+      choices.hidden = complete;
+      progress.hidden = complete;
+      progress.textContent = copy('quizStep').replace('{current}', index + 1).replace('{total}', correctOptions.length);
+      question.textContent = complete
+        ? copy('quizScore').replace('{score}', score).replace('{total}', correctOptions.length)
+        : copy(key + '.question');
+      options.forEach(function (option, optionIndex) {
+        option.textContent = copy(key + '.option.' + (optionIndex + 1));
+        option.classList.toggle('is-correct', answered && optionIndex === correct);
+        option.classList.toggle('is-incorrect', answered && optionIndex === selected && selected !== correct);
+        if (answered) option.setAttribute('aria-disabled', 'true');
+        else option.removeAttribute('aria-disabled');
+      });
+      feedback.textContent = answered
+        ? copy(selected === correct ? 'quizCorrect' : 'quizIncorrect') + ' ' + copy(key + '.explanation')
+        : '';
+      next.hidden = !complete && !answered;
+      var nextKey = index === correctOptions.length - 1 ? 'quizFinish' : 'quizNext';
+      next.textContent = copy(complete ? 'quizRestart' : nextKey);
+    }
+
+    options.forEach(function (option, optionIndex) {
+      option.addEventListener('click', function () {
+        if (selected !== null) return;
+        selected = optionIndex;
+        if (selected === correctOptions[index]) score += 1;
+        render();
+      });
+    });
+    next.addEventListener('click', function () {
+      if (index === correctOptions.length) {
+        index = 0;
+        score = 0;
+      } else {
+        index += 1;
+      }
+      selected = null;
+      render();
+      question.focus();
+    });
+
+    render();
+    quiz.hidden = false;
+    onLangHooks.push(render);
+  }
+
+  function initInteraktivaMaterial(root, t) {
+    if (!root) return;
+    var picker = root.querySelector('[data-interaktiva-material]');
+    if (!picker) return;
+    var input = picker.querySelector('input');
+    var choose = picker.querySelector('.interaktiva-file-pick');
+    var preview = picker.querySelector('.interaktiva-file-preview');
+    var content = picker.querySelector('[data-file-content]');
+    var filename = picker.querySelector('.interaktiva-file-name');
+    var status = picker.querySelector('.interaktiva-file-status');
+    var open = picker.querySelector('a');
+    var clear = picker.querySelector('[data-i18n="ux.interaktiva.fileClear"]');
+    var types = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+    var objectUrl = '';
+    var message = '';
+    var selection = 0;
+
+    function renderStatus() {
+      status.textContent = message ? t('ux.interaktiva.' + message, '') : '';
+      var media = content.firstElementChild;
+      if (media) {
+        var label = t('ux.interaktiva.filePreview', '') + ' — ' + filename.textContent;
+        media.setAttribute(media.tagName === 'IMG' ? 'alt' : 'title', label);
+      }
+    }
+
+    function clearPreview() {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = '';
+      message = '';
+      content.replaceChildren();
+      filename.textContent = '';
+      preview.hidden = true;
+      open.removeAttribute('href');
+    }
+
+    async function showFile(file) {
+      if (!file) return;
+      var currentSelection = ++selection;
+      clearPreview();
+      var extension = file.name.split('.').pop().toLowerCase();
+      var mimeType = Object.hasOwn(types, extension) ? types[extension] : '';
+      try {
+        if (!mimeType || !file.size) throw new Error('Unsupported file');
+        if (mimeType === 'application/pdf' && await file.slice(0, 5).text() !== '%PDF-') {
+          throw new Error('Invalid PDF');
+        }
+        if (currentSelection !== selection) return;
+        var pdf = mimeType === 'application/pdf';
+        objectUrl = URL.createObjectURL(new Blob([file], { type: mimeType }));
+        var media = document.createElement(pdf ? 'iframe' : 'img');
+        media.src = objectUrl;
+        if (!pdf) await media.decode();
+        if (currentSelection !== selection) return;
+        content.append(media);
+        filename.textContent = file.name;
+        open.href = objectUrl;
+        preview.hidden = false;
+        message = 'fileReady';
+      } catch {
+        if (currentSelection !== selection) return;
+        clearPreview();
+        message = 'fileError';
+      }
+      renderStatus();
+    }
+
+    choose.addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () {
+      showFile(input.files[0]);
+      input.value = '';
+    });
+    choose.addEventListener('dragover', function (event) {
+      event.preventDefault();
+      choose.classList.add('is-dragging');
+    });
+    choose.addEventListener('dragleave', function () { choose.classList.remove('is-dragging'); });
+    choose.addEventListener('drop', function (event) {
+      event.preventDefault();
+      choose.classList.remove('is-dragging');
+      showFile(event.dataTransfer.files[0]);
+    });
+    clear.addEventListener('click', function () {
+      selection += 1;
+      clearPreview();
+      renderStatus();
+      choose.focus();
+    });
+
+    picker.hidden = false;
+    onLangHooks.push(renderStatus);
+  }
+
   function initInteraktivaInteractive() {
     var root = document.getElementById('interaktiva-multimedia');
     if (!root) return;
 
-    initInteraktivaVideo(root);
+    document.querySelectorAll('[data-interaktiva-video]').forEach(initInteraktivaVideo);
 
     function t(key, fallback) {
       var lang = safeGetLang();
       var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
       return dict[key] || fallback;
     }
+
+    initInteraktivaQuiz(root, t);
+    initInteraktivaMaterial(document.getElementById('alat-mengajar'), t);
 
     /* m2: Interactive infographic hotspots */
     var hotspotBtns = root.querySelectorAll('[data-pid-node]');
@@ -664,7 +850,8 @@
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-pid-node') === activeNode));
       });
       if (hotspotDetail) {
-        hotspotDetail.textContent = t('interaktiva.infoDesc' + activeNode, hotspotDetail.textContent);
+        var key = activeNode === '4' ? 'ux.interaktiva.cycleReturnBody' : 'interaktiva.infoDesc' + activeNode;
+        hotspotDetail.textContent = t(key, hotspotDetail.textContent);
       }
     }
 
