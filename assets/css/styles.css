@@ -1972,29 +1972,6 @@ summary { list-style: none; }
   .tka-preview-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
 }
 
-.tka-event {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: clamp(1.7rem, 4vw, 3.25rem);
-  padding: clamp(1.15rem, 3vw, 2rem);
-  border: 1px solid var(--color-gold);
-  border-radius: var(--radius-panel);
-  background: var(--color-lemon);
-}
-.tka-event h2 { color: var(--color-forest); font-size: 1rem; }
-.tka-event-date { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; }
-.tka-event time { color: var(--color-forest); font-size: clamp(1.45rem, 3vw, 2.2rem); font-weight: 750; }
-.tka-event-countdown, .tka-event-prize {
-  padding: .2rem .8rem;
-  border-radius: 100vw;
-  color: var(--color-forest);
-  background: var(--color-paper);
-  font-weight: 700;
-}
-.tka-event-prize { background: var(--color-gold); }
 .tka-benefits > .wrap { background: var(--color-lemon); }
 .tka-benefits .study-emblem { --emblem-bg: var(--color-lemon); }
 .tka-benefits .reference-benefit-grid li { background: var(--color-paper); border-top: 3px solid var(--color-gold); }
