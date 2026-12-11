@@ -699,8 +699,6 @@ summary { list-style: none; }
 }
 .product-evidence > img[src$="jelajah-soal-produk.png"] { aspect-ratio: 3 / 2; object-fit: cover; object-position: right center; }
 .product-evidence figcaption { color: var(--color-muted); font-size: .8125rem; margin-top: .55rem; }
-.shelf-books { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; align-items: end; justify-items: center; }
-.shelf-books img { width: 100%; max-width: 150px; aspect-ratio: 526 / 810; object-fit: cover; border-radius: 8px; }
 .steps-list { display: grid; list-style: none; padding: 0; margin: 0; gap: var(--site-gap); }
 .steps-list li { border: 1px solid var(--color-line); border-radius: var(--radius-media); padding: 1rem; background: var(--color-paper); }
 .steps-list h3 { color: var(--color-forest); font-size: 1.14rem; }
@@ -1296,30 +1294,14 @@ summary { list-style: none; }
   height: auto;
   margin-bottom: 1rem;
 }
-.baca-hero .reference-product-grid h1 { max-width: 18ch; color: var(--color-forest); }
+.baca-hero .reference-product-grid h1 { max-width: 18ch; color: var(--color-forest); text-wrap: balance; }
 .baca-hero-copy .actions { margin-top: 1.65rem; }
 .baca-hero-copy .action { padding-inline: clamp(1rem, 2.3vw, 1.8rem); }
-.baca-shelf {
-  padding: clamp(1.6rem, 6vw, 4.7rem) clamp(.8rem, 3.2vw, 2.4rem) clamp(1.25rem, 3vw, 2rem);
-  border-radius: clamp(1.5rem, 5vw, 4rem);
-  background: radial-gradient(ellipse at 50% 23%, var(--color-paper), transparent 64%), var(--baca-tint);
-}
-.baca-shelf .shelf-books { gap: clamp(.35rem, 1.6vw, 1.1rem); align-items: end; }
-.baca-shelf .shelf-books img {
-  max-width: 165px;
+.baca-hero-photo {
+  display: block;
+  width: 100%;
   height: auto;
-  aspect-ratio: auto;
-  border-radius: .3rem;
-  box-shadow: 0 .55rem 1.1rem color-mix(in srgb, var(--color-jeli-black) 18%, transparent);
-}
-.baca-shelf .shelf-books img:first-child { transform: rotate(-8deg); }
-.baca-shelf .shelf-books img:nth-child(2) { position: relative; z-index: 1; translate: 0 -.55rem; }
-.baca-shelf .shelf-books img:last-child { transform: rotate(8deg); }
-.baca-shelf figcaption {
-  margin-top: clamp(1.4rem, 3vw, 2.1rem);
-  color: var(--color-muted);
-  font-size: .875rem;
-  text-align: center;
+  border-radius: var(--radius-panel);
 }
 
 .baca-section-intro h2, .baca-flow h2 { color: var(--color-forest); }
@@ -2280,7 +2262,7 @@ summary { list-style: none; }
 .lms-hero-visual {
   position: relative;
   margin: 0;
-  padding-bottom: clamp(2.45rem, 6.5vw, 4.6rem);
+  padding-bottom: clamp(4.5rem, 11vw, 8.6rem);
 }
 .lms-classroom-photo {
   display: block;
