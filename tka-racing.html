@@ -18,9 +18,9 @@
 <meta content="TKA Racing — Tryout dan Persiapan TKA" name="twitter:title"/>
 <meta content="Kenali tryout TKA Racing di Jelajah Ilmu. Lihat tampilan soal dan reviu hasil simulasi, lalu temukan cara mengakses portal peserta atau mendaftar bersama sekolah." name="twitter:description"/>
 <link href="assets/css/theme.css" rel="stylesheet"/>
-<link href="assets/css/styles.css?v=tka-hero-actions-1" rel="stylesheet"/>
-<script defer="" src="assets/js/i18n.js?v=tka-hero-actions-1"></script>
-<script defer="" src="assets/js/main.js?v=tka-hero-actions-1"></script>
+<link href="assets/css/styles.css?v=tka-akses-1" rel="stylesheet"/>
+<script defer="" src="assets/js/i18n.js?v=tka-akses-1"></script>
+<script defer="" src="assets/js/main.js?v=tka-akses-1"></script>
 <script defer="" src="assets/js/vendor/lenis-1.3.30.min.js"></script>
 <script defer="" src="assets/js/smooth-scroll.js"></script>
 </head>
@@ -73,11 +73,11 @@
   <div class="wrap product-spread reference-product-grid">
     <div class="tka-hero-copy">
       <img class="tka-hero-logo" src="assets/images/logo-tka-jeli-compact.webp" width="384" height="146" alt="TKA Racing by Jelajah Ilmu" decoding="async">
-      <h1 data-i18n="ux.tka.hero">Siap Hadapi TKA Bersama TKA Racing!</h1>
-      <p data-i18n="ux.tka.intro">Latih kesiapan siswa melalui simulasi ujian dan tryout kompetitif nasional dari Intan Pariwara Edukasi. Tinjau kemampuan akademik per kompetensi dan raih kesempatan memenangkan hadiah utama tablet.</p>
+      <h1 data-i18n="ux.tka.hero">Latihan hari ini, lebih siap hadapi TKA</h1>
+      <p data-i18n="ux.tka.intro">TKA Racing adalah tryout dari Intan Pariwara Edukasi di platform Jelajah Ilmu. Kerjakan soal, lihat nilai per mata pelajaran, lalu pelajari pembahasannya.</p>
       <div class="actions">
         <a class="action primary" href="#simulasi-tka" data-i18n="ux.tka.try">Lihat Tampilan TKA</a>
-        <a class="action outline" href="https://tka.jelajahilmu.com/" data-i18n="ux.tka.heroPortal">Masuk portal peserta</a>
+        <a class="action outline" href="https://tka.jelajahilmu.com/" data-i18n="ux.tka.portal">Masuk portal peserta</a>
       </div>
     </div>
     <figure class="tka-hero-art">
@@ -115,14 +115,13 @@
 <section class="band tka-lab" id="simulasi-tka" aria-labelledby="tka-preview-title">
   <div class="wrap">
     <div class="section-intro">
-      <h2 id="tka-preview-title" data-i18n="ux.tka.lab">Simulasi CBT, Analisis Skor, dan Pembahasan</h2>
-      <p data-i18n="ux.tka.labIntro">Beralih antar tab untuk melihat layar ujian, contoh radar kompetensi, serta kunci dan pembahasan soal.</p>
+      <h2 id="tka-preview-title" data-i18n="ux.tka.lab">Tampilan Simulasi TKA</h2>
+      <p data-i18n="ux.tka.labIntro">Lihat cara peserta mengerjakan soal dan meninjau hasil lewat tangkapan layar simulasi TKA Jelajah Ilmu.</p>
     </div>
     <div class="tab-layout" data-tab-group>
-      <div class="tab-choices" role="tablist" aria-label="Pratinjau simulasi dan hasil TKA" data-i18n-aria="ux.tka.labTabs">
-        <button class="tab-choice active" role="tab" type="button" data-tab-target="cbt" aria-selected="true" data-i18n="ux.tka.questionTab">Simulasi CBT</button>
-        <button class="tab-choice" role="tab" type="button" data-tab-target="report" aria-selected="false" data-i18n="ux.tka.reportTab">Laporan Analisis Skor</button>
-        <button class="tab-choice" role="tab" type="button" data-tab-target="explain" aria-selected="false" data-i18n="ux.tka.explainTab">Kunci dan Pembahasan</button>
+      <div class="tab-choices" role="tablist" aria-label="Tampilan simulasi TKA" data-i18n-aria="ux.tka.labTabs">
+        <button class="tab-choice active" role="tab" type="button" data-tab-target="cbt" aria-selected="true" data-i18n="ux.tka.questionTab">Pengerjaan Soal</button>
+        <button class="tab-choice" role="tab" type="button" data-tab-target="report" aria-selected="false" data-i18n="ux.tka.reportTab">Reviu Hasil</button>
       </div>
       <div class="tab-content">
         <div class="tab-sheet active" data-tab-panel="cbt">
@@ -134,91 +133,20 @@
             </div>
             <img class="tka-preview-screen" src="assets/images/tka-racing-tampilan-soal.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Layar asli simulasi TKA dengan soal, pilihan jawaban, dan penghitung waktu." data-i18n-alt="ux.tka.questionAlt">
           </div>
-          <div class="tka-example">
-            <h4 data-i18n="ux.tka.sampleQuestionTitle">Contoh Soal Matematika</h4>
-            <p data-i18n="ux.tka.sampleQuestion">Sebuah taman berbentuk persegi panjang berukuran 18 m × 12 m. Di sekeliling taman dipasang lampu setiap 6 m. Berapa lampu yang diperlukan?</p>
-            <ul class="tka-example-choices" role="list">
-              <li>A. 8</li>
-              <li class="tka-correct-choice">B. 10 <strong data-i18n="ux.tka.correctChoice">Jawaban benar</strong></li>
-              <li>C. 12</li>
-              <li>D. 16</li>
-            </ul>
-          </div>
         </div>
         <div class="tab-sheet" data-tab-panel="report">
-          <h3 data-i18n="ux.tka.reportTitle">Peta Kompetensi Siswa</h3>
-          <p data-i18n="ux.tka.reportNote">Bandingkan skor per kompetensi untuk melihat kemampuan yang sudah kuat dan bagian yang perlu lebih banyak latihan.</p>
-          <figure class="tka-score-example">
-            <figcaption data-i18n="ux.tka.scoreExample">Contoh laporan · data ilustrasi, skala 0–100</figcaption>
-            <div class="tka-score-layout">
-              <div class="tka-radar" aria-hidden="true" style="--north: 84%; --east: 78%; --south: 70%; --west: 92%;"><span></span><span></span></div>
-              <dl class="tka-score-list">
-                <div><dt data-i18n="ux.tka.scoreReading">Pemahaman Bacaan</dt><dd>84</dd></div>
-                <div><dt data-i18n="ux.tka.scoreNumeracy">Numerasi</dt><dd>78</dd></div>
-                <div><dt data-i18n="ux.tka.scoreReasoning">Penalaran</dt><dd>70</dd></div>
-                <div><dt data-i18n="ux.tka.scoreProblem">Pemecahan Masalah</dt><dd>92</dd></div>
-              </dl>
+          <div class="tka-preview-layout">
+            <div class="tka-preview-copy">
+              <h3 data-i18n="ux.tka.reportTitle">Bandingkan Jawaban dengan Kunci</h3>
+              <p data-i18n="ux.tka.reportNote">Setelah simulasi selesai, buka reviu hasil untuk melihat jawabanmu dan kunci jawaban setiap soal.</p>
+              <a class="action outline compact" href="assets/images/tka-racing-reviu-hasil.webp" target="_blank" rel="noopener" data-i18n="ux.tka.enlarge">Perbesar Tampilan</a>
             </div>
-          </figure>
-        </div>
-        <div class="tab-sheet" data-tab-panel="explain">
-          <div class="tka-example">
-            <h3 data-i18n="ux.tka.sampleAnswer">Jawaban · B. 10 lampu</h3>
-            <ol>
-              <li data-i18n="ux.tka.sampleStep1">Hitung keliling taman, yaitu 2 × (18 + 12) = 60 meter.</li>
-              <li data-i18n="ux.tka.sampleStep2">Bagi keliling dengan jarak antarlampu. Hasilnya 60 ÷ 6 = 10 lampu.</li>
-              <li data-i18n="ux.tka.sampleStep3">Lintasan mengelilingi taman tertutup, sehingga titik awal dan titik akhir dihitung sebagai satu posisi.</li>
-            </ol>
-          </div>
-          <div class="tka-review-section">
-            <div class="tka-preview-layout">
-              <div class="tka-preview-copy">
-                <h3 data-i18n="ux.tka.reviewTitle">Bandingkan Jawaban dengan Kunci</h3>
-                <p data-i18n="ux.tka.reviewNote">Setelah simulasi selesai, buka reviu hasil untuk melihat jawabanmu dan kunci jawaban setiap soal.</p>
-                <a class="action outline compact" href="assets/images/tka-racing-reviu-hasil.webp" target="_blank" rel="noopener" data-i18n="ux.tka.enlarge">Perbesar Tampilan</a>
-              </div>
-              <img class="tka-preview-screen" src="assets/images/tka-racing-reviu-hasil.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Layar reviu hasil simulasi TKA yang membandingkan jawaban siswa dan kunci jawaban." data-i18n-alt="ux.tka.reportAlt">
-            </div>
+            <img class="tka-preview-screen" src="assets/images/tka-racing-reviu-hasil.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Layar reviu hasil simulasi TKA yang membandingkan jawaban siswa dan kunci jawaban." data-i18n-alt="ux.tka.reportAlt">
           </div>
         </div>
       </div>
     </div>
     <a class="tka-guide-link" href="https://www.youtube.com/watch?v=KotGHfDhK8w" target="_blank" rel="noopener noreferrer" data-i18n="ux.tka.guide">Tonton panduan simulasi TKA Racing</a>
-  </div>
-</section>
-
-<section class="band tone-paper reference-benefits tka-benefits" aria-labelledby="tka-benefits-title">
-  <div class="wrap">
-    <div class="section-intro">
-      <h2 id="tka-benefits-title" data-i18n="ux.tka.benefitsTitle">Latihan Terukur untuk Meraih Skor Terbaik</h2>
-    </div>
-    <ul class="steps-list reference-benefit-grid" role="list">
-      <li>
-        <span class="study-emblem emblem-classroom" aria-hidden="true"><span></span></span>
-        <h3 data-i18n="ux.tka.levelsTitle">Tersedia untuk SD, SMP, dan SMA/SMK</h3>
-        <p data-i18n="ux.tka.levels">Paket latihan menyesuaikan materi dan tingkat kesulitan di setiap jenjang.</p>
-      </li>
-      <li>
-        <span class="study-emblem emblem-display" aria-hidden="true"><span></span></span>
-        <h3 data-i18n="ux.tka.cbtTitle">Simulasi Ujian Berbasis Komputer</h3>
-        <p data-i18n="ux.tka.cbtText">Biasakan diri dengan antarmuka ujian, navigasi soal, dan penghitung waktu sebelum mengikuti TKA.</p>
-      </li>
-      <li>
-        <span class="study-emblem emblem-books" aria-hidden="true"><span></span></span>
-        <h3 data-i18n="ux.tka.standardsTitle">Soal Mengacu pada Kerangka TKA</h3>
-        <p data-i18n="ux.tka.standards">Soal dari Intan Pariwara melatih literasi, numerasi, dan penalaran sesuai jenjang.</p>
-      </li>
-      <li>
-        <span class="study-emblem emblem-news" aria-hidden="true"><span></span></span>
-        <h3 data-i18n="ux.tka.analysisTitle">Laporan Analisis Skor</h3>
-        <p data-i18n="ux.tka.analysis">Lihat kompetensi yang sudah dikuasai dan prioritaskan topik yang masih perlu pendampingan.</p>
-      </li>
-      <li>
-        <span class="study-emblem emblem-exam" aria-hidden="true"><span></span></span>
-        <h3 data-i18n="ux.tka.explainTitle">Kunci Jawaban dan Pembahasan</h3>
-        <p data-i18n="ux.tka.explain">Pelajari alasan di balik jawaban dan ikuti langkah penyelesaian untuk memperbaiki pemahaman.</p>
-      </li>
-    </ul>
   </div>
 </section>
 
@@ -256,7 +184,7 @@
         <div class="tka-access-card">
           <h3 data-i18n="ux.tka.participant">Sudah punya ID Tiket?</h3>
           <p data-i18n="ux.tka.participantText">Buka portal peserta dan masukkan ID Tiket yang kamu terima.</p>
-          <a class="action inverse compact" href="https://tka.jelajahilmu.com/" data-i18n="ux.tka.portal">Login Peserta (ID Tiket)</a>
+          <a class="action inverse compact" href="https://tka.jelajahilmu.com/" data-i18n="ux.tka.participantLogin">Login Peserta (ID Tiket)</a>
         </div>
         <div class="tka-access-card">
           <h3 data-i18n="ux.tka.school">Ingin ikut bersama sekolah?</h3>

@@ -1972,65 +1972,12 @@ summary { list-style: none; }
   .tka-preview-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
 }
 
-.tka-benefits > .wrap { background: var(--color-lemon); }
-.tka-benefits .study-emblem { --emblem-bg: var(--color-lemon); }
-.tka-benefits .reference-benefit-grid li { background: var(--color-paper); border-top: 3px solid var(--color-gold); }
-.tka-example, .tka-score-example {
-  margin: 1.35rem 0 0;
-  padding: clamp(.8rem, 2.4vw, 1.5rem);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-media);
-  background: var(--color-jeli-green-tint);
-}
-.tka-example h4, .tka-score-example figcaption { color: var(--color-forest); font-weight: 750; }
-.tka-example-choices { display: grid; gap: .55rem; margin: .95rem 0 0; padding: 0; list-style: none; }
-.tka-example-choices > li { padding: .55rem .75rem; border: 1px solid var(--color-line); border-radius: .7rem; background: var(--color-paper); }
-.tka-example-choices > .tka-correct-choice { border-color: var(--color-forest); color: var(--color-forest); font-weight: 750; }
-.tka-correct-choice strong { margin-inline-start: .4rem; font-size: .85rem; }
-.tka-review-section { margin-top: 1.5rem; }
-.tka-score-layout { display: grid; gap: 1rem; align-items: center; margin-top: .8rem; }
-.tka-radar {
-  position: relative;
-  justify-self: center;
-  width: min(100%, 13rem);
-  aspect-ratio: 1;
-  background: color-mix(in srgb, var(--color-forest) 17%, var(--color-paper));
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-}
-.tka-radar > span, .tka-radar::before, .tka-radar::after { position: absolute; inset: 0; }
-.tka-radar::before {
-  content: "";
-  inset: .15rem;
-  background: var(--color-paper);
-  clip-path: inherit;
-}
-.tka-radar > span:first-child {
-  clip-path: polygon(50% 12%, 88% 50%, 50% 88%, 12% 50%, 50% 12%, 50% 13%, 13% 50%, 50% 87%, 87% 50%, 50% 13%);
-  background: color-mix(in srgb, var(--color-forest) 26%, var(--color-paper));
-}
-.tka-radar > span:nth-child(2) {
-  background:
-    linear-gradient(90deg, transparent 49.7%, var(--color-line) 49.7% 50.3%, transparent 50.3%),
-    linear-gradient(0deg, transparent 49.7%, var(--color-line) 49.7% 50.3%, transparent 50.3%);
-}
-.tka-radar::after {
-  content: "";
-  background: color-mix(in srgb, var(--color-forest) 56%, transparent);
-  clip-path: polygon(50% calc(50% - var(--north) / 2), calc(50% + var(--east) / 2) 50%, 50% calc(50% + var(--south) / 2), calc(50% - var(--west) / 2) 50%);
-}
-.tka-score-list { display: grid; gap: .55rem; max-width: 32rem; margin: 0; }
-.tka-score-list > div { display: flex; justify-content: space-between; gap: .75rem; padding: .5rem .7rem; border-radius: .65rem; background: var(--color-paper); }
-.tka-score-list dd { margin: 0; color: var(--color-forest); font-weight: 750; }
 .tka-access-intro { margin: -0.35rem auto 1.3rem; text-align: center; }
 .tka-access-card .tka-shopee { color: var(--color-ink); background: var(--color-gold); }
 .tka-access-card .tka-shopee:hover { background: var(--color-jeli-yellow); }
 
-@media (min-width: 600px) {
-  .tka-score-layout { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
-  .tka-example-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (min-width: 900px) {
-  .tka-benefits .reference-benefit-grid, .tka-access-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tka-access-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Help centre */
