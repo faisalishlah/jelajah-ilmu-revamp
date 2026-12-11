@@ -950,6 +950,35 @@
       .replace(/"/g, '&quot;');
   }
 
+  function initTkaEvent() {
+    var date = document.querySelector('[data-tka-event-date]');
+    var countdown = document.querySelector('[data-tka-countdown]');
+    if (!date || !countdown) return;
+
+    var day = 24 * 60 * 60 * 1000;
+    var wibOffset = 7 * 60 * 60 * 1000;
+    var eventDay = Date.parse(date.dateTime) / day;
+    if (!Number.isFinite(eventDay)) return;
+    var midnightTimer;
+
+    function updateCountdown() {
+      var current = Date.now() + wibOffset;
+      var daysLeft = eventDay - Math.floor(current / day);
+      var lang = safeGetLang();
+      var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
+      var key = daysLeft > 1 ? 'daysLeft' : daysLeft === 1 ? 'oneDayLeft' : daysLeft === 0 ? 'today' : 'past';
+      var template = dict['ux.tka.' + key];
+      if (!template) return;
+      countdown.textContent = template.replace('{days}', new Intl.NumberFormat(lang).format(daysLeft));
+      countdown.hidden = false;
+      window.clearTimeout(midnightTimer);
+      if (daysLeft >= 0) midnightTimer = window.setTimeout(updateCountdown, day - current % day + 100);
+    }
+
+    onLangHooks.push(updateCountdown);
+    window.addEventListener('pageshow', updateCountdown);
+  }
+
   function initHelpPage() {
     var form = document.querySelector('[data-help-search]');
     if (!form || !window.JELI_I18N) return;
@@ -1531,6 +1560,7 @@
     initHelpPage();
     initHomeNewsStrip();
     initBeritaPage();
+    initTkaEvent();
     initLanguageSwitcher();
   });
 })();
