@@ -1938,6 +1938,53 @@ summary { list-style: none; }
   border-radius: clamp(.7rem, 2vw, 1.2rem);
 }
 .tka-guide-link { display: inline-block; margin-top: 1.2rem; color: var(--color-forest); }
+.tka-benefits { background: color-mix(in srgb, var(--color-lemon) 64%, var(--color-paper)); }
+.tka-benefits-layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.4rem, 4vw, 3.4rem);
+}
+.tka-benefits h2 {
+  max-width: 23ch;
+  color: var(--color-forest);
+  font-size: clamp(1.85rem, 3.15vw, 2.55rem);
+  text-wrap: pretty;
+}
+.tka-benefits-grid {
+  display: grid;
+  gap: .85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tka-benefit-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.8rem, 1.4vw, 1.15rem);
+  padding: clamp(1rem, 1.9vw, 1.55rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-media);
+  background: var(--color-paper);
+}
+.tka-benefit-card .study-emblem {
+  --emblem-bg: var(--color-lemon);
+  width: 2.9rem;
+  border-radius: .85rem;
+}
+.tka-benefit-card h3 {
+  font-size: clamp(1.05rem, .92rem + .4vw, 1.25rem);
+  font-weight: 700;
+  color: var(--color-forest);
+}
+.tka-benefit-card p { margin-top: .4rem; }
+@media (min-width: 660px) {
+  .tka-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .tka-benefits-layout { grid-template-columns: minmax(0, .46fr) minmax(0, 1fr); }
+}
+
 .tka-faq { padding-top: var(--band-padding); }
 .tka-faq .question a { display: inline-block; margin-top: .7rem; color: var(--color-forest); }
 
