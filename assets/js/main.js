@@ -782,28 +782,6 @@
     }
   }
 
-  /* Jelajah Baca Page: Shelf Filter */
-  function initJelajahBacaCatalog() {
-    var filterWrap = document.getElementById('jbaca-category-filter');
-    if (filterWrap) {
-      var books = document.querySelectorAll('[data-book-cat]');
-      filterWrap.querySelectorAll('[data-filter-cat]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var cat = btn.getAttribute('data-filter-cat');
-          filterWrap.querySelectorAll('[data-filter-cat]').forEach(function (b) {
-            var active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-pressed', String(active));
-          });
-          books.forEach(function (book) {
-            book.hidden = cat !== 'all' && book.getAttribute('data-book-cat') !== cat;
-          });
-        });
-      });
-      filterWrap.hidden = false;
-    }
-  }
-
   /* TKA Racing & Global Focus Trap */
   function dialogFocus(modal, close) {
     var returnTo;
@@ -1526,7 +1504,6 @@
     initWhiteboard();
     initInteraktivaInteractive();
     initJelajahSoalDialogs();
-    initJelajahBacaCatalog();
     initDemoModal();
     initHelpPage();
     initHomeNewsStrip();

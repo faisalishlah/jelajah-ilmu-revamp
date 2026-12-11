@@ -18,9 +18,9 @@
 <meta content="Jelajah Baca by Jelajah Ilmu — Perpustakaan Digital &amp; Ruang Karya Sekolah" name="twitter:title"/>
 <meta content="Jelajah Baca adalah perpustakaan digital sekolah dengan buku pelajaran berlisensi, peminjaman berbasis kursi baca, dan ruang untuk terbitan sekolah." name="twitter:description"/>
 <link href="assets/css/theme.css" rel="stylesheet"/>
-<link href="assets/css/styles.css?v=hero-perpustakaan-1" rel="stylesheet"/>
-<script defer="" src="assets/js/i18n.js?v=baca-copy-1"></script>
-<script defer="" src="assets/js/main.js?v=nav-seragam-1"></script>
+<link href="assets/css/styles.css?v=baca-fitur-1" rel="stylesheet"/>
+<script defer="" src="assets/js/i18n.js?v=baca-fitur-1"></script>
+<script defer="" src="assets/js/main.js?v=baca-fitur-1"></script>
 <script defer="" src="assets/js/vendor/lenis-1.3.30.min.js"></script>
 <script defer="" src="assets/js/smooth-scroll.js"></script>
 </head>
@@ -84,39 +84,6 @@
   </div>
 </section>
 
-<section class="band baca-collection" id="jbaca-showcase">
-  <div class="wrap">
-    <div class="section-intro split baca-section-intro">
-      <h2 data-i18n="ux.baca.catalogTitle">Jelajahi Koleksi Perpustakaan Digital</h2>
-      <p data-i18n="ux.baca.catalogIntro">Buku pelajaran tersusun menurut kelas dan mata pelajaran. Sekolah dapat menambahkan terbitannya sendiri, dan siswa bisa membaca karya klasik langsung dari rak.</p>
-    </div>
-    <div class="filter-list" id="jbaca-category-filter" role="group" aria-label="Kategori koleksi buku" data-i18n-aria="ux.baca.catalogFilters" hidden>
-      <button aria-pressed="true" class="filter-pill active" data-filter-cat="all" type="button"><span data-i18n="ux.baca.catalogAll">Semua Koleksi</span></button>
-      <button aria-pressed="false" class="filter-pill" data-filter-cat="textbook" type="button"><span data-i18n="ux.baca.catalogTextbooks">Buku Pelajaran</span></button>
-      <button aria-pressed="false" class="filter-pill" data-filter-cat="fiction" type="button"><span data-i18n="ux.baca.catalogClassics">Karya Klasik</span></button>
-      <button aria-pressed="false" class="filter-pill" data-filter-cat="reference" type="button"><span data-i18n="ux.baca.catalogSchool">Terbitan Sekolah</span></button>
-    </div>
-    <div class="baca-catalog-grid">
-      <article class="baca-book" data-book-cat="textbook">
-        <div class="baca-book-cover"><img alt="" src="assets/images/baca-lezat-dan-bergizi.webp" width="480" height="488" loading="lazy" decoding="async"/></div>
-        <div class="baca-book-copy"><p>Intan Pariwara Edukasi</p><h3>Lezat dan Bergizi</h3></div>
-      </article>
-      <article class="baca-book" data-book-cat="textbook">
-        <div class="baca-book-cover"><img alt="" src="assets/images/baca-ipas-v-sibi.webp" width="480" height="681" loading="lazy" decoding="async"/></div>
-        <div class="baca-book-copy"><p data-i18n="ux.baca.catalogGovernment">Buku pemerintah</p><h3>IPAS Kelas V (Edisi Revisi)</h3></div>
-      </article>
-      <article class="baca-book" data-book-cat="fiction">
-        <div class="baca-book-cover"><img alt="" src="assets/images/baca-malin-kundang-bip.webp" width="480" height="480" loading="lazy" decoding="async"/></div>
-        <div class="baca-book-copy"><p data-i18n="ux.baca.catalogClassics">Karya Klasik</p><h3>Malin Kundang</h3></div>
-      </article>
-      <article class="baca-book" data-book-cat="reference">
-        <div class="baca-book-cover"><img alt="" src="assets/images/baca-jejak-tanpa-akhir.webp" width="480" height="671" loading="lazy" decoding="async"/></div>
-        <div class="baca-book-copy"><p data-i18n="ux.baca.catalogStudentWork">Karya siswa · SMA Prestasi Prima</p><h3>Jejak Tanpa Akhir</h3></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="band tone-paper reference-benefits benefits-books baca-flow" id="cara-meminjam">
   <div class="wrap">
     <div class="section-intro"><h2 data-i18n="ux.baca.flowTitle">Langkah Mudah Meminjam dan Mengembalikan Buku Digital</h2></div>
@@ -159,6 +126,24 @@
       <div class="baca-seat-tiles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <figcaption data-i18n="ux.baca.seatCaption">Hingga 10 siswa bisa membaca buku berlisensi secara bersamaan.</figcaption>
     </figure>
+  </div>
+  <div class="wrap baca-borrowing-comparison">
+    <div class="baca-borrowing-card">
+      <h3 data-i18n="ux.baca.physicalLibrary">Peminjaman di Perpustakaan Fisik</h3>
+      <ul>
+        <li data-i18n="ux.baca.physicalAccess">Jumlah eksemplar bergantung pada stok fisik di rak.</li>
+        <li data-i18n="ux.baca.physicalReturn">Buku perlu dikembalikan ke perpustakaan.</li>
+        <li data-i18n="ux.baca.physicalHours">Peminjaman mengikuti jam layanan perpustakaan.</li>
+      </ul>
+    </div>
+    <div class="baca-borrowing-card baca-borrowing-digital">
+      <h3 data-i18n="ux.baca.digitalLibrary">Peminjaman Digital Jelajah Baca</h3>
+      <ul>
+        <li data-i18n="ux.baca.digitalAccess">Siswa bisa membaca dari sekolah atau rumah selama kursi baca tersedia.</li>
+        <li data-i18n="ux.baca.digitalReturn">Kursi baca tersedia lagi secara otomatis saat sesi membaca berakhir.</li>
+        <li data-i18n="ux.baca.digitalManagement">Admin dapat mengatur kode dan batas pinjam serta memantau buku yang dipinjam.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -213,6 +198,27 @@
         </figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="band tone-paper baca-publishing" id="terbitan-sekolah" aria-labelledby="baca-publishing-title">
+  <div class="wrap baca-pair">
+    <div class="baca-publishing-copy">
+      <h2 id="baca-publishing-title" data-i18n="ux.baca.publishingTitle">Tambahkan dan Publikasikan Karya Milik Sekolah</h2>
+      <p data-i18n="ux.baca.publishingBody">Terbitkan karya siswa dan guru di rak digital sekolah agar bisa dibaca warga sekolah.</p>
+      <ul class="baca-publishing-types" role="list">
+        <li data-i18n="ux.baca.publishingMagazine">Majalah sekolah</li>
+        <li data-i18n="ux.baca.publishingAnthology">Antologi karya siswa</li>
+        <li data-i18n="ux.baca.publishingModules">Modul dan bahan ajar guru</li>
+      </ul>
+    </div>
+    <figure class="baca-publishing-example">
+      <img src="assets/images/baca-jejak-tanpa-akhir.webp" alt="" width="480" height="671" loading="lazy" decoding="async">
+      <figcaption>
+        <p data-i18n="ux.baca.publishingExample">Karya siswa · SMA Prestasi Prima</p>
+        <strong>Jejak Tanpa Akhir</strong>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
