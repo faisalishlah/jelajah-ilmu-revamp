@@ -1594,22 +1594,11 @@ summary { list-style: none; }
 .interaktiva-wordmark { display: block; width: clamp(9rem, 15vw, 12rem); height: auto; margin-bottom: clamp(1rem, 2.5vw, 1.75rem); }
 .interaktiva-hero-copy .actions { margin-top: 1.6rem; }
 .interaktiva-home { min-width: 0; margin: 0; }
-.interaktiva-home-screen {
-  position: relative;
-  aspect-ratio: 310 / 190;
-  overflow: hidden;
-  border: clamp(.25rem, .6vw, .5rem) solid #202622;
-  border-radius: clamp(.65rem, 1.4vw, 1.25rem);
-  background: #202622;
-  box-shadow: 0 .9rem 2rem rgb(20 51 33 / .17);
-}
-.interaktiva-home-screen img {
-  position: absolute;
-  /* Align the app screen within its original Google Play screenshot. */
-  inset: -38.42% auto auto -31.29%;
-  width: 169.68%;
-  max-width: none;
+.interaktiva-hero-photo {
+  display: block;
+  width: 100%;
   height: auto;
+  border-radius: var(--radius-panel);
 }
 .interaktiva-home-features {
   display: flex;
