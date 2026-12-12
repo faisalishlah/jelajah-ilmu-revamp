@@ -106,6 +106,7 @@ window.JELI_BERITA = [
   },
   {
     id: 'jelajah-ilmu-rumah-pendidikan',
+    homeCover: 'assets/images/rumah-pendidikan-jeli.webp',
     category: 'News',
     dateId: '07 November 2025',
     dateEn: 'November 7, 2025',
@@ -128,7 +129,7 @@ window.JELI_BERITA = [
         <li><strong>Gim Edukasi:</strong> <em>Mengurutkan Pecahan dan Desimal</em>, <em>Kebahasaan dalam Teks Deskripsi</em>.</li>
         <li><strong>Lab Maya &amp; Video Interaktif:</strong> <em>Menentukan Resultan Gaya</em>, <em>Menjaga Kebersihan Rumah</em>, dan <em>Mekanisme Peredaran Darah Manusia</em>.</li>
       </ul>
-      <p>Situs resmi: <a href="https://rumah.pendidikan.go.id/ruang/mitra" target="_blank" rel="noopener noreferrer">rumah.pendidikan.go.id/ruang/mitra</a>, <a href="https://rumah.pendidikan.go.id/" target="_blank" rel="noopener noreferrer">rumah.pendidikan.go.id</a> &amp; <a href="https://partisipasi.pendidikan.go.id/" target="_blank" rel="noopener noreferrer">partisipasi.pendidikan.go.id</a>.</p>
+      <p>Portal resmi terkait: <strong>rumah.pendidikan.go.id/ruang/mitra</strong>, <strong>rumah.pendidikan.go.id</strong>, dan <strong>partisipasi.pendidikan.go.id</strong>.</p>
     `
   },
   {

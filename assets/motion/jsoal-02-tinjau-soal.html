@@ -1,0 +1,124 @@
+<!doctype html>
+<style>
+  html, body { height: 100%; margin: 0; background: transparent; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; user-select: none; }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+</style>
+<svg id="scene" viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg" lang="id" role="img" aria-label="Animasi tinjau dan sunting soal">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffba38"/>
+      <stop offset="100%" stop-color="#f39212"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2fc282"/>
+      <stop offset="100%" stop-color="#0c793f"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ba6ff"/>
+      <stop offset="100%" stop-color="#1e78e6"/>
+    </linearGradient>
+    <linearGradient id="coralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#e63946"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b7bff"/>
+      <stop offset="100%" stop-color="#6b46e5"/>
+    </linearGradient>
+    <linearGradient id="paperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef2f6"/>
+    </linearGradient>
+    <linearGradient id="darkFrame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b3648"/>
+      <stop offset="100%" stop-color="#18202c"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+
+  </defs>
+  <ellipse cx="220" cy="396" rx="146" ry="16" fill="url(#floorShadow)"/>
+
+      <g filter="url(#cardShadow)">
+        <rect x="86" y="64" width="248" height="304" rx="22" fill="url(#paperGrad)" stroke="#d9e3ec" stroke-width="2"/>
+        <rect x="118" y="102" width="136" height="16" rx="8" fill="#18673d"/>
+        <g id="c1"><rect x="118" y="144" width="32" height="32" rx="9" fill="#e2e8f0"/><path id="k1" d="M126 160 l6 6 11 -12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="154" width="136" height="12" rx="6" fill="#cbd5e1"/></g>
+        <g id="c2"><rect x="118" y="198" width="32" height="32" rx="9" fill="#e2e8f0"/><path id="k2" d="M126 214 l6 6 11 -12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="208" width="120" height="12" rx="6" fill="#cbd5e1"/></g>
+        <g id="c3"><rect x="118" y="252" width="32" height="32" rx="9" fill="#e2e8f0"/><path id="k3" d="M126 268 l6 6 11 -12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="262" width="140" height="12" rx="6" fill="#cbd5e1"/></g>
+        <rect x="118" y="310" width="184" height="24" rx="12" fill="#e6f7ee"/>
+      </g>
+      <g id="glass" filter="url(#softShadow)">
+        <circle cx="0" cy="0" r="44" fill="#e0f2fe" fill-opacity="0.72" stroke="url(#blueGrad)" stroke-width="11"/>
+        <line x1="33" y1="33" x2="66" y2="66" stroke="#1e78e6" stroke-width="14" stroke-linecap="round"/>
+      </g>
+</svg>
+<script>
+(() => {
+  const scene = document.getElementById("scene");
+  const motionPref = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const supportsObs = "IntersectionObserver" in window;
+  let inView = !supportsObs;
+  let rafId = null;
+  let elapsed = 0;
+  let lastTs = null;
+  const DURATION = 4.8;
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+  const easeOutBack = (t) => { const p = clamp01(t), c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  const easeInOut = (t) => { const p = clamp01(t); return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+  const seg = (t, a, b) => clamp01((t - a) / (b - a));
+
+
+      const c1 = document.querySelector("#c1 rect"), c2 = document.querySelector("#c2 rect"), c3 = document.querySelector("#c3 rect");
+      const k1 = document.getElementById("k1"), k2 = document.getElementById("k2"), k3 = document.getElementById("k3");
+      const glass = document.getElementById("glass");
+      function render(t) {
+        const s1 = seg(t, 0.5, 1.0), s2 = seg(t, 1.4, 1.9), s3 = seg(t, 2.3, 2.8);
+        c1.setAttribute("fill", s1 > 0.4 ? "#29b377" : "#e2e8f0"); k1.setAttribute("opacity", s1.toFixed(2));
+        c2.setAttribute("fill", s2 > 0.4 ? "#29b377" : "#e2e8f0"); k2.setAttribute("opacity", s2.toFixed(2));
+        c3.setAttribute("fill", s3 > 0.4 ? "#29b377" : "#e2e8f0"); k3.setAttribute("opacity", s3.toFixed(2));
+        let gx = 290, gy = 158;
+        if (t < 1.3) gy = 158;
+        else if (t < 2.2) gy = 158 + 54 * easeInOut(seg(t, 1.2, 1.6));
+        else if (t < 3.2) gy = 212 + 54 * easeInOut(seg(t, 2.1, 2.5));
+        else { const back = easeInOut(seg(t, 3.6, 4.4)); gy = 266 - 108 * back; }
+        glass.setAttribute("transform", `translate(${gx}, ${gy.toFixed(1)})`);
+      }
+
+  function tick(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.08, (ts - lastTs) / 1000);
+    lastTs = ts;
+    elapsed = (elapsed + dt) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(rafId);
+    if (motionPref.matches) { render(3.2); return; }
+    if (!inView || document.hidden) return;
+    lastTs = null;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  render(3.2);
+  if (supportsObs) {
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }).observe(scene);
+  }
+  document.addEventListener("visibilitychange", sync);
+  motionPref.addEventListener("change", sync);
+  sync();
+})();
+</script>

@@ -1,0 +1,119 @@
+<!doctype html>
+<style>
+  html, body { height: 100%; margin: 0; background: transparent; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; user-select: none; }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+</style>
+<svg id="scene" viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg" lang="id" role="img" aria-label="Animasi buat kuis dengan AI">
+  <defs>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.14"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffba38"/>
+      <stop offset="100%" stop-color="#f39212"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2fc282"/>
+      <stop offset="100%" stop-color="#0c793f"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ba6ff"/>
+      <stop offset="100%" stop-color="#1e78e6"/>
+    </linearGradient>
+    <linearGradient id="coralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#e63946"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b7bff"/>
+      <stop offset="100%" stop-color="#6b46e5"/>
+    </linearGradient>
+    <linearGradient id="paperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef2f6"/>
+    </linearGradient>
+    <linearGradient id="darkFrame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b3648"/>
+      <stop offset="100%" stop-color="#18202c"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+
+  </defs>
+  <ellipse cx="220" cy="396" rx="146" ry="16" fill="url(#floorShadow)"/>
+
+      <g id="cardBack" filter="url(#softShadow)">
+        <rect x="82" y="106" width="236" height="252" rx="22" fill="url(#paperGrad)" stroke="#d9e3ec" stroke-width="2"/>
+        <rect x="112" y="142" width="128" height="14" rx="7" fill="#18673d"/>
+        <g id="row1"><rect x="112" y="178" width="174" height="36" rx="10" fill="#e6f7ee"/><circle cx="132" cy="196" r="8" fill="#0c793f"/><rect x="150" y="191" width="114" height="10" rx="5" fill="#74c69d"/></g>
+        <g id="row2"><rect x="112" y="226" width="174" height="36" rx="10" fill="#eef4ff"/><circle cx="132" cy="244" r="8" fill="#3598ff"/><rect x="150" y="239" width="102" height="10" rx="5" fill="#93c5fd"/></g>
+        <g id="row3"><rect x="112" y="274" width="174" height="36" rx="10" fill="#fff4d6"/><circle cx="132" cy="292" r="8" fill="#f39212"/><rect x="150" y="287" width="120" height="10" rx="5" fill="#f7c46c"/></g>
+      </g>
+      <g id="aiOrb" filter="url(#cardShadow)">
+        <rect x="266" y="68" width="108" height="108" rx="28" fill="url(#purpleGrad)"/>
+        <path d="M320 92 L329 113 L350 122 L329 131 L320 152 L311 131 L290 122 L311 113 Z" fill="#ffffff"/>
+        <circle cx="348" cy="96" r="6" fill="#ffe066"/>
+      </g>
+</svg>
+<script>
+(() => {
+  const scene = document.getElementById("scene");
+  const motionPref = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const supportsObs = "IntersectionObserver" in window;
+  let inView = !supportsObs;
+  let rafId = null;
+  let elapsed = 0;
+  let lastTs = null;
+  const DURATION = 4.8;
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+  const easeOutBack = (t) => { const p = clamp01(t), c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  const easeInOut = (t) => { const p = clamp01(t); return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+  const seg = (t, a, b) => clamp01((t - a) / (b - a));
+
+
+      const r1 = document.getElementById("row1"), r2 = document.getElementById("row2"), r3 = document.getElementById("row3"), orb = document.getElementById("aiOrb");
+      function render(t) {
+        const p1 = easeOutBack(seg(t, 0.5, 1.3)), p2 = easeOutBack(seg(t, 1.2, 2.0)), p3 = easeOutBack(seg(t, 1.9, 2.7));
+        const bob = Math.sin(t * Math.PI * 2 / 2.4) * 7;
+        orb.setAttribute("transform", `translate(0, ${bob.toFixed(1)})`);
+        [ [r1, p1], [r2, p2], [r3, p3] ].forEach(([el, p]) => {
+          el.setAttribute("opacity", clamp01(p * 1.4).toFixed(3));
+          el.setAttribute("transform", `translate(${((1 - p) * -28).toFixed(1)}, 0)`);
+        });
+      }
+
+  function tick(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.08, (ts - lastTs) / 1000);
+    lastTs = ts;
+    elapsed = (elapsed + dt) % DURATION;
+    render(elapsed);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(rafId);
+    if (motionPref.matches) { render(3.2); return; }
+    if (!inView || document.hidden) return;
+    lastTs = null;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  render(3.2);
+  if (supportsObs) {
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }).observe(scene);
+  }
+  document.addEventListener("visibilitychange", sync);
+  motionPref.addEventListener("change", sync);
+  sync();
+})();
+</script>

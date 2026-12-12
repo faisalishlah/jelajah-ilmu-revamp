@@ -73,66 +73,12 @@
         <p data-i18n="help.intro">Temukan panduan masuk akun, mengikuti kelas, mengelola tugas, dan menggunakan eBook.</p>
       </div>
       <form class="help-search" role="search" data-help-search hidden>
+        <svg class="help-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" id="help-search" aria-label="Cari panduan bantuan" data-i18n-aria="help.searchLabel" placeholder="Cari panduan atau topik" data-i18n-placeholder="help.searchPlaceholder" autocomplete="off">
         <button class="action primary compact" type="submit" data-i18n="help.searchButton">Cari</button>
       </form>
     </div>
   </section>
-
-  <div class="wrap help-home" data-help-home>
-    <section aria-labelledby="help-browse-title">
-      <h2 id="help-browse-title" data-i18n="help.browse">Telusuri topik bantuan</h2>
-      <ul class="help-category-grid">
-        <li>
-          <a href="#topik-mulai">
-            <span class="study-emblem emblem-classroom" aria-hidden="true"><span></span></span>
-            <span data-i18n="help.group.start">Mulai menggunakan</span>
-          </a>
-        </li>
-        <li>
-          <a href="#topik-akun">
-            <span class="study-emblem emblem-exam" aria-hidden="true"><span></span></span>
-            <span data-i18n="help.group.account">Akun dan akses</span>
-          </a>
-        </li>
-        <li>
-          <a href="#topik-kelas">
-            <span class="study-emblem emblem-display" aria-hidden="true"><span></span></span>
-            <span data-i18n="help.group.classes">Kelas dan jadwal</span>
-          </a>
-        </li>
-        <li>
-          <a href="#topik-tugas">
-            <span class="study-emblem emblem-quiz" aria-hidden="true"><span></span></span>
-            <span data-i18n="help.group.assessment">Tugas dan penilaian</span>
-          </a>
-        </li>
-        <li>
-          <a href="#topik-bacaan">
-            <span class="study-emblem emblem-books" aria-hidden="true"><span></span></span>
-            <span data-i18n="help.group.resources">Bacaan dan komunikasi</span>
-          </a>
-        </li>
-        <li>
-          <a href="#topik-pembaruan">
-            <span class="study-emblem emblem-news" aria-hidden="true"><span></span></span>
-            <span data-i18n="help.group.updates">Pembaruan platform</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-    <section class="help-quick" aria-labelledby="help-quick-title">
-      <h2 id="help-quick-title" data-i18n="help.quick">Panduan cepat</h2>
-      <ul class="help-quick-list">
-        <li><a href="#panduan-registrasi-daftar"><span data-i18n="help.guide.registrasi.daftar.title">Bagaimana sekolah mendaftar?</span></a></li>
-        <li><a href="#panduan-kata-sandi-lupa"><span data-i18n="help.guide.kata-sandi.lupa.title">Bagaimana cara memulihkan ID masuk, email, atau kata sandi yang lupa?</span></a></li>
-        <li><a href="#panduan-pemecahan-masalah-akun-terkunci"><span data-i18n="help.guide.pemecahan-masalah.akun-terkunci.title">Bagaimana cara masuk kembali saat akun terkunci?</span></a></li>
-        <li><a href="#panduan-kelas-daring-gabung"><span data-i18n="help.guide.kelas-daring.gabung.title">Bagaimana siswa bergabung ke kelas daring?</span></a></li>
-        <li><a href="#panduan-tugas-kumpulkan"><span data-i18n="help.guide.tugas.kumpulkan.title">Bagaimana siswa mengumpulkan tugas?</span></a></li>
-        <li><a href="#panduan-ebook-akses-siswa"><span data-i18n="help.guide.ebook.akses-siswa.title">Bagaimana siswa membuka eBook?</span></a></li>
-      </ul>
-    </section>
-  </div>
 
   <div class="wrap help-content" id="help-results">
     <aside class="help-sidebar">
@@ -141,16 +87,19 @@
         <span data-i18n="help.topics">Daftar isi</span>
       </button>
       <nav class="help-toc" id="help-toc" aria-labelledby="help-topics-title" data-help-topics>
-        <a class="help-toc-back" href="#bantuan" data-i18n="help.allCategories">Semua kategori</a>
+        <a class="help-toc-overview" href="#bantuan" data-help-overview-link>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="help.overview">Semua topik &amp; panduan cepat</span>
+        </a>
         <section class="help-toc-group" id="topik-mulai" aria-labelledby="help-start" data-help-category>
-          <h3 id="help-start" data-i18n="help.group.start">Mulai menggunakan</h3>
+          <h3 id="help-start"><a href="#topik-mulai" data-i18n="help.group.start">Mulai menggunakan</a></h3>
           <ul role="list">
             <li><a href="#panduan-umum" data-i18n="help.topic.general">Dasar penggunaan</a></li>
             <li><a href="#panduan-registrasi" data-i18n="help.topic.registration">Pendaftaran sekolah</a></li>
           </ul>
         </section>
         <section class="help-toc-group" id="topik-akun" aria-labelledby="help-account" data-help-category>
-          <h3 id="help-account" data-i18n="help.group.account">Akun dan akses</h3>
+          <h3 id="help-account"><a href="#topik-akun" data-i18n="help.group.account">Akun dan akses</a></h3>
           <ul role="list">
             <li><a href="#panduan-kata-sandi" data-i18n="help.topic.password">Kata sandi</a></li>
             <li><a href="#panduan-pengaturan-dan-profil" data-i18n="help.topic.profile">Pengaturan profil</a></li>
@@ -158,7 +107,7 @@
           </ul>
         </section>
         <section class="help-toc-group" id="topik-kelas" aria-labelledby="help-classes" data-help-category>
-          <h3 id="help-classes" data-i18n="help.group.classes">Kelas dan jadwal</h3>
+          <h3 id="help-classes"><a href="#topik-kelas" data-i18n="help.group.classes">Kelas dan jadwal</a></h3>
           <ul role="list">
             <li><a href="#panduan-kelas-daring" data-i18n="help.topic.online">Kelas daring</a></li>
             <li><a href="#panduan-sesi-kelas-offline" data-i18n="help.topic.offline">Sesi kelas luring</a></li>
@@ -166,7 +115,7 @@
           </ul>
         </section>
         <section class="help-toc-group" id="topik-tugas" aria-labelledby="help-assessment" data-help-category>
-          <h3 id="help-assessment" data-i18n="help.group.assessment">Tugas dan penilaian</h3>
+          <h3 id="help-assessment"><a href="#topik-tugas" data-i18n="help.group.assessment">Tugas dan penilaian</a></h3>
           <ul role="list">
             <li><a href="#panduan-tugas" data-i18n="help.topic.assignments">Tugas</a></li>
             <li><a href="#panduan-lembar-ujian" data-i18n="help.topic.exams">Lembar ujian</a></li>
@@ -174,7 +123,7 @@
           </ul>
         </section>
         <section class="help-toc-group" id="topik-bacaan" aria-labelledby="help-resources" data-help-category>
-          <h3 id="help-resources" data-i18n="help.group.resources">Bacaan dan komunikasi</h3>
+          <h3 id="help-resources"><a href="#topik-bacaan" data-i18n="help.group.resources">Bacaan dan komunikasi</a></h3>
           <ul role="list">
             <li><a href="#panduan-ebook" data-i18n="help.topic.ebook">eBook</a></li>
             <li><a href="#panduan-chat-grup" data-i18n="help.topic.chat">Obrolan grup</a></li>
@@ -182,7 +131,7 @@
           </ul>
         </section>
         <section class="help-toc-group" id="topik-pembaruan" aria-labelledby="help-updates" data-help-category>
-          <h3 id="help-updates" data-i18n="help.group.updates">Pembaruan platform</h3>
+          <h3 id="help-updates"><a href="#topik-pembaruan" data-i18n="help.group.updates">Pembaruan platform</a></h3>
           <ul role="list">
             <li><a href="#panduan-rilis-fitur" data-i18n="help.topic.releases">Rilis fitur</a></li>
           </ul>
@@ -190,26 +139,83 @@
       </nav>
     </aside>
     <div class="help-reading" id="help-reading" tabindex="-1" data-help-reading>
+      <div class="help-home" data-help-home>
+        <section aria-labelledby="help-browse-title">
+          <h2 id="help-browse-title" data-i18n="help.browse">Telusuri topik bantuan</h2>
+          <ul class="help-category-grid">
+            <li>
+              <a href="#topik-mulai" data-cat-card="topik-mulai">
+                <span class="help-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+                <span class="help-cat-meta"><strong data-i18n="help.group.start">Mulai menggunakan</strong><small data-cat-sub></small></span>
+              </a>
+            </li>
+            <li>
+              <a href="#topik-akun" data-cat-card="topik-akun">
+                <span class="help-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></span>
+                <span class="help-cat-meta"><strong data-i18n="help.group.account">Akun dan akses</strong><small data-cat-sub></small></span>
+              </a>
+            </li>
+            <li>
+              <a href="#topik-kelas" data-cat-card="topik-kelas">
+                <span class="help-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+                <span class="help-cat-meta"><strong data-i18n="help.group.classes">Kelas dan jadwal</strong><small data-cat-sub></small></span>
+              </a>
+            </li>
+            <li>
+              <a href="#topik-tugas" data-cat-card="topik-tugas">
+                <span class="help-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+                <span class="help-cat-meta"><strong data-i18n="help.group.assessment">Tugas dan penilaian</strong><small data-cat-sub></small></span>
+              </a>
+            </li>
+            <li>
+              <a href="#topik-bacaan" data-cat-card="topik-bacaan">
+                <span class="help-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg></span>
+                <span class="help-cat-meta"><strong data-i18n="help.group.resources">Bacaan dan komunikasi</strong><small data-cat-sub></small></span>
+              </a>
+            </li>
+            <li>
+              <a href="#topik-pembaruan" data-cat-card="topik-pembaruan">
+                <span class="help-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="m18.4 5.6-2.1 2.1"/><path d="M21 12h-3"/><path d="m5.6 5.6 2.1 2.1"/><path d="M3 12h3"/><circle cx="12" cy="14" r="4"/><path d="M12 18v3"/></svg></span>
+                <span class="help-cat-meta"><strong data-i18n="help.group.updates">Pembaruan platform</strong><small data-cat-sub></small></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section class="help-quick" aria-labelledby="help-quick-title">
+          <h2 id="help-quick-title" data-i18n="help.quick">Panduan cepat</h2>
+          <div class="help-quick-accordion" data-help-quick-accordion></div>
+          <ul class="help-quick-list" data-help-quick-fallback>
+            <li><a href="#panduan-registrasi-daftar"><span data-i18n="help.guide.registrasi.daftar.title">Bagaimana sekolah mendaftar?</span></a></li>
+            <li><a href="#panduan-kata-sandi-lupa"><span data-i18n="help.guide.kata-sandi.lupa.title">Bagaimana cara memulihkan ID masuk, email, atau kata sandi yang lupa?</span></a></li>
+            <li><a href="#panduan-pemecahan-masalah-akun-terkunci"><span data-i18n="help.guide.pemecahan-masalah.akun-terkunci.title">Bagaimana cara masuk kembali saat akun terkunci?</span></a></li>
+            <li><a href="#panduan-kelas-daring-gabung"><span data-i18n="help.guide.kelas-daring.gabung.title">Bagaimana siswa bergabung ke kelas daring?</span></a></li>
+            <li><a href="#panduan-tugas-kumpulkan"><span data-i18n="help.guide.tugas.kumpulkan.title">Bagaimana siswa mengumpulkan tugas?</span></a></li>
+            <li><a href="#panduan-ebook-akses-siswa"><span data-i18n="help.guide.ebook.akses-siswa.title">Bagaimana siswa membuka eBook?</span></a></li>
+          </ul>
+        </section>
+      </div>
       <nav class="help-crumbs" aria-label="Jejak navigasi" data-i18n-aria="help.breadcrumb" data-help-crumbs hidden></nav>
       <section class="help-browse-view" aria-labelledby="help-browse-view-title" data-help-browse-view hidden>
-        <h2 id="help-browse-view-title" tabindex="-1"></h2>
+        <div class="help-view-head">
+          <h2 id="help-browse-view-title" tabindex="-1"></h2>
+          <span class="help-view-count" data-help-view-count></span>
+        </div>
+        <div class="help-subtopic-pills" data-help-subtopic-pills></div>
         <div data-help-browse-items></div>
       </section>
-      <article class="help-article" aria-labelledby="help-article-title" data-help-article hidden>
-        <h2 id="help-article-title" tabindex="-1"></h2>
-        <div class="help-article-body" data-help-article-body></div>
-      </article>
       <section class="help-search-results" aria-labelledby="help-search-results-title" data-help-search-results hidden>
-        <h2 id="help-search-results-title" tabindex="-1" data-i18n="help.resultsTitle">Hasil pencarian</h2>
         <div class="help-results-toolbar">
-          <p class="help-results-status" role="status" data-help-status></p>
+          <div>
+            <h2 id="help-search-results-title" tabindex="-1" data-i18n="help.resultsTitle">Hasil pencarian</h2>
+            <p class="help-results-status" role="status" data-help-status></p>
+          </div>
           <button class="help-clear" type="button" data-help-clear data-i18n="help.clear">Hapus pencarian</button>
         </div>
         <div class="help-empty" data-help-empty hidden>
           <p data-i18n="help.noResults">Panduan yang cocok belum ditemukan.</p>
           <p data-i18n="help.tryAgain">Coba kata kunci lain atau telusuri semua topik.</p>
         </div>
-        <ul class="help-match-list" data-help-matches></ul>
+        <div class="help-faq-stack" data-help-matches></div>
       </section>
       <div class="help-directory" data-help-directory>
         <section class="help-guide" id="panduan-umum" aria-labelledby="panduan-umum-judul" data-help-guide>
@@ -1030,12 +1036,15 @@
 
 <footer class="site-end">
   <section class="band tone-forest band-compact reference-contact" id="help-contact" aria-labelledby="help-contact-title">
-    <div class="wrap contact-panel">
-      <div>
-        <h2 id="help-contact-title" data-i18n="help.supportTitle">Masih membutuhkan bantuan?</h2>
-        <p data-i18n="help.supportBody">Ceritakan kendala dan langkah yang sudah Anda coba kepada tim dukungan Jelajah Ilmu.</p>
+    <div class="wrap">
+      <div class="contact-panel contact-panel-visual">
+        <div class="contact-copy">
+          <h2 id="help-contact-title" data-i18n="help.supportTitle">Masih membutuhkan bantuan?</h2>
+          <p data-i18n="help.supportBody">Ceritakan kendala dan langkah yang sudah Anda coba kepada tim dukungan Jelajah Ilmu.</p>
+          <a class="action primary" href="mailto:info@jelajahilmu.com" data-i18n="help.supportLink">Email tim dukungan</a>
+        </div>
+        <figure class="contact-character" aria-hidden="true"><img src="assets/images/footer-guru-cta.webp" width="720" height="720" alt="" loading="lazy" decoding="async"/></figure>
       </div>
-      <a class="action inverse" href="mailto:info@jelajahilmu.com" data-i18n="help.supportLink">Email tim dukungan</a>
     </div>
   </section>
   <div class="wrap">
