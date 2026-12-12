@@ -1009,12 +1009,45 @@
     var form = document.getElementById('demo-modal-form');
     var productSelect = document.getElementById('demo-product');
     var roleSelect = document.getElementById('demo-role');
+    var nameInput = document.getElementById('demo-name');
+    var schoolInput = document.getElementById('demo-school');
+    var emailLink = document.getElementById('demo-email-link');
     var title = document.getElementById('demo-modal-title');
     var intro = document.getElementById('demo-modal-intro');
-    var productField = productSelect.closest('div');
+    var productField = productSelect.closest('.demo-field') || productSelect.closest('div');
     var isTkaRegistration = false;
 
-    var focus = dialogFocus(modal, '[data-close-demo]');
+    var focus = dialogFocus(modal, '#demo-name');
+
+    function buildDemoMessage() {
+      var lang = safeGetLang();
+      var english = lang === 'en';
+      var translations = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
+      var defaultIntro = english
+        ? 'Hello Jelajah Ilmu team, I’d like to arrange a school demo.'
+        : 'Halo Tim Jelajah Ilmu, saya ingin menjadwalkan demo sekolah.';
+      var name = nameInput ? nameInput.value.trim() : '';
+      var school = schoolInput ? schoolInput.value.trim() : '';
+      var product = productSelect.selectedOptions[0] ? productSelect.selectedOptions[0].text : '';
+      var msg = [
+        (isTkaRegistration && translations['ux.tka.consultMessage']) || defaultIntro,
+        ''
+      ];
+      if (name) msg.push((english ? 'Name: ' : 'Nama: ') + name);
+      if (school) msg.push((english ? 'School: ' : 'Sekolah: ') + school);
+      if (product) msg.push((english ? 'Product: ' : 'Produk: ') + product);
+      if (roleSelect && roleSelect.value) msg.push((english ? 'Role: ' : 'Peran: ') + roleSelect.selectedOptions[0].text);
+      return msg.join('\n');
+    }
+
+    function syncEmailHref() {
+      if (!emailLink) return;
+      var english = safeGetLang() === 'en';
+      var subject = isTkaRegistration
+        ? (english ? 'TKA Racing School Registration Inquiry' : 'Konsultasi Pendaftaran TKA Racing Sekolah')
+        : (english ? 'School Demo Request — Jelajah Ilmu' : 'Permintaan Demo Sekolah — Jelajah Ilmu');
+      emailLink.href = 'mailto:info@jelajahilmu.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildDemoMessage());
+    }
 
     function openModal(trigger) {
       isTkaRegistration = trigger.hasAttribute('data-tka-registration');
@@ -1027,6 +1060,7 @@
       intro.dataset.i18n = isTkaRegistration ? 'ux.tka.consultIntro' : 'modal.subtitle';
       title.textContent = translations[title.dataset.i18n] || title.textContent;
       intro.textContent = translations[intro.dataset.i18n] || intro.textContent;
+      syncEmailHref();
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
       focus.enter(trigger);
@@ -1061,27 +1095,11 @@
     });
 
     if (form) {
+      form.addEventListener('input', syncEmailHref);
+      form.addEventListener('change', syncEmailHref);
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var lang = safeGetLang();
-        var english = lang === 'en';
-        var translations = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
-        var defaultIntro = english
-          ? 'Hello Jelajah Ilmu team, I’d like to arrange a school demo.'
-          : 'Halo Tim Jelajah Ilmu, saya ingin menjadwalkan demo sekolah.';
-        var name = document.getElementById('demo-name').value.trim();
-        var school = document.getElementById('demo-school').value.trim();
-        var product = productSelect.selectedOptions[0].text;
-        var msg = [
-          (isTkaRegistration && translations['ux.tka.consultMessage']) || defaultIntro,
-          '',
-          (english ? 'Name: ' : 'Nama: ') + name,
-          (english ? 'School: ' : 'Sekolah: ') + school,
-          (english ? 'Product: ' : 'Produk: ') + product
-        ];
-        if (roleSelect.value) msg.push((english ? 'Role: ' : 'Peran: ') + roleSelect.selectedOptions[0].text);
-
-        var waUrl = 'https://wa.me/628112659268?text=' + encodeURIComponent(msg.join('\n'));
+        var waUrl = 'https://wa.me/628112659268?text=' + encodeURIComponent(buildDemoMessage());
         window.open(waUrl, '_blank', 'noopener,noreferrer');
         closeModal();
       });
@@ -1957,6 +1975,68 @@
     if (isVisible) scheduleAuto();
   }
 
+  function initAboutHeroCounters() {
+    var items = Array.from(document.querySelectorAll('[data-about-counter]'));
+    if (!items.length) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasAnimated = false;
+
+    function formatValue(el, num) {
+      var lang = safeGetLang();
+      var locale = lang === 'en' ? 'en-US' : 'id-ID';
+      var suffix = lang === 'en'
+        ? (el.getAttribute('data-counter-suffix-en') || el.getAttribute('data-counter-suffix') || '')
+        : (el.getAttribute('data-counter-suffix-id') || el.getAttribute('data-counter-suffix') || '');
+      return new Intl.NumberFormat(locale).format(num) + suffix;
+    }
+
+    function renderFinal() {
+      items.forEach(function (el) {
+        var target = parseInt(el.getAttribute('data-about-counter'), 10) || 0;
+        el.textContent = formatValue(el, target);
+      });
+    }
+
+    function runAnimation() {
+      if (hasAnimated) return;
+      hasAnimated = true;
+      if (reducedMotion) {
+        renderFinal();
+        return;
+      }
+      var duration = 1150;
+      var start = performance.now();
+      function frame(now) {
+        var progress = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        items.forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-about-counter'), 10) || 0;
+          var current = progress < 1 ? Math.max(1, Math.round(target * eased)) : target;
+          el.textContent = formatValue(el, current);
+        });
+        if (progress < 1) requestAnimationFrame(frame);
+        else renderFinal();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    onLangHooks.push(renderFinal);
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            obs.disconnect();
+            runAnimation();
+          }
+        });
+      }, { threshold: 0.15 });
+      obs.observe(items[0].closest('.about-stats') || items[0]);
+    } else {
+      runAnimation();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initPageTransitions();
     initNavigation();
@@ -1965,6 +2045,7 @@
     initTabGroups();
     initImpactSequence();
     initTestimonials();
+    initAboutHeroCounters();
     initAboutTimeline();
     initWhiteboard();
     initInteraktivaInteractive();

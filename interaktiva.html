@@ -121,23 +121,24 @@
 
 <section class="band interaktiva-activities" id="interaktiva-multimedia">
   <div class="wrap">
-    <div class="section-intro">
+    <div class="section-intro reference-heading">
       <h2 data-i18n="ux.interaktiva.activities">Jelajahi Aktivitas Pembelajaran Interaktif</h2>
-      <p data-i18n="ux.interaktiva.activitiesIntro">Tonton cara hujan terbentuk, telusuri siklus air, lalu coba simulasi arus listrik dan kuis kelas.</p>
     </div>
     <div class="tab-layout" data-tab-group>
       <div class="tab-choices" role="tablist" aria-label="Jenis aktivitas kelas" data-i18n-aria="ux.interaktiva.activityTypes">
         <button class="tab-choice active" aria-selected="true" type="button" role="tab" data-tab-target="m1"><span data-i18n="ux.interaktiva.videoTab">Video Pembelajaran</span></button>
         <button class="tab-choice" aria-selected="false" type="button" role="tab" data-tab-target="m2"><span data-i18n="ux.interaktiva.diagramTab">Infografik Interaktif</span></button>
         <button class="tab-choice" aria-selected="false" type="button" role="tab" data-tab-target="m3"><span data-i18n="ux.interaktiva.simulationTab">Simulasi Virtual</span></button>
-        <button class="tab-choice" aria-selected="false" type="button" role="tab" data-tab-target="m4"><span data-i18n="ux.interaktiva.gameTab">Game &amp; Kuis Edukasi</span></button>
+        <button class="tab-choice" aria-selected="false" type="button" role="tab" data-tab-target="m4"><span data-i18n="ux.interaktiva.gameTab">Gim &amp; Kuis Edukasi</span></button>
       </div>
       <div class="tab-content">
         <div class="tab-sheet active" data-tab-panel="m1">
           <div class="interaktiva-activity-pair">
             <div class="interaktiva-activity-copy">
+              <span class="interaktiva-activity-tag" data-i18n="interaktiva.tagVideo">Contoh 1 · Video Kelas</span>
               <h3 data-i18n="ux.interaktiva.videoTitle">Bagaimana Hujan Terbentuk?</h3>
-              <p data-i18n="ux.interaktiva.videoBody">Tonton video siklus air dari Fendra Nugroho. Ajak siswa mencari tahu dari mana asal air hujan dan ke mana air mengalir setelah jatuh.</p>
+              <p data-i18n="ux.interaktiva.videoBody">Tonton video pembelajaran siklus air bersama siswa untuk mengamati dari mana asal air hujan dan ke mana air mengalir setelah jatuh.</p>
+              <!-- Ganti URL YouTube pada href & atribut data-interaktiva-video di bawah dengan tautan video resmi Anda -->
               <a class="action outline compact" href="https://www.youtube.com/watch?v=sIfr0ox8wiU" target="_blank" rel="noopener noreferrer" data-i18n="ux.interaktiva.bookYoutube">Buka di YouTube</a>
             </div>
             <div class="interaktiva-video" data-interaktiva-video="sIfr0ox8wiU">
@@ -150,8 +151,9 @@
         <div class="tab-sheet" data-tab-panel="m2">
           <div class="interaktiva-activity-pair">
             <div class="interaktiva-activity-copy">
+              <span class="interaktiva-activity-tag" data-i18n="interaktiva.tagInfo">Contoh 2 · IPAS Kelas V</span>
               <h3 data-i18n="ux.interaktiva.diagramTitle">Ikuti Perjalanan Satu Tetes Air</h3>
-              <p data-i18n="ux.interaktiva.diagramBody">Pilih setiap tahap untuk melihat bagaimana air bergerak dari permukaan bumi, membentuk awan, lalu kembali lagi.</p>
+              <p data-i18n="ux.interaktiva.diagramBody">Pilih setiap tahap di samping untuk melihat bagaimana air bergerak dari permukaan bumi, membentuk awan, lalu kembali lagi.</p>
             </div>
             <div class="pid-stage"><div class="pid-hotspots" role="group"><button aria-pressed="true" class="pid-hotspot-btn" data-pid-node="1" type="button"><span data-i18n="interaktiva.infoNode1">1. Penguapan (Evaporasi)</span></button><button aria-pressed="false" class="pid-hotspot-btn" data-pid-node="2" type="button"><span data-i18n="interaktiva.infoNode2">2. Pengembunan (Kondensasi)</span></button><button aria-pressed="false" class="pid-hotspot-btn" data-pid-node="3" type="button"><span data-i18n="interaktiva.infoNode3">3. Hujan (Presipitasi)</span></button><button aria-pressed="false" class="pid-hotspot-btn" data-pid-node="4" type="button"><span data-i18n="ux.interaktiva.cycleReturn">4. Aliran dan Peresapan</span></button></div><div aria-live="polite" class="pid-detail-box" data-i18n="interaktiva.infoDesc1" id="pid-hotspot-detail">Energi matahari menghangatkan permukaan air laut dan danau sehingga berubah menjadi uap air.</div></div>
           </div>
@@ -159,8 +161,9 @@
         <div class="tab-sheet" data-tab-panel="m3">
           <div class="interaktiva-activity-pair">
             <div class="interaktiva-activity-copy">
+              <span class="interaktiva-activity-tag" data-i18n="interaktiva.tagSim">Contoh 3 · IPA Fisika</span>
               <h3 data-i18n="ux.interaktiva.simulationTitle">Hukum Ohm dan Arus Listrik</h3>
-              <p data-i18n="ux.interaktiva.simulationBody">Pertahankan hambatan di 4 Ω. Bandingkan arus ketika tegangan diatur ke 6 V dan 12 V.</p>
+              <p data-i18n="ux.interaktiva.simulationBody">Geser pengatur tegangan dan hambatan untuk melihat perubahan arus dan nyala lampu secara langsung di depan kelas.</p>
             </div>
             <div class="pid-stage"><strong class="interaktiva-sim-formula">I = V ÷ R</strong><div class="pid-sim-controls"><label class="pid-slider-field"><span data-i18n="interaktiva.simVolt">Tegangan (V)</span><input id="pid-volt-slider" max="12" min="3" step="1" type="range" value="6"/><span id="pid-volt-val">6 V</span></label><label class="pid-slider-field"><span data-i18n="interaktiva.simOhm">Hambatan (Ω)</span><input id="pid-ohm-slider" max="10" min="2" step="1" type="range" value="4"/><span id="pid-ohm-val">4 Ω</span></label></div><div class="pid-sim-readout"><span><span data-i18n="interaktiva.simCurrentLabel">Arus Terukur:</span> <span id="pid-amp-val">1.50 A</span></span><span aria-hidden="true" class="pid-bulb" id="pid-bulb-indicator"></span></div></div>
           </div>
@@ -168,6 +171,7 @@
         <div class="tab-sheet" data-tab-panel="m4">
           <div class="interaktiva-activity-pair">
             <div class="interaktiva-activity-copy">
+              <span class="interaktiva-activity-tag" data-i18n="interaktiva.tagQuiz">Contoh 4 · Evaluasi Cepat</span>
               <h3 data-i18n="ux.interaktiva.gameTitle">Kuis Siklus Air</h3>
               <p data-i18n="ux.interaktiva.gameBody">Jawab tiga soal bersama dan bahas alasannya setelah setiap jawaban.</p>
               <details class="interaktiva-wheel">
@@ -203,42 +207,59 @@
     </div>
     <div class="interaktiva-tools-grid">
       <article class="interaktiva-tool-card">
-        <h3 data-i18n="ux.interaktiva.bookTitle">Buku Digital dengan Fitur Anotasi Interaktif</h3>
-        <p data-i18n="ux.interaktiva.bookBody">Sorot bagian yang sedang dibahas, gambar di halaman, atau beri penanda agar mudah ditemukan kembali.</p>
-        <div class="interaktiva-video interaktiva-tool-media" data-interaktiva-video="Kivl6JWXrRY">
-          <a class="interaktiva-video-poster" href="https://www.youtube.com/watch?v=Kivl6JWXrRY" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/interaktiva-play.png" alt="" width="1052" height="592" loading="lazy" decoding="async">
-            <span class="interaktiva-video-label"><span data-i18n="ux.interaktiva.bookVideo">Lihat Demo Penggunaan</span></span>
-          </a>
+        <div class="interaktiva-tool-head">
+          <span class="interaktiva-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg></span>
+          <div>
+            <h3 data-i18n="ux.interaktiva.bookTitle">Buku Digital dengan Fitur Anotasi</h3>
+            <p data-i18n="ux.interaktiva.bookBody">Sorot bagian yang sedang dibahas, gambar di halaman, atau beri penanda agar mudah ditemukan kembali.</p>
+          </div>
         </div>
-        <a class="action outline compact" href="https://www.youtube.com/watch?v=Kivl6JWXrRY" target="_blank" rel="noopener noreferrer" data-i18n="ux.interaktiva.bookYoutube">Buka di YouTube</a>
+        <div class="interaktiva-tool-frame">
+          <img class="interaktiva-tool-media" src="assets/images/interaktiva-play.png" alt="Tampilan buku digital Interaktiva dengan alat anotasi" width="1052" height="592" loading="lazy" decoding="async">
+        </div>
       </article>
 
       <article class="interaktiva-tool-card">
-        <h3 data-i18n="ux.interaktiva.slidesTitle">PowerPoint Siap Tayang</h3>
-        <p data-i18n="ux.interaktiva.slidesBody">Gunakan contoh presentasi IPAS kelas V untuk membahas siklus air dan mengamati pengembunan di luar gelas dingin.</p>
-        <img class="interaktiva-tool-media" src="assets/images/interaktiva-siklus-air.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Slide pembuka Siklus Air untuk IPAS kelas V dengan ilustrasi awan dan hujan." data-i18n-alt="ux.interaktiva.slidesAlt">
+        <div class="interaktiva-tool-head">
+          <span class="interaktiva-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+          <div>
+            <h3 data-i18n="ux.interaktiva.slidesTitle">PowerPoint Siap Tayang</h3>
+            <p data-i18n="ux.interaktiva.slidesBody">Gunakan contoh presentasi IPAS kelas V untuk membahas siklus air bersama siswa di kelas.</p>
+          </div>
+        </div>
+        <div class="interaktiva-tool-frame">
+          <img class="interaktiva-tool-media" src="assets/images/interaktiva-siklus-air.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Slide pembuka Siklus Air untuk IPAS kelas V dengan ilustrasi awan dan hujan." data-i18n-alt="ux.interaktiva.slidesAlt">
+        </div>
         <a class="action outline compact" href="assets/materi/interaktiva-siklus-air.pptx" download data-i18n="ux.interaktiva.slidesDownload">Unduh PowerPoint Siklus Air</a>
       </article>
 
       <article class="interaktiva-tool-card">
-        <h3 data-i18n="ux.interaktiva.moduleTitle">Modul Ajar Siap Pakai</h3>
-        <p data-i18n="ux.interaktiva.moduleBody">Gunakan alur berikut untuk memandu satu pertemuan tentang siklus air.</p>
-        <details class="interaktiva-module">
-          <summary data-i18n="ux.interaktiva.moduleSummary">IPAS Kelas V · Siklus Air · 35 Menit</summary>
-          <h4 data-i18n="ux.interaktiva.moduleGoalTitle">Tujuan</h4>
-          <p data-i18n="ux.interaktiva.moduleGoal">Siswa dapat menjelaskan penguapan, pengembunan, dan hujan, lalu menggambar bagaimana air kembali ke permukaan.</p>
-          <ol>
+        <div class="interaktiva-tool-head">
+          <span class="interaktiva-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
+          <div>
+            <h3 data-i18n="ux.interaktiva.moduleTitle">Modul Ajar Siap Pakai</h3>
+            <p data-i18n="ux.interaktiva.moduleBody">Contoh alur terstruktur untuk memandu satu pertemuan kelas (35 menit).</p>
+          </div>
+        </div>
+        <div class="interaktiva-module-card">
+          <p class="interaktiva-module-meta" data-i18n="ux.interaktiva.moduleSummary">IPAS Kelas V · Siklus Air · 35 Menit</p>
+          <p class="interaktiva-module-goal" data-i18n="ux.interaktiva.moduleGoal">Siswa dapat menjelaskan penguapan, pengembunan, dan hujan, lalu menggambar bagaimana air kembali ke permukaan.</p>
+          <ol class="interaktiva-module-steps">
             <li data-i18n="ux.interaktiva.moduleStart">5 menit. Minta siswa menceritakan apa yang terjadi pada genangan setelah matahari terbit.</li>
-            <li data-i18n="ux.interaktiva.moduleExplore">20 menit. Tonton video, bahas urutan pada infografik, lalu amati titik air di luar gelas berisi es.</li>
+            <li data-i18n="ux.interaktiva.moduleExplore">20 menit. Bahas urutan infografik siklus air, lalu amati titik air di luar gelas berisi es.</li>
             <li data-i18n="ux.interaktiva.moduleCheck">10 menit. Kerjakan kuis, lalu minta siswa memberi label pada gambar siklus air mereka.</li>
           </ol>
-        </details>
+        </div>
       </article>
 
       <article class="interaktiva-tool-card">
-        <h3 data-i18n="ux.interaktiva.fileTitle">Tampilkan Materi dari Laptop</h3>
-        <p data-i18n="ux.interaktiva.fileBody">Buka materi di browser pada PID atau laptop yang terhubung ke PID. Simpan slide PowerPoint sebagai PDF untuk melihat pratinjaunya.</p>
+        <div class="interaktiva-tool-head">
+          <span class="interaktiva-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+          <div>
+            <h3 data-i18n="ux.interaktiva.fileTitle">Tampilkan Materi dari Laptop</h3>
+            <p data-i18n="ux.interaktiva.fileBody">Buka file PDF atau gambar langsung dari perangkat guru untuk ditampilkan di layar PID.</p>
+          </div>
+        </div>
         <div class="interaktiva-material" data-interaktiva-material hidden>
           <button class="interaktiva-file-pick" type="button" aria-describedby="interaktiva-file-hint" data-i18n="ux.interaktiva.fileChoose">Pilih atau Seret File PDF atau Gambar</button>
           <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" hidden>
@@ -256,17 +277,53 @@
       </article>
 
       <article class="interaktiva-tool-card interaktiva-board-card" id="papan-tulis">
-        <h3 data-i18n="ux.interaktiva.whiteboardTitle">Coba Papan Tulis Digital</h3>
-        <p data-i18n="ux.interaktiva.whiteboardBody">Pilih warna, gambar dengan jari atau mouse, lalu unduh hasilnya sebagai PNG.</p>
+        <div class="interaktiva-tool-head">
+          <span class="interaktiva-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg></span>
+          <div>
+            <h3 data-i18n="ux.interaktiva.whiteboardTitle">Coba Papan Tulis Digital</h3>
+            <p data-i18n="ux.interaktiva.whiteboardBody">Pilih warna, gambar dengan jari atau mouse, lalu unduh hasilnya sebagai PNG.</p>
+          </div>
+        </div>
         <div class="canvas-panel"><div class="filter-list"><button aria-label="Pena hijau" aria-pressed="true" class="pen-choice active" data-i18n-aria="ux.interaktiva.greenPen" data-wb-color="green" type="button"></button><button aria-label="Pena biru" aria-pressed="false" class="pen-choice" data-i18n-aria="ux.interaktiva.bluePen" data-wb-color="blue" type="button"></button><button aria-label="Pena merah" aria-pressed="false" class="pen-choice" data-i18n-aria="ux.interaktiva.redPen" data-wb-color="red" type="button"></button><button aria-label="Pena hitam" aria-pressed="false" class="pen-choice" data-i18n-aria="ux.interaktiva.blackPen" data-wb-color="black" type="button"></button><button class="action outline compact" id="wb-clear-btn" type="button"><span data-i18n="interaktiva.wbClear">Bersihkan Papan</span></button><button class="action outline compact" id="wb-save-btn" type="button" disabled data-i18n="ux.interaktiva.whiteboardSave">Unduh PNG</button></div><canvas aria-label="Kanvas demo papan tulis" data-i18n-aria="ux.interaktiva.whiteboardLabel" id="interaktiva-wb"></canvas></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band tone-paper interaktiva-faq" id="pertanyaan-umum" aria-labelledby="interaktiva-faq-title">
+<section class="band tone-forest interaktiva-comfort" id="keunggulan-interaktiva" aria-labelledby="interaktiva-comfort-title">
   <div class="wrap">
-    <div class="interaktiva-faq-inner">
+    <div class="section-intro reference-heading">
+      <h2 id="interaktiva-comfort-title" data-i18n="interaktiva.comfort.title">Dirancang Khusus untuk Kenyamanan Mengajar di Depan Kelas</h2>
+    </div>
+    <div class="interaktiva-comfort-grid">
+      <article class="interaktiva-comfort-card">
+        <h3 data-i18n="interaktiva.comfort.c1Title">Khusus Papan Interaktif Digital</h3>
+        <p data-i18n="interaktiva.comfort.c1Body">Antarmuka tombol besar &amp; navigasi layar sentuh yang responsif saat digunakan berdiri di depan kelas.</p>
+      </article>
+      <article class="interaktiva-comfort-card">
+        <h3 data-i18n="interaktiva.comfort.c2Title">Materi Pembelajaran Lengkap</h3>
+        <p data-i18n="interaktiva.comfort.c2Body">Seluruh buku digital, multimedia, simulasi, dan modul ajar terkurasi rapi dalam satu aplikasi.</p>
+      </article>
+      <article class="interaktiva-comfort-card">
+        <h3 data-i18n="interaktiva.comfort.c3Title">Bebas Unggah Konten Sendiri</h3>
+        <p data-i18n="interaktiva.comfort.c3Body">Fleksibilitas penuh menggabungkan materi resmi Intan Pariwara dengan bahan ajar mandiri guru.</p>
+      </article>
+      <article class="interaktiva-comfort-card">
+        <h3 data-i18n="interaktiva.comfort.c4Title">Praktis &amp; Hemat Waktu</h3>
+        <p data-i18n="interaktiva.comfort.c4Body">Tidak perlu buka-tutup banyak jendela aplikasi atau kabel yang merepotkan saat jam pelajaran berlangsung.</p>
+      </article>
+    </div>
+    <div class="interaktiva-pricing-card">
+      <p class="interaktiva-price"><strong>Rp1.700.000</strong> <span data-i18n="interaktiva.comfort.perAccount">/akun</span></p>
+      <p class="interaktiva-price-desc" data-i18n="interaktiva.comfort.priceDesc">Akses penuh seluruh materi multimedia, simulasi virtual, buku digital, papan tulis interaktif, serta fitur unggah materi mandiri.</p>
+      <button class="action primary" type="button" data-open-demo="interaktiva" data-i18n="interaktiva.comfort.cta">Dapatkan Sekarang &amp; Jadwalkan Demo</button>
+    </div>
+  </div>
+</section>
+
+<section class="band tone-paper site-faq" id="pertanyaan-umum" aria-labelledby="interaktiva-faq-title">
+  <div class="wrap">
+    <div class="site-faq-panel">
       <h2 id="interaktiva-faq-title" data-i18n="ux.interaktiva.faq">Pertanyaan Umum Interaktiva</h2>
       <div class="questions">
         <details class="question">
@@ -285,7 +342,7 @@
           <summary data-i18n="ux.interaktiva.q3">Bagaimana cara mendapatkan aplikasi Interaktiva?</summary>
           <div>
             <p data-i18n="ux.interaktiva.a3">Cari Interaktiva by Jelajah Ilmu di Google Play.</p>
-            <a class="action outline" data-i18n="ux.play" href="https://play.google.com/store/apps/details?id=com.mysecondteacher.tv.indonesia&amp;hl=id" target="_blank" rel="noopener noreferrer">Lihat di Google Play</a>
+            <a class="action outline compact" data-i18n="ux.play" href="https://play.google.com/store/apps/details?id=com.mysecondteacher.tv.indonesia&amp;hl=id" target="_blank" rel="noopener noreferrer">Lihat di Google Play</a>
           </div>
         </details>
       </div>
@@ -300,17 +357,58 @@
 </div><div class="footer-access"><h2 data-i18n="footer.colAccess">Akses cepat</h2><ul><li><a data-i18n="footer.linkLoginJeli" href="https://app.jelajahilmu.com/login" rel="noopener noreferrer" target="_blank">Login Jelajah Ilmu</a></li><li><a data-i18n="footer.linkAppSoal" href="https://jelajahsoal.com" rel="noopener noreferrer" target="_blank">Buat Kuis Jelajah Soal</a></li><li><a data-i18n="footer.linkLoginBaca" href="https://app.jelajahbaca.com/login" rel="noopener noreferrer" target="_blank">Login Jelajah Baca</a></li><li><a data-i18n="footer.linkPortalTka" href="https://tka.jelajahilmu.com/" rel="noopener noreferrer" target="_blank">Portal Peserta TKA Racing</a></li><li><a data-i18n="footer.linkCatalog" href="https://intanpariwaraedukasi.com/#etalase" rel="noopener noreferrer" target="_blank">Etalase Buku &amp; Solusi IPE</a></li></ul></div><div class="footer-products"><h2 data-i18n="footer.colProducts">Produk</h2><ul><li><a data-i18n="nav.jeli" href="jelajah-ilmu.html">Jelajah Ilmu</a></li><li><a data-i18n="nav.interaktiva" href="interaktiva.html">Interaktiva</a></li><li><a data-i18n="nav.soal" href="jelajah-soal.html">Jelajah Soal</a></li><li><a data-i18n="nav.baca" href="jelajah-baca.html">Jelajah Baca</a></li><li><a data-i18n="nav.tka" href="tka-racing.html">TKA Racing</a></li></ul></div><div class="footer-contact"><h2 data-i18n="footer.colContact">Kontak</h2><ul><li><a data-i18n="footer.waBtn" href="https://wa.me/628112659268">Chat WhatsApp Konsultan</a></li><li><a href="mailto:info@jelajahilmu.com">info@jelajahilmu.com</a></li></ul></div></div>
 <div class="footer-base"><span>© <span data-i18n="new.copyright">Jelajah Ilmu · Intan Pariwara Edukasi</span></span><nav aria-label="Navigasi footer" class="footer-pages" data-i18n-aria="footer.navigation"><a data-i18n="nav.home" href="index.html">Beranda</a><a data-i18n="nav.about" href="tentang.html">Tentang</a><a data-i18n="nav.news" href="berita.html">Berita</a><a data-i18n="new.help" href="bantuan.html">Bantuan</a></nav></div></div></footer>
 <div aria-describedby="demo-modal-intro" aria-labelledby="demo-modal-title" aria-modal="true" class="overlay" id="demo-modal" role="dialog">
-<div class="dialog demo-dialog">
-<button aria-label="Tutup formulir demo" class="dialog-close" data-close-demo="" data-i18n-aria="modal.close" type="button">×</button>
+<div class="dialog demo-dialog" data-lenis-prevent>
+<div class="demo-dialog-head">
+<div class="demo-dialog-head-copy">
+<span class="demo-dialog-badge" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+</span>
+<div>
 <h3 data-i18n="modal.title" id="demo-modal-title">Jadwalkan Demo Sekolah</h3>
 <p class="demo-intro" data-i18n="modal.subtitle" id="demo-modal-intro">Ceritakan kebutuhan sekolah Anda. Tim kami akan membantu memilih produk dan menyepakati jadwal demo melalui WhatsApp.</p>
-<form id="demo-modal-form">
-<div><label data-i18n="modal.nameLabel" for="demo-name">Nama</label><input autocomplete="name" class="field" data-i18n-placeholder="modal.namePh" id="demo-name" pattern=".*\S.*" placeholder="Ratna Sari" required="" type="text"/></div>
-<div><label data-i18n="modal.schoolLabel" for="demo-school">Nama sekolah atau instansi</label><input autocomplete="organization" class="field" data-i18n-placeholder="modal.schoolPh" id="demo-school" pattern=".*\S.*" placeholder="SMPN 1 Nusantara" required="" type="text"/></div><div><label data-i18n="modal.roleLabel" for="demo-role">Peran di sekolah (opsional)</label><select class="field" id="demo-role"><option data-i18n="modal.roleEmpty" value="">Pilih peran</option><option data-i18n="modal.rolePrincipal" value="Kepala Sekolah / Wakil">Kepala Sekolah / Wakil</option><option data-i18n="modal.roleTeacher" value="Guru / Wali Kelas">Guru / Wali Kelas</option><option data-i18n="modal.roleFoundation" value="Pengurus Yayasan / Dinas">Pengurus Yayasan / Dinas</option><option data-i18n="modal.roleGeneral" value="Orang Tua / Umum">Orang Tua / Umum</option></select></div>
-
-<div><label data-i18n="modal.productLabel" for="demo-product">Produk yang diminati</label><select class="field" id="demo-product"><option data-i18n="modal.optEcosystem" value="ecosystem">Belum yakin, bantu saya memilih</option><option data-i18n="modal.optJeli" value="jelajah-ilmu">Jelajah Ilmu (LMS &amp; Ujian)</option><option data-i18n="modal.optInteraktiva" selected="" value="interaktiva">Interaktiva (Aplikasi Layar PID)</option><option data-i18n="modal.optSoal" value="jelajah-soal">Jelajah Soal (Game Kuis AI Gratis)</option><option data-i18n="modal.optBaca" value="jelajah-baca">Jelajah Baca (Perpustakaan Digital)</option><option data-i18n="modal.optTka" value="tka-racing">TKA Racing (Simulasi &amp; TryOut TKA)</option></select></div>
-<button aria-describedby="demo-whatsapp-hint" class="action primary" data-i18n="modal.submitWa" type="submit">Lanjut ke WhatsApp</button><p class="demo-whatsapp-hint" data-i18n="modal.waHint" id="demo-whatsapp-hint">Tinjau pesan yang sudah disiapkan di WhatsApp sebelum mengirimnya.</p>
-<a class="demo-email" data-i18n="modal.submitEmail" href="mailto:info@jelajahilmu.com">Lebih nyaman lewat email?</a>
+</div>
+</div>
+<button aria-label="Tutup formulir demo" class="dialog-close" data-close-demo="" data-i18n-aria="modal.close" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+<form class="demo-dialog-body" id="demo-modal-form">
+<div class="demo-field-grid">
+<div class="demo-field">
+<label data-i18n="modal.nameLabel" for="demo-name">Nama</label>
+<input autocomplete="name" class="field" data-i18n-placeholder="modal.namePh" id="demo-name" pattern=".*\S.*" placeholder="Ratna Sari" required="" type="text"/>
+</div>
+<div class="demo-field">
+<label data-i18n="modal.schoolLabel" for="demo-school">Nama sekolah atau instansi</label>
+<input autocomplete="organization" class="field" data-i18n-placeholder="modal.schoolPh" id="demo-school" pattern=".*\S.*" placeholder="SMPN 1 Nusantara" required="" type="text"/>
+</div>
+<div class="demo-field">
+<label data-i18n="modal.roleLabel" for="demo-role">Peran di sekolah (opsional)</label>
+<select class="field" id="demo-role">
+<option data-i18n="modal.roleEmpty" value="">Pilih peran</option>
+<option data-i18n="modal.rolePrincipal" value="Kepala Sekolah / Wakil">Kepala Sekolah / Wakil</option>
+<option data-i18n="modal.roleTeacher" value="Guru / Wali Kelas">Guru / Wali Kelas</option>
+<option data-i18n="modal.roleFoundation" value="Pengurus Yayasan / Dinas">Pengurus Yayasan / Dinas</option>
+<option data-i18n="modal.roleGeneral" value="Orang Tua / Umum">Orang Tua / Umum</option>
+</select>
+</div>
+<div class="demo-field">
+<label data-i18n="modal.productLabel" for="demo-product">Produk yang diminati</label>
+<select class="field" id="demo-product">
+<option data-i18n="modal.optEcosystem" value="ecosystem">Belum yakin, bantu saya memilih</option>
+<option data-i18n="modal.optJeli" value="jelajah-ilmu">Jelajah Ilmu (LMS &amp; Ujian)</option>
+<option data-i18n="modal.optInteraktiva" value="interaktiva">Interaktiva (Aplikasi Layar PID)</option>
+<option data-i18n="modal.optSoal" value="jelajah-soal">Jelajah Soal (Gim Kuis AI Gratis)</option>
+<option data-i18n="modal.optBaca" value="jelajah-baca">Jelajah Baca (Perpustakaan Digital)</option>
+<option data-i18n="modal.optTka" value="tka-racing">TKA Racing (Simulasi &amp; Tryout TKA)</option>
+</select>
+</div>
+</div>
+<div class="demo-dialog-actions">
+<button aria-describedby="demo-whatsapp-hint" class="action primary demo-submit-btn" type="submit"><svg class="demo-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg><span data-i18n="modal.submitWa">Lanjut ke WhatsApp</span></button>
+<p class="demo-whatsapp-hint" data-i18n="modal.waHint" id="demo-whatsapp-hint">Tinjau pesan yang sudah disiapkan di WhatsApp sebelum mengirimnya.</p>
+</div>
+<div class="demo-dialog-foot">
+<a class="demo-email" href="mailto:info@jelajahilmu.com" id="demo-email-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span data-i18n="modal.submitEmail">Lebih nyaman lewat email?</span></a>
+</div>
 </form>
 </div>
 </div>

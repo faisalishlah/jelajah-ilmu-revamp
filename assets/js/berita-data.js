@@ -78,7 +78,7 @@ window.JELI_BERITA = [
     category: 'News',
     dateId: '26 Agustus 2026',
     dateEn: 'August 26, 2026',
-    titleId: 'Perpustakaan Digital dengan 3rb+ Buku Unik Termasuk Buku Teks dan Buku yang Disetujui Pemerintah untuk Setiap Sekolah: Jelajah Baca Menghadirkan Peminjaman Berlisensi ke Perangkat Sekolah Bersama',
+    titleId: 'Perpustakaan Digital dengan 3.000+ Buku Unik Termasuk Buku Teks dan Buku yang Disetujui Pemerintah untuk Setiap Sekolah: Jelajah Baca Menghadirkan Peminjaman Berlisensi ke Perangkat Sekolah Bersama',
     titleEn: 'A 3,000+ Book Digital Library Including Textbooks & Government-Approved Titles: Jelajah Baca Brings Licensed Lending to Shared School Devices',
     originalUrl: 'https://jelajahilmu.com/berita/perpustakaan-digital-dengan-3rb-buku-unik-termasuk-buku-teks-dan-buku-yang-disetujui-pemerintah-untuk-setiap-sekolah-jelajah-baca-menghadirkan-peminjaman-berlisensi-ke-perangkat-sekolah-bersama',
     proofUrl: 'https://jelajahbaca.com',

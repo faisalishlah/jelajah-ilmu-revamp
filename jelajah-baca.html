@@ -150,30 +150,50 @@
 
 <section class="band tone-paper baca-roles">
   <div class="wrap">
-    <div class="section-intro reference-heading baca-section-intro"><h2 data-i18n="ux.baca.rolesTitle">Satu Perpustakaan untuk Setiap Peran</h2></div>
-    <dl class="baca-role-grid">
-      <div class="baca-role">
-        <dt>
-          <span class="ecosystem-role-portrait ecosystem-role-portrait-student"><img src="assets/images/beranda-student.webp" alt="" width="928" height="1152" loading="lazy" decoding="async"></span>
-          <span data-i18n="ux.baca.roleStudent">Siswa</span>
-        </dt>
-        <dd data-i18n="ux.baca.roleStudentBody">Cari buku berdasarkan judul, kelas, atau mata pelajaran. Pinjam buku berlisensi, atau langsung baca karya klasik dan terbitan sekolah.</dd>
-      </div>
-      <div class="baca-role">
-        <dt>
-          <span class="ecosystem-role-portrait ecosystem-role-portrait-teacher"><img src="assets/images/beranda-teacher.webp" alt="" width="928" height="1152" loading="lazy" decoding="async"></span>
-          <span data-i18n="ux.baca.roleTeacher">Guru</span>
-        </dt>
-        <dd data-i18n="ux.baca.roleTeacherBody">Akses buku panduan dengan kuota guru dan bagikan pengumuman lewat halaman depan siswa.</dd>
-      </div>
-      <div class="baca-role">
-        <dt>
-          <span class="ecosystem-role-portrait"><img src="assets/images/beranda-principal.webp" alt="" width="928" height="1152" loading="lazy" decoding="async"></span>
-          <span data-i18n="ux.baca.roleAdmin">Admin Sekolah</span>
-        </dt>
-        <dd data-i18n="ux.baca.roleAdminBody">Kelola akun kelas, atur kode dan batas pinjam, serta pantau buku yang sedang dipinjam.</dd>
-      </div>
-    </dl>
+    <div class="section-intro reference-heading baca-section-intro">
+      <h2 data-i18n="ux.baca.rolesTitle">Satu Perpustakaan untuk Setiap Peran</h2>
+    </div>
+    <div class="baca-role-grid">
+      <article class="baca-role-card">
+        <div class="baca-role-head">
+          <span class="baca-role-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg></span>
+          <span class="baca-role-pill" data-i18n="baca.roleTag1">Pembaca</span>
+        </div>
+        <h3 data-i18n="ux.baca.roleStudent">Siswa</h3>
+        <p data-i18n="ux.baca.roleStudentBody">Cari buku berdasarkan judul, kelas, atau mata pelajaran. Pinjam buku berlisensi, atau langsung baca karya klasik dan terbitan sekolah.</p>
+        <ul class="baca-role-list">
+          <li data-i18n="baca.roleS1">Filter cepat berdasarkan jenjang &amp; mapel</li>
+          <li data-i18n="baca.roleS2">Pinjam buku berlisensi memakai kode kelas</li>
+          <li data-i18n="baca.roleS3">Baca langsung karya klasik &amp; terbitan sekolah</li>
+        </ul>
+      </article>
+      <article class="baca-role-card">
+        <div class="baca-role-head">
+          <span class="baca-role-icon baca-role-icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+          <span class="baca-role-pill baca-role-pill-gold" data-i18n="baca.roleTag2">Pendidik</span>
+        </div>
+        <h3 data-i18n="ux.baca.roleTeacher">Guru</h3>
+        <p data-i18n="ux.baca.roleTeacherBody">Akses buku panduan dengan kuota guru dan bagikan pengumuman lewat halaman depan siswa.</p>
+        <ul class="baca-role-list">
+          <li data-i18n="baca.roleT1">Kuota buku panduan guru terpisah dari siswa</li>
+          <li data-i18n="baca.roleT2">Rekomendasikan bacaan di halaman depan</li>
+          <li data-i18n="baca.roleT3">Publikasikan modul &amp; bahan ajar sekolah</li>
+        </ul>
+      </article>
+      <article class="baca-role-card">
+        <div class="baca-role-head">
+          <span class="baca-role-icon baca-role-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="baca-role-pill baca-role-pill-blue" data-i18n="baca.roleTag3">Pengelola</span>
+        </div>
+        <h3 data-i18n="ux.baca.roleAdmin">Admin Sekolah</h3>
+        <p data-i18n="ux.baca.roleAdminBody">Kelola akun kelas, atur kode dan batas pinjam, serta pantau buku yang sedang dipinjam.</p>
+        <ul class="baca-role-list">
+          <li data-i18n="baca.roleA1">Siapkan akun bersama untuk setiap kelas</li>
+          <li data-i18n="baca.roleA2">Atur kode peminjaman &amp; durasi kursi baca</li>
+          <li data-i18n="baca.roleA3">Pantau statistik buku yang aktif dibaca</li>
+        </ul>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -181,7 +201,6 @@
   <div class="wrap">
     <div class="section-intro baca-section-intro">
       <h2 data-i18n="ux.baca.brandTitle">Perpustakaan Digital dengan Identitas Sekolah Anda</h2>
-      <p data-i18n="ux.baca.brandBody">Hadirkan perpustakaan digital dengan nama dan logo sekolah Anda. Lengkapi koleksi bacaan dengan terbitan sekolah, seperti buku tahunan, buku panduan siswa, dan antologi karya siswa.</p>
     </div>
     <div class="baca-portal-grid">
       <figure class="baca-portal-preview">
@@ -223,13 +242,15 @@
   </div>
 </section>
 
-<section class="band tone-paper baca-faq">
+<section class="band tone-paper site-faq" aria-labelledby="baca-faq-title">
   <div class="wrap">
-    <div class="section-intro baca-section-intro"><h2 data-i18n="ux.baca.faqTitle">Pertanyaan Umum tentang Jelajah Baca</h2></div>
-    <div class="questions">
-      <details class="question"><summary data-i18n="ux.baca.faqAccountQ">Apakah setiap siswa memerlukan akun pribadi?</summary><div><p data-i18n="ux.baca.faqAccountA">Sekolah menyiapkan satu akun bersama untuk setiap kelas. Siswa masuk dengan akun tersebut dan memakai kode sekolah saat meminjam buku berlisensi.</p></div></details>
-      <details class="question"><summary data-i18n="ux.baca.faqSeatQ">Bagaimana jika seluruh kursi baca sedang digunakan?</summary><div><p data-i18n="ux.baca.faqSeatA">Siswa lain dapat meminjam buku setelah tersedia kursi baca, yaitu ketika buku dikembalikan atau sesi membaca berakhir.</p></div></details>
-      <details class="question"><summary data-i18n="ux.baca.faqDirectQ">Koleksi buku apa saja yang dapat dibaca tanpa peminjaman?</summary><div><p data-i18n="ux.baca.faqDirectA">Koleksi terbitan sekolah dan karya klasik dapat dibaca langsung tanpa menggunakan kuota kursi baca.</p></div></details>
+    <div class="site-faq-panel">
+      <h2 id="baca-faq-title" data-i18n="ux.baca.faqTitle">Pertanyaan Umum tentang Jelajah Baca</h2>
+      <div class="questions">
+        <details class="question"><summary data-i18n="ux.baca.faqAccountQ">Apakah setiap siswa memerlukan akun pribadi?</summary><div><p data-i18n="ux.baca.faqAccountA">Sekolah menyiapkan satu akun bersama untuk setiap kelas. Siswa masuk dengan akun tersebut dan memakai kode sekolah saat meminjam buku berlisensi.</p></div></details>
+        <details class="question"><summary data-i18n="ux.baca.faqSeatQ">Bagaimana jika seluruh kursi baca sedang digunakan?</summary><div><p data-i18n="ux.baca.faqSeatA">Siswa lain dapat meminjam buku setelah tersedia kursi baca, yaitu ketika buku dikembalikan atau sesi membaca berakhir.</p></div></details>
+        <details class="question"><summary data-i18n="ux.baca.faqDirectQ">Koleksi buku apa saja yang dapat dibaca tanpa peminjaman?</summary><div><p data-i18n="ux.baca.faqDirectA">Koleksi terbitan sekolah dan karya klasik dapat dibaca langsung tanpa menggunakan kuota kursi baca.</p></div></details>
+      </div>
     </div>
   </div>
 </section>
