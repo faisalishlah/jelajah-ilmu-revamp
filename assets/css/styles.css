@@ -1459,7 +1459,7 @@ summary { list-style: none; }
   line-height: 1.75;
   color: var(--color-ink);
 }
-.article-prose h3 {
+.article-prose h2 {
   margin-top: 1.9rem;
   margin-bottom: .65rem;
   color: var(--color-forest-hover);
@@ -1469,14 +1469,6 @@ summary { list-style: none; }
 .article-prose p { margin-top: 1rem; }
 .article-prose p:first-child { margin-top: 0; }
 .article-prose ul { margin: 1rem 0; padding-inline-start: 1.35rem; display: grid; gap: .5rem; }
-.article-prose .article-summary {
-  padding: .95rem 1.15rem;
-  border-left: 3px solid var(--color-forest);
-  border-radius: .75rem;
-  background: var(--color-jeli-green-tint);
-  color: var(--color-forest-hover);
-  font-size: .95rem;
-}
 .article-gallery {
   display: grid;
   gap: 1rem;

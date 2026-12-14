@@ -1014,6 +1014,7 @@
     var emailLink = document.getElementById('demo-email-link');
     var title = document.getElementById('demo-modal-title');
     var intro = document.getElementById('demo-modal-intro');
+    var defaultIntroKey = intro.dataset.i18n;
     var productField = productSelect.closest('.demo-field') || productSelect.closest('div');
     var isTkaRegistration = false;
 
@@ -1057,7 +1058,7 @@
 
       var translations = (window.JELI_I18N && window.JELI_I18N[safeGetLang()]) || {};
       title.dataset.i18n = isTkaRegistration ? 'ux.tka.consult' : 'modal.title';
-      intro.dataset.i18n = isTkaRegistration ? 'ux.tka.consultIntro' : 'modal.subtitle';
+      intro.dataset.i18n = isTkaRegistration ? 'ux.tka.consultIntro' : defaultIntroKey;
       title.textContent = translations[title.dataset.i18n] || title.textContent;
       intro.textContent = translations[intro.dataset.i18n] || intro.textContent;
       syncEmailHref();
@@ -1172,7 +1173,9 @@
     function normalize(text) {
       return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]+/g, ' ').replace(/\bpassword\b/g, 'sandi')
-        .replace(/\b(log ?in|sign in|masuk)\b/g, 'login').trim();
+        .replace(/\b(log ?in|sign in|masuk)\b/g, 'masuk')
+        .replace(/\b(e ?books?|digital books?)\b/g, 'buku digital')
+        .replace(/\bperamban\b/g, 'browser').trim();
     }
 
     function makeLink(id, label, cls) {
@@ -1540,7 +1543,7 @@
         .map(function (art) {
           var title = lang === 'en' ? (art.homeTitleEn || art.titleEn) : (art.homeTitleId || art.titleId);
           var category = lang === 'id' && art.category === 'News' ? 'Berita' : art.category;
-          var articleHref = 'artikel.html?id=' + encodeURIComponent(art.id);
+          var articleHref = art.path;
           var date = lang === 'en' ? art.dateEn : art.dateId;
           var excerpt = lang === 'en' ? art.excerptEn : art.excerptId;
           var badgeClass = art.category === 'News' ? 'green' : 'amber';
@@ -1570,7 +1573,7 @@
     var date = lang === 'en' ? art.dateEn : art.dateId;
     var badgeClass = art.category === 'News' ? 'green' : 'amber';
     var readLbl = lang === 'en' ? 'Read article →' : 'Baca artikel →';
-    var href = 'artikel.html?id=' + encodeURIComponent(art.id);
+    var href = art.path;
 
     return (
       '<article class="news-card">' +
@@ -1592,9 +1595,10 @@
     if (!grid || !Array.isArray(window.JELI_BERITA)) return;
 
     if (window.location.hash && window.location.hash.length > 1) {
-      var legacyId = decodeURIComponent(window.location.hash.slice(1));
-      if (window.JELI_BERITA.some(function (a) { return a.id === legacyId; })) {
-        window.location.replace('artikel.html?id=' + encodeURIComponent(legacyId));
+      var legacyId = window.location.hash.slice(1);
+      var legacyArticle = window.JELI_BERITA.find(function (article) { return article.id === legacyId; });
+      if (legacyArticle) {
+        window.location.replace(legacyArticle.path);
         return;
       }
     }
@@ -1645,7 +1649,8 @@
         var catMatch = currentCategory === 'all' || art.category === currentCategory;
         if (!catMatch) return false;
         if (!q) return true;
-        var hay = (art.titleId + ' ' + art.titleEn + ' ' + art.excerptId + ' ' + art.excerptEn + ' ' + art.contentHtml).toLowerCase();
+        var articleText = (window.JELI_BERITA_SEARCH || {})[art.path] || '';
+        var hay = [art.titleId, art.titleEn, art.excerptId, art.excerptEn, articleText].join(' ').toLowerCase();
         return hay.indexOf(q) !== -1;
       });
 
@@ -1709,105 +1714,18 @@
     renderGrid();
   }
 
-  /* Dedicated Article Page (artikel.html) */
-  function initArticlePage() {
-    var bodyEl = document.getElementById('article-body');
-    if (!bodyEl || !Array.isArray(window.JELI_BERITA) || !window.JELI_BERITA.length) return;
+  function initArticleLanguage() {
+    var localizedContent = document.querySelectorAll('[data-article-lang]');
+    if (!localizedContent.length) return;
 
-    function getCurrentIndex() {
-      var params = new URLSearchParams(window.location.search);
-      var reqId = params.get('id') || (window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '');
-      if (!reqId) return 0;
-      var idx = window.JELI_BERITA.findIndex(function (a) { return a.id === reqId; });
-      return idx === -1 ? 0 : idx;
+    function update(lang) {
+      localizedContent.forEach(function (element) {
+        element.hidden = element.dataset.articleLang !== lang;
+      });
     }
 
-    function stripOutboundLinks(html) {
-      return String(html || '').replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, '<strong>$1</strong>');
-    }
-
-    function renderArticle() {
-      var lang = safeGetLang();
-      var idx = getCurrentIndex();
-      var art = window.JELI_BERITA[idx];
-      var title = lang === 'en' ? art.titleEn : art.titleId;
-      var date = lang === 'en' ? art.dateEn : art.dateId;
-      var excerpt = lang === 'en' ? art.excerptEn : art.excerptId;
-      var category = lang === 'id' && art.category === 'News' ? 'Berita' : art.category;
-
-      document.title = title + ' — Jelajah Ilmu';
-
-      var crumbCat = document.getElementById('article-crumb-cat');
-      var catEl = document.getElementById('article-category');
-      var dateEl = document.getElementById('article-date');
-      var titleEl = document.getElementById('article-title');
-      var excerptEl = document.getElementById('article-excerpt');
-      var coverEl = document.getElementById('article-cover');
-      var galleryEl = document.getElementById('article-gallery');
-      var navEl = document.getElementById('article-nav');
-      var relatedEl = document.getElementById('article-related-grid');
-
-      if (crumbCat) crumbCat.textContent = category;
-      if (catEl) {
-        catEl.textContent = category;
-        catEl.className = 'status-pill ' + (art.category === 'News' ? 'green' : 'amber');
-      }
-      if (dateEl) dateEl.textContent = date;
-      if (titleEl) titleEl.textContent = title;
-      if (excerptEl) excerptEl.textContent = excerpt;
-
-      if (coverEl) {
-        coverEl.dataset.fallbackStage = '';
-        coverEl.hidden = false;
-        coverEl.src = art.homeCover || art.image;
-        coverEl.alt = title;
-        coverEl.onerror = function () { window.jeliImgFallback(coverEl, art.imageFallback); };
-      }
-
-      var enBanner = lang === 'en'
-        ? '<p class="article-summary"><strong>Summary (EN):</strong> ' + escapeHtml(excerpt) + '</p>'
-        : '';
-      bodyEl.innerHTML = enBanner + stripOutboundLinks(art.contentHtml);
-
-      if (galleryEl) {
-        if (art.inlineImgs && art.inlineImgs.length) {
-          galleryEl.hidden = false;
-          galleryEl.innerHTML = art.inlineImgs.map(function (src) {
-            return '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(title) + '" loading="lazy" onerror="this.style.display=\'none\'" />';
-          }).join('');
-        } else {
-          galleryEl.hidden = true;
-          galleryEl.innerHTML = '';
-        }
-      }
-
-      if (navEl) {
-        var prevArt = idx > 0 ? window.JELI_BERITA[idx - 1] : null;
-        var nextArt = idx < window.JELI_BERITA.length - 1 ? window.JELI_BERITA[idx + 1] : null;
-        var prevLbl = lang === 'en' ? '← Previous article' : '← Artikel sebelumnya';
-        var nextLbl = lang === 'en' ? 'Next article →' : 'Artikel berikutnya →';
-        var navHtml = '';
-        if (prevArt) {
-          navHtml += '<a class="article-nav-card is-prev" href="artikel.html?id=' + encodeURIComponent(prevArt.id) + '"><span>' + prevLbl + '</span><strong>' + escapeHtml(lang === 'en' ? prevArt.titleEn : prevArt.titleId) + '</strong></a>';
-        } else {
-          navHtml += '<span></span>';
-        }
-        if (nextArt) {
-          navHtml += '<a class="article-nav-card is-next" href="artikel.html?id=' + encodeURIComponent(nextArt.id) + '"><span>' + nextLbl + '</span><strong>' + escapeHtml(lang === 'en' ? nextArt.titleEn : nextArt.titleId) + '</strong></a>';
-        }
-        navEl.innerHTML = navHtml;
-      }
-
-      if (relatedEl) {
-        var related = window.JELI_BERITA.filter(function (a) { return a.id !== art.id; }).slice(0, 4);
-        relatedEl.innerHTML = related.map(function (a) {
-          return renderCompactNewsCard(a, lang);
-        }).join('');
-      }
-    }
-
-    onLangHooks.push(renderArticle);
-    renderArticle();
+    onLangHooks.push(update);
+    update(safeGetLang());
   }
 
   function initPageTransitions() {
@@ -2054,7 +1972,7 @@
     initHelpPage();
     initHomeNewsStrip();
     initBeritaPage();
-    initArticlePage();
+    initArticleLanguage();
     initLanguageSwitcher();
   });
 })();
