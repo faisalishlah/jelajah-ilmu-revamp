@@ -17,10 +17,10 @@
   <meta name="twitter:title" content="Pusat Bantuan Jelajah Ilmu — Panduan Akun dan Kelas">
   <meta name="twitter:description" content="Temukan panduan Jelajah Ilmu untuk masuk ke akun sekolah, mengikuti kelas, mengelola tugas, membaca buku digital, dan mengatasi kendala teknis.">
   <link rel="stylesheet" href="assets/css/theme.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=copy-seo-1">
-  <script defer src="assets/js/i18n.js?v=copy-seo-1"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=site-ux-1">
+  <script defer src="assets/js/i18n.js?v=site-ux-1"></script>
   <script defer src="assets/js/help-guides-i18n.js?v=copy-seo-1"></script>
-  <script defer src="assets/js/main.js?v=copy-seo-1"></script>
+  <script defer src="assets/js/main.js?v=site-ux-1"></script>
   <script defer src="assets/js/vendor/lenis-1.3.30.min.js"></script>
   <script defer src="assets/js/smooth-scroll.js"></script>
 <script type="application/ld+json">
@@ -786,9 +786,14 @@
           </div>
           <button class="help-clear" type="button" data-help-clear data-i18n="help.clear">Hapus pencarian</button>
         </div>
-        <div class="help-empty" data-help-empty hidden>
-          <p data-i18n="help.noResults">Panduan yang cocok belum ditemukan.</p>
+        <div class="help-empty empty-state" data-help-empty hidden>
+          <span class="empty-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 8.5 13.5 13.5M13.5 8.5l-5 5"/></svg></span>
+          <h3 data-i18n="help.noResults">Panduan yang cocok belum ditemukan.</h3>
           <p data-i18n="help.tryAgain">Coba kata kunci lain atau telusuri semua topik.</p>
+          <div class="empty-state-actions">
+            <button class="action primary compact" type="button" data-help-clear-empty data-i18n="help.clear">Hapus pencarian</button>
+            <a class="action outline compact" href="https://wa.me/628112659268" rel="noopener noreferrer" target="_blank" data-i18n="footer.waBtn">Chat WhatsApp Konsultan</a>
+          </div>
         </div>
         <div class="help-faq-stack" data-help-matches></div>
       </section>

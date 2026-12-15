@@ -18,9 +18,9 @@
 <meta content="Jelajah Soal Hadirkan Kuis Bersama di Papan Interaktif" name="twitter:title"/>
 <meta content="Jelajah Soal memungkinkan dua hingga empat siswa menjawab kuis di satu Papan Interaktif Digital tanpa akun siswa atau perangkat masing-masing." name="twitter:description"/>
 <link href="../assets/css/theme.css" rel="stylesheet"/>
-<link href="../assets/css/styles.css?v=copy-seo-1" rel="stylesheet"/>
-<script defer="" src="../assets/js/i18n.js?v=copy-seo-1"></script>
-<script defer="" src="../assets/js/main.js?v=copy-seo-1"></script>
+<link href="../assets/css/styles.css?v=site-ux-1" rel="stylesheet"/>
+<script defer="" src="../assets/js/i18n.js?v=site-ux-1"></script>
+<script defer="" src="../assets/js/main.js?v=site-ux-1"></script>
 <script defer="" src="../assets/js/vendor/lenis-1.3.30.min.js"></script>
 <script defer="" src="../assets/js/smooth-scroll.js"></script>
 <meta name="twitter:image" content="https://jelajahilmu.com/assets/images/berita-jelajah-soal.png">
@@ -214,15 +214,17 @@
 </div>
 <button aria-label="Tutup formulir demo" class="dialog-close" data-close-demo="" data-i18n-aria="modal.close" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>
-<form class="demo-dialog-body" id="demo-modal-form">
+<form class="demo-dialog-body" id="demo-modal-form" novalidate>
 <div class="demo-field-grid">
 <div class="demo-field">
 <label data-i18n="modal.nameLabel" for="demo-name">Nama</label>
-<input autocomplete="name" class="field" data-i18n-placeholder="modal.namePh" id="demo-name" pattern=".*\S.*" placeholder="Ratna Sari" required="" type="text"/>
+<input autocomplete="name" aria-describedby="demo-name-error" class="field" data-i18n-placeholder="modal.namePh" id="demo-name" pattern=".*\S.*" placeholder="Ratna Sari" required="" type="text"/>
+<span class="field-error" id="demo-name-error" role="alert" hidden></span>
 </div>
 <div class="demo-field">
 <label data-i18n="modal.schoolLabel" for="demo-school">Nama sekolah atau instansi</label>
-<input autocomplete="organization" class="field" data-i18n-placeholder="modal.schoolPh" id="demo-school" pattern=".*\S.*" placeholder="SMPN 1 Nusantara" required="" type="text"/>
+<input autocomplete="organization" aria-describedby="demo-school-error" class="field" data-i18n-placeholder="modal.schoolPh" id="demo-school" pattern=".*\S.*" placeholder="SMPN 1 Nusantara" required="" type="text"/>
+<span class="field-error" id="demo-school-error" role="alert" hidden></span>
 </div>
 <div class="demo-field">
 <label data-i18n="modal.roleLabel" for="demo-role">Peran di sekolah (opsional)</label>
