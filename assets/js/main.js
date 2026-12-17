@@ -319,6 +319,33 @@
     });
   }
 
+  function initLearningPreviews() {
+    var viewer = document.querySelector('.lms-viewer');
+    if (!viewer || !viewer.showModal) return;
+    var image = viewer.querySelector('img');
+    var caption = viewer.querySelector('#lms-caption');
+    viewer.querySelector('[data-zoom]').addEventListener('click', function () {
+      viewer.classList.toggle('is-zoomed');
+    });
+    viewer.addEventListener('close', function () {
+      viewer.classList.remove('is-zoomed');
+      image.parentElement.scrollTo(0, 0);
+    });
+    document.querySelectorAll('.lms-preview').forEach(function (link) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.src = link.href;
+        caption.textContent = link.querySelector('img').alt;
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener('click', function (event) {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+
   function initViewportMotion() {
     if (!('IntersectionObserver' in window)) return;
 
@@ -913,11 +940,13 @@
     onLangHooks.push(renderStatus);
   }
 
+  function initEmbeddedVideos() {
+    document.querySelectorAll('[data-interaktiva-video]').forEach(initInteraktivaVideo);
+  }
+
   function initInteraktivaInteractive() {
     var root = document.getElementById('interaktiva-multimedia');
     if (!root) return;
-
-    document.querySelectorAll('[data-interaktiva-video]').forEach(initInteraktivaVideo);
 
     function t(key, fallback) {
       var lang = safeGetLang();
@@ -1017,16 +1046,98 @@
   }
 
   function initJelajahSoalDialogs() {
-    var appreciation = document.getElementById('jsoal-appreciation-dialog');
-    var previewTrigger = document.querySelector('[data-open-jsoal-appreciation]');
-    if (appreciation && previewTrigger && typeof appreciation.showModal === 'function') {
-      var nameInput = appreciation.querySelector('#jsoal-teacher-name-input');
-      var nameSlot = appreciation.querySelector('[data-teacher-name-slot]');
-      var sampleName = nameSlot.textContent;
-      previewTrigger.hidden = false;
-      previewTrigger.addEventListener('click', function () { appreciation.showModal(); });
-      nameInput.addEventListener('input', function () {
-        nameSlot.textContent = nameInput.value.trim() || sampleName;
+    // 4-step live showcase controller
+    var showcase = document.querySelector('[data-jsoal-showcase]');
+    if (showcase) {
+      var stepBtns = Array.prototype.slice.call(showcase.querySelectorAll('[data-js-step]'));
+      var panels = showcase.querySelectorAll('.jsoal-live-panel');
+      function activateStep(stepNum, moveFocus) {
+        stepBtns.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-js-step') === String(stepNum);
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', String(isMatch));
+          btn.setAttribute('tabindex', isMatch ? '0' : '-1');
+          if (isMatch && moveFocus) btn.focus();
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.id !== 'js-panel-' + stepNum;
+        });
+      }
+      stepBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          activateStep(btn.getAttribute('data-js-step'), false);
+        });
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            var dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+            var nextBtn = stepBtns[(idx + dir + stepBtns.length) % stepBtns.length];
+            activateStep(nextBtn.getAttribute('data-js-step'), true);
+          }
+        });
+      });
+      showcase.querySelectorAll('[data-js-jump]').forEach(function (jumpBtn) {
+        jumpBtn.addEventListener('click', function () {
+          activateStep(jumpBtn.getAttribute('data-js-jump'), false);
+        });
+      });
+      var subjBtns = showcase.querySelectorAll('[data-js-subject]');
+      var subjLabel = showcase.querySelector('[data-js-subject-label]');
+      var topicText = showcase.querySelector('[data-js-topic-text]');
+      subjBtns.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          subjBtns.forEach(function (b) {
+            var active = b === chip;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          if (subjLabel) subjLabel.textContent = chip.getAttribute('data-js-subject');
+          if (topicText) topicText.textContent = chip.getAttribute('data-js-topic');
+        });
+      });
+      var copyBtn = showcase.querySelector('[data-js-copy-code]');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var code = copyBtn.getAttribute('data-js-copy-code') || '482915';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(function () {});
+          }
+          var lang = safeGetLang();
+          var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
+          copyBtn.textContent = dict['jsoal.showcase.p4Copied'] || 'Tersalin!';
+          window.setTimeout(function () {
+            var curLang = safeGetLang();
+            var curDict = (window.JELI_I18N && window.JELI_I18N[curLang]) || {};
+            copyBtn.textContent = curDict['jsoal.showcase.p4Copy'] || 'Salin Kode Kuis';
+          }, 1600);
+        });
+      }
+    }
+
+    // Inline Teacher Appreciation live preview
+    var inlineNameInput = document.getElementById('jsoal-inline-teacher-name');
+    var nameSlot = document.querySelector('[data-teacher-name-slot]');
+    var presetBtns = document.querySelectorAll('[data-teacher-preset]');
+    if (inlineNameInput && nameSlot) {
+      var defaultTeacherName = nameSlot.textContent.trim() || 'Ibu Ratna Sari';
+      function syncTeacherName(val) {
+        var clean = val.trim() || defaultTeacherName;
+        nameSlot.textContent = clean;
+        presetBtns.forEach(function (b) {
+          var match = b.getAttribute('data-teacher-preset') === clean;
+          b.classList.toggle('active', match);
+          b.setAttribute('aria-pressed', String(match));
+        });
+      }
+      inlineNameInput.addEventListener('input', function () {
+        syncTeacherName(inlineNameInput.value);
+      });
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var preset = btn.getAttribute('data-teacher-preset');
+          inlineNameInput.value = preset;
+          syncTeacherName(preset);
+        });
       });
     }
 
@@ -1108,7 +1219,9 @@
     var emailLink = document.getElementById('demo-email-link');
     var title = document.getElementById('demo-modal-title');
     var intro = document.getElementById('demo-modal-intro');
+    var defaultTitleKey = title.dataset.i18n;
     var defaultIntroKey = intro.dataset.i18n;
+    var isConsultation = form.hasAttribute('data-product-consultation');
     var productField = productSelect.closest('.demo-field') || productSelect.closest('div');
     var isTkaRegistration = false;
 
@@ -1169,10 +1282,10 @@
       var name = nameInput ? nameInput.value.trim() : '';
       var school = schoolInput ? schoolInput.value.trim() : '';
       var product = productSelect.selectedOptions[0] ? productSelect.selectedOptions[0].text : '';
-      var msg = [
-        (isTkaRegistration && translations['ux.tka.consultMessage']) || defaultIntro,
-        ''
-      ];
+      var greeting = defaultIntro;
+      if (isTkaRegistration) greeting = translations['ux.tka.consultMessage'] || defaultIntro;
+      if (isConsultation) greeting = translations['home.consult.message'];
+      var msg = [greeting, ''];
       if (name) msg.push((english ? 'Name: ' : 'Nama: ') + name);
       if (school) msg.push((english ? 'School: ' : 'Sekolah: ') + school);
       if (product) msg.push((english ? 'Product: ' : 'Produk: ') + product);
@@ -1186,6 +1299,7 @@
       var subject = isTkaRegistration
         ? (english ? 'TKA Racing School Registration Inquiry' : 'Konsultasi Pendaftaran TKA Racing Sekolah')
         : (english ? 'School Demo Request — Jelajah Ilmu' : 'Permintaan Demo Sekolah — Jelajah Ilmu');
+      if (isConsultation) subject = tModal('home.consult.subject', 'Konsultasi Produk Jelajah Ilmu');
       emailLink.href = 'mailto:info@jelajahilmu.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildDemoMessage());
     }
 
@@ -1197,7 +1311,7 @@
       productField.hidden = isTkaRegistration;
 
       var translations = (window.JELI_I18N && window.JELI_I18N[safeGetLang()]) || {};
-      title.dataset.i18n = isTkaRegistration ? 'ux.tka.consult' : 'modal.title';
+      title.dataset.i18n = isTkaRegistration ? 'ux.tka.consult' : defaultTitleKey;
       intro.dataset.i18n = isTkaRegistration ? 'ux.tka.consultIntro' : defaultIntroKey;
       title.textContent = translations[title.dataset.i18n] || title.textContent;
       intro.textContent = translations[intro.dataset.i18n] || intro.textContent;
@@ -1775,10 +1889,40 @@
     var paginationEl = document.getElementById('news-pagination');
     var resultCount = document.getElementById('news-result-count');
     var toolbar = document.getElementById('topik-berita');
+    var latestGrid = document.getElementById('news-latest-grid');
     var currentCategory = 'all';
     var currentQuery = '';
     var pageSize = 8;
     var currentPage = 1;
+
+    function renderLatestNews() {
+      if (!latestGrid) return;
+      var lang = safeGetLang();
+      var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
+      var headlineBadge = dict['news.latestHeadlineBadge'] || (lang === 'en' ? 'Latest Headline' : 'Berita Utama Terbaru');
+      var readLbl = dict['news.readFull'] || (lang === 'en' ? 'Read Full Article' : 'Baca Selengkapnya');
+      var lead = window.JELI_BERITA[0];
+      if (!lead) return;
+
+      var leadTitle = lang === 'en' ? lead.titleEn : lead.titleId;
+      var leadDate = lang === 'en' ? lead.dateEn : lead.dateId;
+      var leadExcerpt = lang === 'en' ? lead.excerptEn : lead.excerptId;
+
+      latestGrid.innerHTML =
+        '<article class="news-featured-banner">' +
+        '<a href="' + lead.path + '" class="news-banner-media" aria-label="' + escapeHtml(leadTitle) + '">' +
+        '<img src="' + escapeHtml(lead.homeCover || lead.image) + '" alt="' + escapeHtml(leadTitle) + '" decoding="async" fetchpriority="high" onerror="jeliImgFallback(this,\'' + escapeHtml(lead.imageFallback) + '\')" />' +
+        '</a>' +
+        '<div class="news-banner-body">' +
+        '<div class="news-banner-meta">' +
+        '<span class="news-banner-pill">' + escapeHtml(headlineBadge) + '</span>' +
+        '<span>' + escapeHtml(leadDate) + '</span>' +
+        '</div>' +
+        '<h2><a href="' + lead.path + '">' + escapeHtml(leadTitle) + '</a></h2>' +
+        '<p>' + escapeHtml(leadExcerpt) + '</p>' +
+        '<div class="news-banner-actions"><a href="' + lead.path + '" class="action primary compact">' + escapeHtml(readLbl) + '</a></div>' +
+        '</div></article>';
+    }
 
     function syncClearBtn() {
       if (searchClear) searchClear.hidden = !(searchInput && searchInput.value.trim());
@@ -1916,7 +2060,9 @@
       });
     }
 
+    onLangHooks.push(renderLatestNews);
     onLangHooks.push(renderGrid);
+    renderLatestNews();
     renderGrid();
   }
 
@@ -2209,6 +2355,186 @@
     revealAnchorTarget();
   }
 
+  /* Jelajah Baca: Showcase Tabs, Interactive Seat Simulator, Digital Reader & Drag Carousel */
+  function initBacaShowcase() {
+    var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-baca-tab]'));
+    if (tabButtons.length) {
+      function activateBacaTab(btn) {
+        var target = btn.getAttribute('data-baca-tab');
+        tabButtons.forEach(function (item) {
+          var active = item === btn;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-selected', String(active));
+          item.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        document.querySelectorAll('.baca-showcase-panel').forEach(function (panel) {
+          var show = panel.id === 'baca-panel-' + target;
+          panel.hidden = !show;
+        });
+      }
+      tabButtons.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () { activateBacaTab(btn); });
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabButtons.length) % tabButtons.length;
+            activateBacaTab(tabButtons[nextIdx]);
+            tabButtons[nextIdx].focus();
+          }
+        });
+      });
+    }
+
+    var shelfBooks = document.querySelectorAll('[data-shelf-borrow]');
+    var topSeatText = document.querySelector('[data-seat-top-text]');
+    var bottomSeatText = document.querySelector('[data-seat-bottom-text]');
+    var baseAvailableSeats = 86;
+    var borrowedCount = 0;
+
+    function updateShelfSeatText() {
+      var available = Math.max(0, baseAvailableSeats - borrowedCount);
+      var lang = safeGetLang();
+      if (topSeatText) {
+        topSeatText.textContent = lang === 'en'
+          ? available + ' of 100 available'
+          : available + ' dari 100 tersedia';
+      }
+      if (bottomSeatText) {
+        bottomSeatText.textContent = lang === 'en'
+          ? available + ' of 100 reading seats available to borrow'
+          : available + ' dari 100 kursi baca tersedia untuk dipinjam';
+      }
+    }
+
+    if (shelfBooks.length) {
+      shelfBooks.forEach(function (bookBtn) {
+        bookBtn.addEventListener('click', function () {
+          var nextBorrowed = bookBtn.getAttribute('aria-pressed') !== 'true';
+          bookBtn.setAttribute('aria-pressed', String(nextBorrowed));
+          bookBtn.classList.toggle('is-borrowed', nextBorrowed);
+          borrowedCount += nextBorrowed ? 1 : -1;
+          updateShelfSeatText();
+        });
+      });
+      onLangHooks.push(updateShelfSeatText);
+      updateShelfSeatText();
+    }
+
+    var spreads = document.querySelectorAll('[data-reader-spread]');
+    var prevSpreadBtn = document.querySelector('[data-reader-prev]');
+    var nextSpreadBtn = document.querySelector('[data-reader-next]');
+    var spreadReadout = document.querySelector('[data-reader-readout]');
+    var currentSpread = 0;
+    var spreadPages = ['42–43', '44–45'];
+
+    function syncReader() {
+      if (!spreads.length) return;
+      var lang = safeGetLang();
+      spreads.forEach(function (sp, idx) {
+        sp.hidden = idx !== currentSpread;
+      });
+      if (prevSpreadBtn) prevSpreadBtn.disabled = currentSpread <= 0;
+      if (nextSpreadBtn) nextSpreadBtn.disabled = currentSpread >= spreads.length - 1;
+      if (spreadReadout) {
+        spreadReadout.textContent = lang === 'en'
+          ? 'Pages ' + (spreadPages[currentSpread] || '42–43') + ' / 216'
+          : 'Halaman ' + (spreadPages[currentSpread] || '42–43') + ' / 216';
+      }
+    }
+
+    if (spreads.length) {
+      if (prevSpreadBtn) {
+        prevSpreadBtn.addEventListener('click', function () {
+          if (currentSpread > 0) { currentSpread -= 1; syncReader(); }
+        });
+      }
+      if (nextSpreadBtn) {
+        nextSpreadBtn.addEventListener('click', function () {
+          if (currentSpread < spreads.length - 1) { currentSpread += 1; syncReader(); }
+        });
+      }
+      onLangHooks.push(syncReader);
+      syncReader();
+    }
+
+    var track = document.querySelector('[data-baca-carousel]');
+    if (track) {
+      var prevCarBtn = document.querySelector('[data-baca-prev]');
+      var nextCarBtn = document.querySelector('[data-baca-next]');
+      var catBtns = document.querySelectorAll('[data-book-cat]');
+      var cards = track.querySelectorAll('.baca-book-card');
+
+      function updateCarouselArrows() {
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        if (prevCarBtn) prevCarBtn.disabled = track.scrollLeft <= 4;
+        if (nextCarBtn) nextCarBtn.disabled = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
+      }
+
+      if (prevCarBtn) {
+        prevCarBtn.addEventListener('click', function () {
+          var step = Math.max(220, Math.round(track.clientWidth * 0.72));
+          track.scrollBy({ left: -step, behavior: 'smooth' });
+        });
+      }
+      if (nextCarBtn) {
+        nextCarBtn.addEventListener('click', function () {
+          var step = Math.max(220, Math.round(track.clientWidth * 0.72));
+          track.scrollBy({ left: step, behavior: 'smooth' });
+        });
+      }
+
+      track.addEventListener('scroll', updateCarouselArrows, { passive: true });
+      window.addEventListener('resize', updateCarouselArrows, { passive: true });
+
+      var isDragging = false;
+      var dragStartX = 0;
+      var dragStartScroll = 0;
+
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartScroll = track.scrollLeft;
+        track.classList.add('is-dragging');
+        if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
+      });
+      track.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        var dx = e.clientX - dragStartX;
+        track.scrollLeft = dragStartScroll - dx;
+      });
+      function stopDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('is-dragging');
+        if (track.releasePointerCapture && e && e.pointerId !== undefined) {
+          try { track.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+      }
+      track.addEventListener('pointerup', stopDrag);
+      track.addEventListener('pointercancel', stopDrag);
+
+      catBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selectedCat = btn.getAttribute('data-book-cat');
+          catBtns.forEach(function (item) {
+            var active = item === btn;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+          cards.forEach(function (card) {
+            var cardCat = card.getAttribute('data-book-cat');
+            card.hidden = selectedCat !== 'all' && cardCat !== selectedCat;
+          });
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+          window.setTimeout(updateCarouselArrows, 120);
+        });
+      });
+
+      updateCarouselArrows();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initPageTransitions();
     initNavigation();
@@ -2216,13 +2542,16 @@
     initViewportMotion();
     initScrollReveal();
     initTabGroups();
+    initLearningPreviews();
     initImpactSequence();
     initTestimonials();
     initAboutHeroCounters();
     initAboutTimeline();
     initWhiteboard();
+    initEmbeddedVideos();
     initInteraktivaInteractive();
     initJelajahSoalDialogs();
+    initBacaShowcase();
     initDemoModal();
     initHelpPage();
     initHomeNewsStrip();

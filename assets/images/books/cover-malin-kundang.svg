@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336" width="240" height="336" role="img">
+  <defs>
+
+      <linearGradient id="mk-sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0d4a7d"/>
+        <stop offset="65%" stop-color="#093459"/>
+        <stop offset="100%" stop-color="#06213b"/>
+      </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+      <stop offset="4.5%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="8%" stop-color="#000000" stop-opacity="0.08"/>
+      <stop offset="12%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.04"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="240" height="336" rx="8"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="240" height="336" fill="#0b385f"/>
+
+      <rect width="240" height="336" fill="url(#mk-sea)"/>
+      <circle cx="176" cy="96" r="46" fill="#38bdf8" opacity="0.18"/>
+      <text x="24" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#7dd3fc">CERITA RAKYAT</text>
+      <text x="24" y="76" font-family="Georgia, serif" font-size="23" font-weight="700" fill="#ffffff">Legenda</text>
+      <text x="24" y="106" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#fde047">Malin Kundang</text>
+      <!-- Sailboat + waves -->
+      <path d="M118 140 L118 226 L168 214 Z" fill="#f8fafc"/>
+      <path d="M112 156 L112 224 L74 218 Z" fill="#cbd5e1"/>
+      <path d="M62 232 H182 L166 254 H78 Z" fill="#b45309"/>
+      <path d="M0 258 Q30 242 60 258 T120 258 T180 258 T240 258 V336 H0 Z" fill="#0ea5e9" opacity="0.45"/>
+      <path d="M0 278 Q30 264 60 278 T120 278 T180 278 T240 278 V336 H0 Z" fill="#0369a1" opacity="0.7"/>
+      <text x="24" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#bae6fd">DARI PESISIR SUMATERA BARAT</text>
+
+    <rect width="12" height="336" fill="#062038" opacity="0.22"/>
+    <rect width="240" height="336" fill="url(#spine)"/>
+    <rect x="0.75" y="0.75" width="238.5" height="334.5" rx="7.25" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1.5"/>
+  </g>
+</svg>

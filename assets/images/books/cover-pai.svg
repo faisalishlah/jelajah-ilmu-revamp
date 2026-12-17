@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336" width="240" height="336" role="img">
+  <defs>
+
+      <linearGradient id="pai-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f3c69"/>
+        <stop offset="62%" stop-color="#145f7a"/>
+        <stop offset="100%" stop-color="#0b2d4e"/>
+      </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+      <stop offset="4.5%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="8%" stop-color="#000000" stop-opacity="0.08"/>
+      <stop offset="12%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.04"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="240" height="336" rx="8"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="240" height="336" fill="#0e345c"/>
+
+      <rect width="240" height="336" fill="url(#pai-sky)"/>
+      <circle cx="184" cy="70" r="24" fill="#fbbf24" opacity="0.22"/>
+      <path d="M188 54 A15 15 0 1 0 198 78 A12 12 0 1 1 188 54 Z" fill="#fde68a"/>
+      <circle cx="52" cy="52" r="2" fill="#fde68a"/>
+      <circle cx="146" cy="40" r="1.8" fill="#fde68a"/>
+      <circle cx="204" cy="112" r="2" fill="#fde68a"/>
+      <text x="24" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#99f6e4">KELAS XII SMA/SMK</text>
+      <text x="24" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="800" fill="#ffffff">PAI dan</text>
+      <text x="24" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="800" fill="#fde68a">Budi Pekerti</text>
+      <!-- Mosque dome + lantern -->
+      <path d="M36 276 V226 H70 V276 Z M170 276 V226 H204 V276 Z" fill="#092440"/>
+      <path d="M68 276 V218 C68 182 120 156 120 156 C120 156 172 182 172 218 V276 Z" fill="#0b2d4e"/>
+      <circle cx="120" cy="144" r="4" fill="#fbbf24"/>
+      <path d="M104 276 V242 A16 16 0 0 1 136 242 V276 Z" fill="#fbbf24"/>
+      <rect x="24" y="294" width="192" height="22" rx="6" fill="#ffffff" opacity="0.14"/>
+      <text x="120" y="309" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#ffffff">PENDIDIKAN AGAMA ISLAM</text>
+
+    <rect width="12" height="336" fill="#091f38" opacity="0.22"/>
+    <rect width="240" height="336" fill="url(#spine)"/>
+    <rect x="0.75" y="0.75" width="238.5" height="334.5" rx="7.25" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1.5"/>
+  </g>
+</svg>

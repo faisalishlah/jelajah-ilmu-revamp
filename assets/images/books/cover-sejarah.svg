@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336" width="240" height="336" role="img">
+  <defs>
+
+      <linearGradient id="sj-bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4d2e18"/>
+        <stop offset="100%" stop-color="#27160b"/>
+      </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+      <stop offset="4.5%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="8%" stop-color="#000000" stop-opacity="0.08"/>
+      <stop offset="12%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.04"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="240" height="336" rx="8"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="240" height="336" fill="#3b2414"/>
+
+      <rect width="240" height="336" fill="url(#sj-bg)"/>
+      <rect x="18" y="18" width="204" height="300" rx="4" fill="none" stroke="#d4a259" stroke-width="1.2" opacity="0.55"/>
+      <text x="120" y="50" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.8" fill="#f3c77e">KELAS XI SMA</text>
+      <text x="120" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#ffffff">SEJARAH</text>
+      <text x="120" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#f3c77e">INDONESIA</text>
+      <!-- Candi silhouette -->
+      <circle cx="120" cy="212" r="56" fill="#d4a259" opacity="0.16"/>
+      <rect x="64" y="256" width="112" height="14" rx="2" fill="#d4a259"/>
+      <rect x="76" y="240" width="88" height="14" rx="2" fill="#e5ba73"/>
+      <rect x="90" y="224" width="60" height="14" rx="2" fill="#f3c77e"/>
+      <rect x="102" y="204" width="36" height="18" rx="2" fill="#d4a259"/>
+      <polygon points="120,168 134,204 106,204" fill="#f3c77e"/>
+      <text x="120" y="298" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8" fill="#e5cfa8">Nusantara hingga Era Modern</text>
+
+    <rect width="12" height="336" fill="#1f1209" opacity="0.22"/>
+    <rect width="240" height="336" fill="url(#spine)"/>
+    <rect x="0.75" y="0.75" width="238.5" height="334.5" rx="7.25" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1.5"/>
+  </g>
+</svg>
