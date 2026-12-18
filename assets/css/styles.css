@@ -609,6 +609,40 @@ summary { list-style: none; }
 .footer-pages { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; }
 .footer-pages a { display: inline-flex; align-items: center; min-height: 32px; }
 .footer-directory li a { display: inline-flex; align-items: center; min-height: 28px; }
+.footer-directory li a,
+.footer-pages a {
+  position: relative;
+  width: fit-content;
+  color: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.footer-directory li a::after,
+.footer-pages a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 3px;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-paper) 72%, transparent);
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 360ms cubic-bezier(.4, 0, .2, 1);
+}
+.footer-pages a::after { bottom: 5px; }
+.footer-directory li a:hover,
+.footer-directory li a:focus-visible,
+.footer-pages a:hover,
+.footer-pages a:focus-visible {
+  color: var(--color-paper);
+}
+.footer-directory li a:hover::after,
+.footer-directory li a:focus-visible::after,
+.footer-pages a:hover::after,
+.footer-pages a:focus-visible::after {
+  transform: scaleX(0);
+  transform-origin: right center;
+}
 
 .overlay {
   display: none;
@@ -6494,4 +6528,165 @@ button.baca-shelf-book:focus-visible { outline: 2px solid var(--color-forest); o
   display: flex;
   flex-wrap: wrap;
   gap: .7rem;
+}
+
+/* ==========================================================================
+   MICRO-INTERACTIONS (1-6)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Primary CTA light sheen & spring press */
+  .action.primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: opacity 140ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 220ms cubic-bezier(.22, 1, .36, 1), transform 180ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .action.primary::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, .26) 50%, transparent 78%);
+    transform: translateX(-135%);
+    transition: transform 640ms cubic-bezier(.22, 1, .36, 1);
+    z-index: 0;
+  }
+  :is(.tone-forest .action.primary, .masthead-actions > .nav-signin)::before {
+    background: linear-gradient(110deg, transparent 22%, color-mix(in srgb, var(--color-jeli-green) 16%, transparent) 50%, transparent 78%);
+  }
+  .action.primary:hover:not(:disabled, [aria-disabled="true"], .is-loading)::before {
+    transform: translateX(135%);
+  }
+  .action.primary:active:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(1px) scale(.97);
+  }
+
+  /* 2. Solution cards, news cards, role portraits & shortcut arrow nudge */
+  .ecosystem-product > .needs-stage { overflow: hidden; }
+  .ecosystem-product > .needs-stage img,
+  .news-card-media img,
+  .news-featured-banner .news-featured-media img,
+  .ecosystem-role-portrait img {
+    transition: transform 460ms cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+  }
+  .ecosystem-product:hover > .needs-stage img,
+  .news-card:is(:hover, :focus-within) .news-card-media img,
+  .news-featured-banner:is(:hover, :focus-within) .news-featured-media img {
+    transform: scale(1.036);
+  }
+  .ecosystem-role:hover .ecosystem-role-portrait img {
+    transform: scale(1.045);
+  }
+  .ecosystem-shortcut-arrow {
+    display: inline-block;
+    transition: transform 240ms cubic-bezier(.22, 1, .36, 1), color 200ms ease;
+  }
+  .ecosystem-shortcut:is(:hover, :focus-visible) .ecosystem-shortcut-arrow {
+    transform: translate(3px, 3px);
+    color: var(--product-accent);
+  }
+
+  /* 4. Jelajah Soal Quiz Code Copy Ripple & Winner Pop Stamp */
+  .jsoal-code-digits span {
+    transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease, transform 240ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .jsoal-code-card.is-copied .jsoal-code-digits span {
+    border-color: var(--color-forest);
+    background: color-mix(in srgb, var(--color-jeli-green) 14%, var(--color-paper));
+    color: var(--color-forest-hover);
+    animation: jsoal-digit-pop 420ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .jsoal-code-card.is-copied .jsoal-code-digits span:nth-child(2) { animation-delay: 45ms; }
+  .jsoal-code-card.is-copied .jsoal-code-digits span:nth-child(3) { animation-delay: 90ms; }
+  .jsoal-code-card.is-copied .jsoal-code-digits span:nth-child(4) { animation-delay: 135ms; }
+  .jsoal-code-card.is-copied .jsoal-code-digits span:nth-child(5) { animation-delay: 180ms; }
+  .jsoal-code-card.is-copied .jsoal-code-digits span:nth-child(6) { animation-delay: 225ms; }
+  @keyframes jsoal-digit-pop {
+    0% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(-6px) scale(1.07); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .jsoal-winner-live.is-celebrating .jsoal-winner-banner {
+    animation: jsoal-pop-stamp 360ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .jsoal-winner-live.is-celebrating .jsoal-winner-avatar {
+    animation: jsoal-avatar-hop 420ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @keyframes jsoal-pop-stamp {
+    0% { transform: scale(.94); }
+    50% { transform: scale(1.045); }
+    100% { transform: scale(1); }
+  }
+  @keyframes jsoal-avatar-hop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(-6px) scale(1.08); }
+  }
+
+  /* 5. Smooth FAQ & Bantuan Accordions */
+  :is(.site-faq .question, .help-faq-item) {
+    overflow: hidden;
+    transition: border-color 240ms ease, box-shadow 240ms ease, background-color 200ms ease;
+  }
+  :is(.site-faq .question, .help-faq-item) > summary {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  :is(.site-faq .question, .help-faq-item) > summary:hover {
+    background-color: color-mix(in srgb, var(--color-jeli-green-tint) 58%, transparent);
+  }
+  :is(.site-faq .question, .help-faq-item)[open] {
+    box-shadow: inset 3px 0 0 var(--color-forest), var(--shadow-card-hover);
+  }
+  :is(.site-faq .question, .help-faq-item) > summary::after {
+    transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* 6. Navbar pill hover & Solusi dropdown card lift */
+  .navigation > a:not(.mobile-nav-signin) {
+    transition: background-color 220ms cubic-bezier(.22, 1, .36, 1), color 200ms ease, transform 180ms cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (hover: hover) {
+    .navigation > a:not(.mobile-nav-signin):hover { transform: translateY(-1px); }
+    .navigation > a:not(.mobile-nav-signin):active { transform: scale(.97); }
+    .product-menu-grid a {
+      transition: background-color 200ms ease, border-color 200ms ease, transform 200ms cubic-bezier(.22, 1, .36, 1), box-shadow 200ms ease;
+    }
+    .product-menu-logo {
+      transition: transform 240ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .product-menu-grid a:is(:hover, :focus-visible) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+    .product-menu-grid a:is(:hover, :focus-visible) .product-menu-logo {
+      transform: scale(1.035);
+    }
+  }
+}
+
+/* 3. Subtle Pointer-Follow Card Spotlight (fine pointer + hover devices only) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.ecosystem-role, .about-pillar-card, .interaktiva-comfort-card, .interaktiva-tool-card, .tka-benefit-card, .baca-role-card, .ecosystem-product) {
+    position: relative;
+    overflow: hidden;
+  }
+  :is(.ecosystem-role, .about-pillar-card, .interaktiva-comfort-card, .interaktiva-tool-card, .tka-benefit-card, .baca-role-card, .ecosystem-product)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-jeli-green) 9%, transparent), transparent 68%);
+    transition: opacity 280ms ease;
+    z-index: 0;
+  }
+  :is(.ecosystem-role, .about-pillar-card, .interaktiva-comfort-card, .interaktiva-tool-card, .tka-benefit-card, .baca-role-card, .ecosystem-product):hover::after {
+    opacity: 1;
+  }
+  :is(.ecosystem-role, .about-pillar-card, .interaktiva-comfort-card, .interaktiva-tool-card, .tka-benefit-card, .baca-role-card, .ecosystem-product) > * {
+    position: relative;
+    z-index: 1;
+  }
 }

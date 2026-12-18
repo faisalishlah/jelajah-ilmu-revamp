@@ -1097,15 +1097,24 @@
       });
       var copyBtn = showcase.querySelector('[data-js-copy-code]');
       if (copyBtn) {
+        var copyResetTimer = 0;
         copyBtn.addEventListener('click', function () {
           var code = copyBtn.getAttribute('data-js-copy-code') || '482915';
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(code).catch(function () {});
           }
+          var card = copyBtn.closest('.jsoal-code-card');
+          if (card) {
+            card.classList.remove('is-copied');
+            void card.offsetWidth;
+            card.classList.add('is-copied');
+          }
           var lang = safeGetLang();
           var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
-          copyBtn.textContent = dict['jsoal.showcase.p4Copied'] || 'Tersalin!';
-          window.setTimeout(function () {
+          copyBtn.textContent = '✓ ' + (dict['jsoal.showcase.p4Copied'] || 'Tersalin!');
+          window.clearTimeout(copyResetTimer);
+          copyResetTimer = window.setTimeout(function () {
+            if (card) card.classList.remove('is-copied');
             var curLang = safeGetLang();
             var curDict = (window.JELI_I18N && window.JELI_I18N[curLang]) || {};
             copyBtn.textContent = curDict['jsoal.showcase.p4Copy'] || 'Salin Kode Kuis';
@@ -1118,9 +1127,11 @@
     var inlineNameInput = document.getElementById('jsoal-inline-teacher-name');
     var nameSlot = document.querySelector('[data-teacher-name-slot]');
     var presetBtns = document.querySelectorAll('[data-teacher-preset]');
+    var winnerCard = document.querySelector('.jsoal-winner-live');
+    var winnerPopTimer = 0;
     if (inlineNameInput && nameSlot) {
       var defaultTeacherName = nameSlot.textContent.trim() || 'Ibu Ratna Sari';
-      function syncTeacherName(val) {
+      function syncTeacherName(val, animate) {
         var clean = val.trim() || defaultTeacherName;
         nameSlot.textContent = clean;
         presetBtns.forEach(function (b) {
@@ -1128,15 +1139,24 @@
           b.classList.toggle('active', match);
           b.setAttribute('aria-pressed', String(match));
         });
+        if (animate && winnerCard) {
+          winnerCard.classList.remove('is-celebrating');
+          void winnerCard.offsetWidth;
+          winnerCard.classList.add('is-celebrating');
+          window.clearTimeout(winnerPopTimer);
+          winnerPopTimer = window.setTimeout(function () {
+            winnerCard.classList.remove('is-celebrating');
+          }, 460);
+        }
       }
       inlineNameInput.addEventListener('input', function () {
-        syncTeacherName(inlineNameInput.value);
+        syncTeacherName(inlineNameInput.value, true);
       });
       presetBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var preset = btn.getAttribute('data-teacher-preset');
           inlineNameInput.value = preset;
-          syncTeacherName(preset);
+          syncTeacherName(preset, true);
         });
       });
     }
@@ -2535,6 +2555,66 @@
     }
   }
 
+  /* Micro-Interaction 3: Subtle Pointer-Follow Card Spotlight */
+  function initCardSpotlights() {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cards = document.querySelectorAll('.ecosystem-role, .about-pillar-card, .interaktiva-comfort-card, .interaktiva-tool-card, .tka-benefit-card, .baca-role-card, .ecosystem-product');
+    cards.forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+  }
+
+  /* Micro-Interaction 5: Smooth FAQ & Bantuan Accordion Height */
+  function initSmoothAccordions() {
+    var activeAnims = new WeakMap();
+    document.addEventListener('click', function (e) {
+      var summary = e.target.closest('details.question > summary, details.help-faq-item > summary');
+      if (!summary) return;
+      if (e.target.closest('a, button, input, select, textarea')) return;
+      var details = summary.parentElement;
+      if (!details || typeof details.animate !== 'function') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      e.preventDefault();
+      var prev = activeAnims.get(details);
+      if (prev) {
+        prev.cancel();
+        activeAnims.delete(details);
+      }
+
+      var isOpening = !details.open;
+      var startHeight = details.getBoundingClientRect().height;
+      details.open = isOpening;
+      var endHeight = details.getBoundingClientRect().height;
+
+      if (Math.abs(endHeight - startHeight) < 2) {
+        details.style.height = '';
+        return;
+      }
+
+      details.open = true;
+      var anim = details.animate(
+        { height: [startHeight + 'px', endHeight + 'px'] },
+        { duration: 280, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+      );
+      activeAnims.set(details, anim);
+      anim.onfinish = function () {
+        details.open = isOpening;
+        details.style.height = '';
+        activeAnims.delete(details);
+      };
+      anim.oncancel = function () {
+        details.style.height = '';
+        activeAnims.delete(details);
+      };
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initPageTransitions();
     initNavigation();
@@ -2552,6 +2632,8 @@
     initInteraktivaInteractive();
     initJelajahSoalDialogs();
     initBacaShowcase();
+    initCardSpotlights();
+    initSmoothAccordions();
     initDemoModal();
     initHelpPage();
     initHomeNewsStrip();
