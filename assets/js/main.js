@@ -742,38 +742,89 @@
     window.addEventListener('resize', resizeCanvas);
   }
 
-  function initInteraktivaVideo(player) {
-    var poster = player.querySelector('.interaktiva-video-poster');
-    var panel = player.closest('[data-tab-panel]');
-    var videoId = player.dataset.interaktivaVideo;
-    var frame;
+  function initInteraktivaPlayer() {
+    var players = document.querySelectorAll('[data-interaktiva-player]');
+    players.forEach(function (player) {
+      var toggleBtn = player.querySelector('[data-player-toggle]');
+      var stepBtns = player.querySelectorAll('[data-player-step]');
+      var captionEl = player.querySelector('[data-player-caption]');
+      var timeEl = player.querySelector('[data-player-time]');
+      var panel = player.closest('[data-tab-panel]');
+      var playing = false;
+      var stage = 0;
+      var timerId = null;
 
-    poster.addEventListener('click', function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (frame) return;
-      frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1';
-      frame.title = poster.textContent.trim();
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-      frame.allowFullscreen = true;
-      player.append(frame);
-      poster.hidden = true;
-      frame.focus({ preventScroll: true });
-    });
+      function getText(key, fallback) {
+        var lang = safeGetLang();
+        var dict = (window.JELI_I18N && window.JELI_I18N[lang]) || {};
+        return dict[key] || fallback;
+      }
 
-    if (panel) {
-      new MutationObserver(function () {
-        if (!frame || panel.classList.contains('active')) return;
-        frame.remove();
-        frame = null;
-        poster.hidden = false;
-      }).observe(panel, { attributeFilter: ['class'] });
-    }
+      function renderStage(idx) {
+        stage = ((idx % 4) + 4) % 4;
+        player.setAttribute('data-stage', String(stage));
+        stepBtns.forEach(function (b) {
+          var active = Number(b.getAttribute('data-player-step')) === stage;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        if (captionEl) {
+          captionEl.textContent = getText('ux.interaktiva.videoCap' + stage, captionEl.textContent);
+        }
+        if (timeEl) {
+          var sec = stage * 4;
+          timeEl.textContent = '00:' + (sec < 10 ? '0' + sec : String(sec)) + ' / 00:16';
+        }
+      }
 
-    onLangHooks.push(function () {
-      if (frame) frame.title = poster.textContent.trim();
+      function setPlaying(nextState) {
+        playing = Boolean(nextState);
+        player.classList.toggle('is-playing', playing);
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', String(playing));
+          toggleBtn.textContent = playing
+            ? getText('ux.interaktiva.videoPause', 'Jeda Animasi')
+            : getText('ux.interaktiva.videoPlay', 'Putar Animasi');
+        }
+        window.clearInterval(timerId);
+        timerId = null;
+        if (playing) {
+          timerId = window.setInterval(function () {
+            renderStage(stage + 1);
+          }, 2200);
+        }
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          setPlaying(!playing);
+        });
+      }
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderStage(Number(btn.getAttribute('data-player-step')) || 0);
+        });
+      });
+
+      if (panel) {
+        new MutationObserver(function () {
+          if (playing && !panel.classList.contains('active')) {
+            setPlaying(false);
+          }
+        }).observe(panel, { attributeFilter: ['class'] });
+      }
+
+      onLangHooks.push(function () {
+        renderStage(stage);
+        if (toggleBtn) {
+          toggleBtn.textContent = playing
+            ? getText('ux.interaktiva.videoPause', 'Jeda Animasi')
+            : getText('ux.interaktiva.videoPlay', 'Putar Animasi');
+        }
+      });
+
+      renderStage(0);
     });
   }
 
@@ -940,10 +991,6 @@
     onLangHooks.push(renderStatus);
   }
 
-  function initEmbeddedVideos() {
-    document.querySelectorAll('[data-interaktiva-video]').forEach(initInteraktivaVideo);
-  }
-
   function initInteraktivaInteractive() {
     var root = document.getElementById('interaktiva-multimedia');
     if (!root) return;
@@ -959,12 +1006,16 @@
 
     /* m2: Interactive infographic hotspots */
     var hotspotBtns = root.querySelectorAll('[data-pid-node]');
+    var cycleNodes = root.querySelectorAll('[data-cycle-part]');
     var hotspotDetail = document.getElementById('pid-hotspot-detail');
     var activeNode = '1';
 
     function renderHotspot() {
       hotspotBtns.forEach(function (btn) {
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-pid-node') === activeNode));
+      });
+      cycleNodes.forEach(function (node) {
+        node.classList.toggle('is-active', node.getAttribute('data-cycle-part') === activeNode);
       });
       if (hotspotDetail) {
         var key = activeNode === '4' ? 'ux.interaktiva.cycleReturnBody' : 'interaktiva.infoDesc' + activeNode;
@@ -986,17 +1037,27 @@
     var ohmVal = document.getElementById('pid-ohm-val');
     var ampVal = document.getElementById('pid-amp-val');
     var bulb = document.getElementById('pid-bulb-indicator');
+    var svgVolt = document.getElementById('pid-svg-volt');
+    var svgOhm = document.getElementById('pid-svg-ohm');
+    var svgGlow = document.getElementById('pid-svg-glow');
+    var svgCore = document.getElementById('pid-svg-core');
+    var svgLoop = document.getElementById('pid-circuit-loop');
 
     function updateCircuit() {
       if (!voltSlider || !ohmSlider) return;
       var v = Number(voltSlider.value);
       var r = Number(ohmSlider.value);
       var amp = v / r;
+      var intensity = Math.min(1, Math.max(.28, amp / 4));
       if (voltVal) voltVal.textContent = v + ' V';
       if (ohmVal) ohmVal.textContent = r + ' Ω';
       if (ampVal) ampVal.textContent = amp.toFixed(2) + ' A';
+      if (svgVolt) svgVolt.textContent = v + ' V';
+      if (svgOhm) svgOhm.textContent = r + ' Ω';
+      if (svgGlow) svgGlow.setAttribute('opacity', (0.15 + intensity * 0.72).toFixed(2));
+      if (svgCore) svgCore.setAttribute('opacity', (0.35 + intensity * 0.65).toFixed(2));
+      if (svgLoop) svgLoop.style.setProperty('--flow-speed', Math.max(.35, 2.2 / Math.max(.4, amp)).toFixed(2) + 's');
       if (bulb) {
-        var intensity = Math.min(1, Math.max(.28, amp / 4));
         bulb.style.opacity = intensity.toFixed(2);
         bulb.style.transform = 'scale(' + (0.85 + intensity * 0.3).toFixed(2) + ')';
       }
@@ -2559,7 +2620,7 @@
   function initCardSpotlights() {
     if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var cards = document.querySelectorAll('.ecosystem-role, .about-pillar-card, .interaktiva-comfort-card, .interaktiva-tool-card, .tka-benefit-card, .baca-role-card, .ecosystem-product');
+    var cards = document.querySelectorAll('.ecosystem-role, .about-pillar-card, .interaktiva-comfort-card, .interaktiva-tool-card, .tka-benefit-card, .baca-role-card, .ecosystem-product, .lms-role, .lms-content-card');
     cards.forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
         var rect = card.getBoundingClientRect();
@@ -2615,6 +2676,305 @@
     });
   }
 
+  /* Jelajah Ilmu: Interactive Product Showcases (Diagnostik, Laporan, Ujian, Custom Login) */
+  function initLmsShowcase() {
+    function getDict() {
+      var lang = safeGetLang();
+      return (window.JELI_I18N && window.JELI_I18N[lang]) || {};
+    }
+
+    // 1. Diagnostic topic switcher
+    var diagRoot = document.querySelector('[data-lms-diag]');
+    if (diagRoot) {
+      var currentTopic = 'math';
+      var diagBtns = diagRoot.querySelectorAll('[data-diag-topic]');
+      var diagData = {
+        math: {
+          labelKey: 'ux.lms.diagnosticLabel',
+          metrics: [
+            { key: 'ux.lms.diagnostic0', val: '90%' },
+            { key: 'ux.lms.diagnostic1', val: '65%' },
+            { key: 'ux.lms.diagnostic2', val: '45%' }
+          ],
+          insightKey: 'ux.lms.diagInsight0'
+        },
+        science: {
+          labelKey: 'ux.lms.diag2Label',
+          metrics: [
+            { key: 'ux.lms.diag2m0', val: '88%' },
+            { key: 'ux.lms.diag2m1', val: '74%' },
+            { key: 'ux.lms.diag2m2', val: '52%' }
+          ],
+          insightKey: 'ux.lms.diagInsight1'
+        }
+      };
+      function renderDiag(topic) {
+        currentTopic = diagData[topic] ? topic : 'math';
+        var d = diagData[currentTopic];
+        var dict = getDict();
+        diagBtns.forEach(function (b) {
+          var active = b.getAttribute('data-diag-topic') === currentTopic;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        var lblEl = diagRoot.querySelector('[data-diag-label]');
+        if (lblEl && dict[d.labelKey]) lblEl.textContent = dict[d.labelKey];
+        d.metrics.forEach(function (m, i) {
+          var l = diagRoot.querySelector('[data-diag-m' + i + '-lbl]');
+          var v = diagRoot.querySelector('[data-diag-m' + i + '-val]');
+          var bar = diagRoot.querySelector('[data-diag-m' + i + '-bar]');
+          if (l && dict[m.key]) l.textContent = dict[m.key];
+          if (v) v.textContent = m.val;
+          if (bar) bar.style.width = m.val;
+        });
+        var insEl = diagRoot.querySelector('[data-diag-insight]');
+        if (insEl && dict[d.insightKey]) insEl.textContent = dict[d.insightKey];
+      }
+      diagBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderDiag(btn.getAttribute('data-diag-topic'));
+        });
+      });
+      document.querySelectorAll('[data-set-lang]').forEach(function (lb) {
+        lb.addEventListener('click', function () {
+          window.setTimeout(function () { renderDiag(currentTopic); }, 0);
+        });
+      });
+    }
+
+    // 2. Class report switcher
+    var reportRoot = document.querySelector('[data-lms-report]');
+    if (reportRoot) {
+      var currentClass = '7a';
+      var reportBtns = reportRoot.querySelectorAll('[data-report-class]');
+      var reportData = {
+        '7a': {
+          avg: '79,5%',
+          labelKey: 'ux.lms.reportLabel',
+          metrics: [
+            { key: 'ux.lms.report0', val: '86%' },
+            { key: 'ux.lms.report1', val: '72%' },
+            { key: 'ux.lms.report2', val: '78%' },
+            { key: 'ux.lms.report3', val: '82%' }
+          ]
+        },
+        '8b': {
+          avg: '85,2%',
+          labelKey: 'ux.lms.reportBLabel',
+          metrics: [
+            { key: 'ux.lms.reportB0', val: '91%' },
+            { key: 'ux.lms.reportB1', val: '84%' },
+            { key: 'ux.lms.reportB2', val: '88%' },
+            { key: 'ux.lms.reportB3', val: '78%' }
+          ]
+        }
+      };
+      function renderReport(cls) {
+        currentClass = reportData[cls] ? cls : '7a';
+        var d = reportData[currentClass];
+        var dict = getDict();
+        reportBtns.forEach(function (b) {
+          var active = b.getAttribute('data-report-class') === currentClass;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        var avgEl = reportRoot.querySelector('[data-report-avg]');
+        if (avgEl) avgEl.textContent = d.avg;
+        var lblEl = reportRoot.querySelector('[data-report-label]');
+        if (lblEl && dict[d.labelKey]) lblEl.textContent = dict[d.labelKey];
+        d.metrics.forEach(function (m, i) {
+          var l = reportRoot.querySelector('[data-report-m' + i + '-lbl]');
+          var v = reportRoot.querySelector('[data-report-m' + i + '-val]');
+          var bar = reportRoot.querySelector('[data-report-m' + i + '-bar]');
+          if (l && dict[m.key]) l.textContent = dict[m.key];
+          if (v) v.textContent = m.val;
+          if (bar) bar.style.width = m.val;
+        });
+      }
+      reportBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderReport(btn.getAttribute('data-report-class'));
+        });
+      });
+      document.querySelectorAll('[data-set-lang]').forEach(function (lb) {
+        lb.addEventListener('click', function () {
+          window.setTimeout(function () { renderReport(currentClass); }, 0);
+        });
+      });
+    }
+
+    // 3. Flagship Exam View toggle
+    var examRoot = document.querySelector('[data-lms-exam-view]');
+    if (examRoot) {
+      var currentExam = 'setup';
+      var examBtns = examRoot.querySelectorAll('[data-exam-panel-btn]');
+      var examPanels = examRoot.querySelectorAll('[data-exam-panel]');
+      var examUrl = examRoot.querySelector('[data-exam-url]');
+      function syncExam(target) {
+        currentExam = target === 'monitor' ? 'monitor' : 'setup';
+        var dict = getDict();
+        examBtns.forEach(function (b) {
+          var active = b.getAttribute('data-exam-panel-btn') === currentExam;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        examPanels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-exam-panel') !== currentExam;
+        });
+        var urlKey = currentExam === 'monitor' ? 'ux.lms.urlExamMonitor' : 'ux.lms.urlExamSetup';
+        if (examUrl && dict[urlKey]) examUrl.textContent = dict[urlKey];
+      }
+      examBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          syncExam(btn.getAttribute('data-exam-panel-btn'));
+        });
+      });
+      document.querySelectorAll('[data-set-lang]').forEach(function (lb) {
+        lb.addEventListener('click', function () {
+          window.setTimeout(function () { syncExam(currentExam); }, 0);
+        });
+      });
+    }
+
+    // 4. Interactive Custom Login Page playground
+    var portalRoot = document.querySelector('[data-lms-portal-demo]');
+    if (portalRoot) {
+      var browserEl = portalRoot.querySelector('.lms-portal-browser');
+      var nameInput = document.getElementById('lms-school-name-input');
+      var presetBtns = portalRoot.querySelectorAll('[data-portal-preset]');
+      var swatchBtns = portalRoot.querySelectorAll('[data-portal-accent]');
+      var nameSlot = portalRoot.querySelector('[data-portal-name]');
+      var capSlot = portalRoot.querySelector('[data-portal-caption]');
+      var initSlot = portalRoot.querySelector('[data-portal-initials]');
+      var urlSlot = portalRoot.querySelector('[data-portal-url]');
+
+      function makeInitials(str) {
+        var words = str.replace(/[^a-zA-Z0-9\s]/g, '').trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return 'SN';
+        if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+        return (words[0][0] + words[1][0]).toUpperCase();
+      }
+      function makeSlug(str) {
+        var slug = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return (slug || 'sekolahanda') + '.jelajahilmu.com';
+      }
+      function syncSchool(val) {
+        var clean = val.trim() || 'SMA Nusantara';
+        if (nameSlot) nameSlot.textContent = clean;
+        if (capSlot) capSlot.textContent = clean;
+        if (initSlot) initSlot.textContent = makeInitials(clean);
+        if (urlSlot) urlSlot.textContent = makeSlug(clean);
+        presetBtns.forEach(function (b) {
+          var match = b.getAttribute('data-portal-preset') === clean;
+          b.classList.toggle('active', match);
+          b.setAttribute('aria-pressed', String(match));
+        });
+      }
+      if (nameInput) {
+        nameInput.addEventListener('input', function () {
+          syncSchool(nameInput.value);
+        });
+      }
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-portal-preset') || 'SMA Nusantara';
+          if (nameInput) nameInput.value = val;
+          syncSchool(val);
+        });
+      });
+      swatchBtns.forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var color = sw.getAttribute('data-portal-accent') || '#155c54';
+          if (browserEl) browserEl.style.setProperty('--portal-accent', color);
+          swatchBtns.forEach(function (b) {
+            var active = b === sw;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+        });
+      });
+    }
+  }
+
+  function initTkaShowcase() {
+    function getDict() {
+      var lang = safeGetLang();
+      return (window.JELI_I18N && window.JELI_I18N[lang]) || {};
+    }
+
+    var acRoot = document.querySelector('[data-tka-anticheat]');
+    if (acRoot) {
+      var simBtn = acRoot.querySelector('[data-tka-switch-sim]');
+      var resetBtn = acRoot.querySelector('[data-tka-switch-reset]');
+      var dismissBtn = acRoot.querySelector('[data-tka-dismiss-warn]');
+      var countEl = acRoot.querySelector('[data-tka-switch-count]');
+      var lockStatus = acRoot.querySelector('[data-tka-lock-status]');
+      var overlay = acRoot.querySelector('[data-tka-warning-overlay]');
+      var warnTitle = acRoot.querySelector('[data-tka-warning-title]');
+      var switches = 0;
+
+      function renderAntiCheat(showOverlay) {
+        var dict = getDict();
+        if (countEl) countEl.textContent = switches + '/3';
+        if (lockStatus) {
+          lockStatus.classList.toggle('is-warn', switches > 0);
+          var lockKey = switches > 0 ? 'ux.tka.shieldWarned' : 'ux.tka.shieldSafe';
+          if (dict[lockKey]) lockStatus.textContent = dict[lockKey];
+        }
+        if (resetBtn) resetBtn.hidden = switches === 0;
+        if (overlay) overlay.hidden = !showOverlay;
+        if (warnTitle) {
+          var tpl = dict['ux.tka.shieldWarnTitleTpl'] || 'Perpindahan Tab Terdeteksi ({count}/3)';
+          warnTitle.textContent = tpl.replace('{count}', String(switches));
+        }
+      }
+
+      if (simBtn) {
+        simBtn.addEventListener('click', function () {
+          switches = Math.min(3, switches + 1);
+          renderAntiCheat(true);
+        });
+      }
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', function () {
+          renderAntiCheat(false);
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          switches = 0;
+          renderAntiCheat(false);
+        });
+      }
+      onLangHooks.push(function () {
+        renderAntiCheat(overlay ? !overlay.hidden : false);
+      });
+    }
+
+    var rptRoot = document.querySelector('[data-tka-report]');
+    if (rptRoot) {
+      var modeBtns = rptRoot.querySelectorAll('[data-tka-report-mode]');
+      var solBox = rptRoot.querySelector('[data-tka-pdf-solutions]');
+      var currentMode = 'summary';
+
+      function renderReportMode(mode) {
+        currentMode = mode === 'full' ? 'full' : 'summary';
+        modeBtns.forEach(function (b) {
+          var active = b.getAttribute('data-tka-report-mode') === currentMode;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        if (solBox) solBox.hidden = currentMode !== 'full';
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderReportMode(btn.getAttribute('data-tka-report-mode'));
+        });
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initPageTransitions();
     initNavigation();
@@ -2623,13 +2983,15 @@
     initScrollReveal();
     initTabGroups();
     initLearningPreviews();
+    initLmsShowcase();
     initImpactSequence();
     initTestimonials();
     initAboutHeroCounters();
     initAboutTimeline();
     initWhiteboard();
-    initEmbeddedVideos();
+    initInteraktivaPlayer();
     initInteraktivaInteractive();
+    initTkaShowcase();
     initJelajahSoalDialogs();
     initBacaShowcase();
     initCardSpotlights();
